@@ -74,7 +74,10 @@ button { font: inherit; color: inherit; }
 /* ---------- Die Wand ---------- */
 .anchor-top { position: absolute; top: 0; }
 .wall { position: relative; }
-.wall-head { padding: calc(var(--header) + 28px) var(--gutter) 28px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
+.opening { min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; padding: calc(var(--header) + 24px) var(--gutter) clamp(48px, 11vh, 120px) !important; }
+.opening-in { width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px 48px; flex-wrap: wrap; }
+.opening .kinds { font-size: clamp(2.6rem, 6.4vw, 6.6rem); line-height: 1; }
+.wall-head { padding: calc(var(--header) + 20px) var(--gutter) 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px 40px; flex-wrap: wrap; }
 .kinds { margin: 0; font: 330 clamp(2.1rem, 4.6vw, 4.6rem)/1.02 var(--serif); letter-spacing: -.035em; }
 .kinds-line { display: block; overflow: hidden; padding: .06em 0 .12em; margin: -.06em 0 -.12em; }
 .kl-in { display: block; }
@@ -89,9 +92,8 @@ button { font: inherit; color: inherit; }
 .kinds-all[hidden] { display: none; }
 .wall-track { padding: 8px var(--gutter) 64px; }
 .walk-hint { display: inline-flex; align-items: center; gap: 14px; font: 500 14px/1 var(--sans); text-decoration: none; padding: 14px 0; color: var(--fg); }
-.walk-hint svg { width: 40px; height: 12px; }
-.is-h .walk-hint svg { animation: nudge 2.6s var(--ease) 2s 3; }
-:root:not(.is-h) .walk-hint { display: none; }
+.walk-hint svg { width: 12px; height: 40px; animation: drop 2.6s var(--ease) 2.4s 3; }
+@keyframes drop { 0%, 100% { transform: none; } 30% { transform: translateY(8px); } }
 .hang[hidden] { display: none; }
 @keyframes nudge { 0%, 100% { transform: none; } 30% { transform: translateX(8px); } }
 
@@ -120,8 +122,7 @@ button { font: inherit; color: inherit; }
   :root:not(.is-h) .hang .art { height: min(calc(var(--h) * 1svh), calc(100svh - var(--header) - 96px)); width: auto; max-width: 100%; }
 }
 
-:root:not(.is-h) .wall { padding-top: var(--header); }
-:root:not(.is-h) .wall-head { position: sticky; top: var(--header); z-index: 6; background: var(--bg); padding-top: 20px; }
+:root:not(.is-h) .wall-head { position: sticky; top: var(--header); z-index: 6; background: var(--bg); padding-top: 12px; }
 :root:not(.is-h) .wall-track { padding-top: 24px; }
 
 /* Desktop: die Wand steht, man geht an ihr entlang */
@@ -209,7 +210,11 @@ h2 .w-in { display: inline-block; }
 
 /* ---------- Abend: Person und Kontakt ---------- */
 .person .wrap { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(16px, 2vw, 32px); row-gap: clamp(40px, 7vh, 80px); }
-.facts { grid-column: 1 / span 9; margin: 0; border-top: 1px solid var(--fg); }
+.person h2 { grid-column: 1 / -1; }
+.portrait { grid-column: 1 / span 4; margin: 0; }
+.portrait-frame { aspect-ratio: 4 / 5; display: flex; align-items: flex-end; padding: 18px; border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--fg) 6%, var(--bg)); font: 500 12.5px/1 var(--sans); color: var(--fg-3); letter-spacing: .02em; }
+.facts { grid-column: 6 / -1; align-self: end; margin: 0; border-top: 1px solid var(--fg); }
 .facts div { display: grid; grid-template-columns: 9em 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .facts dt { font: 500 13px/1.6 var(--sans); color: var(--fg-3); padding-top: 3px; }
 .facts dd { margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; }
@@ -281,6 +286,7 @@ h2 .w-in { display: inline-block; }
   .row a { grid-template-columns: 3.2rem minmax(0, 1fr) 7rem 2rem; }
   .row .m { display: none; }
   .facts { grid-column: 1 / -1; }
+  .portrait { grid-column: 1 / span 6; }
 }
 @media (max-width: 720px) {
   body { font-size: 16.5px; }
@@ -288,8 +294,9 @@ h2 .w-in { display: inline-block; }
   .bar { justify-content: flex-start; }
   .nav { gap: 16px; }
   .nav a { font-size: 13.5px; }
-  .wall-head { padding-top: 14px; padding-bottom: 12px; }
-  .kinds { font-size: clamp(1.3rem, 6.1vw, 2.4rem); }
+  .opening .kinds { font-size: clamp(1.4rem, 6.1vw, 2.6rem); }
+  .portrait { grid-column: 1 / -1; width: 72%; }
+  .opening-in { gap: 28px; }
   .kc { font-size: 11px; }
   .hang .art { width: 100%; }
   .filter { gap: 0; }

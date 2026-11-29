@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=32">
+<link rel="stylesheet" href="assets/site.css?v=41">
 <script>
   /* Vor dem ersten Bild: JS-Klasse und, beim ersten Besuch der Sitzung, die Eroeffnung */
   (function () {
@@ -72,21 +72,29 @@
 </header>
 
 <main id="inhalt">
+  <!-- Erste Sektion: nur die Werkarten, mit Raum. Ein Klick filtert die Wand darunter. -->
+  <section class="opening" id="top" data-room="wand" aria-label="Einstieg">
+    <div class="opening-in">
+      <h1 class="visually-hidden">Jost Merscher – Gemälde, Objekte, Collagen und Romane</h1>
+      <p class="kinds" role="group" aria-label="Werke nach Art zeigen">
+        <span class="kinds-line"><span class="kl-in"><button type="button" class="kind" data-wf="gemaelde" aria-pressed="false">Gemälde<sup class="kc"></sup></button>, <button type="button" class="kind" data-wf="objekt" aria-pressed="false">Objekte<sup class="kc"></sup></button>, <button type="button" class="kind" data-wf="collage" aria-pressed="false">Collagen<sup class="kc"></sup></button></span></span>
+        <span class="kinds-line"><span class="kl-in"><a class="kind kind--link" href="#romane">Romane</a></span></span>
+      </p>
+      <a class="walk-hint" href="#werke" data-intro="fade"><span>Zu den Werken</span>
+        <svg viewBox="0 0 12 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 0v38M1 33l5 5 5-5"/></svg></a>
+    </div>
+  </section>
+
   <!-- Die Wand. Desktop: man scrollt nach unten und geht an der Wand entlang. Telefon und ohne Skript: untereinander. -->
   <section class="wall" id="werke" data-room="wand" aria-label="Werke">
-    <span id="top" class="anchor-top"></span>
     <div class="wall-sticky">
       <div class="wall-head">
-        <h1 class="visually-hidden">Jost Merscher – Gemälde, Objekte, Collagen und Romane</h1>
-        <!-- Die drei Werkarten sind zugleich der Filter für Wand und Verzeichnis; nichts gewählt = alle Werke. -->
-        <p class="kinds" role="group" aria-label="Werke nach Art filtern">
-          <span class="kinds-line"><span class="kl-in"><button type="button" class="kind" data-filter="gemaelde" aria-pressed="false">Gemälde<sup class="kc"></sup></button>, <button type="button" class="kind" data-filter="objekt" aria-pressed="false">Objekte<sup class="kc"></sup></button>, <button type="button" class="kind" data-filter="collage" aria-pressed="false">Collagen<sup class="kc"></sup></button></span></span>
-          <span class="kinds-line"><span class="kl-in"><a class="kind kind--link" href="#romane">Romane</a></span></span>
-        </p>
-        <div class="kinds-meta" data-intro="fade">
-          <button type="button" class="kinds-all" hidden>Alle Werke zeigen</button>
-          <a class="walk-hint" href="#verzeichnis"><span>Entlang der Wand</span>
-            <svg viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5"/></svg></a>
+        <!-- Filter der Wand; unabhängig vom Filter im Verzeichnis -->
+        <div class="filter wall-filter" role="group" aria-label="Wand filtern">
+          <button type="button" aria-pressed="true" data-wf="alle">Alle<span class="count"></span></button>
+          <button type="button" aria-pressed="false" data-wf="gemaelde">Gemälde<span class="count"></span></button>
+          <button type="button" aria-pressed="false" data-wf="objekt">Objekte<span class="count"></span></button>
+          <button type="button" aria-pressed="false" data-wf="collage">Collagen<span class="count"></span></button>
         </div>
       </div>
       <div class="wall-stage">
@@ -162,7 +170,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="verzeichnis-h" data-rise>Verzeichnis</h2>
-        <div class="filter" role="group" aria-label="Verzeichnis filtern">
+        <div class="filter index-filter" role="group" aria-label="Verzeichnis filtern">
           <button type="button" aria-pressed="true" data-filter="alle">Alle<span class="count"></span></button>
           <button type="button" aria-pressed="false" data-filter="gemaelde">Gemälde<span class="count"></span></button>
           <button type="button" aria-pressed="false" data-filter="objekt">Objekte<span class="count"></span></button>
@@ -220,10 +228,12 @@
 
   <section class="person" id="person" data-room="abend" aria-labelledby="person-h">
     <div class="wrap">
-      <h2 id="person-h" class="visually-hidden">Zur Person</h2>
+      <h2 id="person-h" data-rise>Person</h2>
+      <!-- Platzhalter: hier kommt Josts Porträt hin (Hochformat 4:5, z. B. assets/person/jost.jpg) -->
+      <figure class="portrait"><div class="portrait-frame" role="img" aria-label="Platzhalter für ein Porträt von Jost Merscher"><span>Porträt folgt</span></div></figure>
       <dl class="facts">
         <div><dt>1952</dt><dd>geboren in Montreal</dd></div>
-        <div><dt>Studium</dt><dd>Mathematik und Philosophie</dd></div>
+        <div><dt>Studium</dt><dd>Mathematik, Philosophie</dd></div>
         <div><dt>Werk</dt><dd>Gemälde, Objekte, Collagen</dd></div>
         <div><dt>Romane</dt><dd><i>Tage der Tauben</i> (2018, mit Martin Murch), <i>Letzter Reigen</i> (2020), <i>Vulkane, Paradiese und andere Zumutungen</i> (2024), Ganymed Edition</dd></div>
       </dl>
@@ -280,6 +290,6 @@
 
 <svg class="intro-frame" aria-hidden="true"><rect x="0.5" y="0.5" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
 
-<script src="assets/site.js?v=32" defer></script>
+<script src="assets/site.js?v=41" defer></script>
 </body>
 </html>

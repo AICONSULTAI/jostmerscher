@@ -18,6 +18,7 @@
   const arts = hangs.map(h => $('.art', h));
   const stage = $('.wall-stage');
   const meterNow = $('#meter-now'), meterFill = $('#meter-fill'), meterAll = $('#meter-all');
+  const isOnWall = () => { const r = wall.getBoundingClientRect(); return r.top < innerHeight / 2 && r.bottom > innerHeight / 2; };
   const settle = els => els.forEach(el => el.getAnimations().forEach(a => a.cancel()));
   const shown = () => hangs.map((h, i) => i).filter(i => !hangs[i].hidden);
 
@@ -71,8 +72,7 @@
     const id = a.getAttribute('href');
     if (id === '#inhalt') return;
     let top;
-    if (a.classList.contains('walk-hint') && isH) top = wallTop + innerHeight * 1.1;
-    else if (id === '#top' || id === '#werke') top = 0;
+    if (id === '#top') top = 0;
     else { const el = id.length > 1 && $(id); if (!el) return; top = el.getBoundingClientRect().top + scrollY; }
     e.preventDefault();
     scrollTo({ top, behavior: reduce ? 'instant' : 'smooth' });
@@ -116,37 +116,47 @@
       <svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>`).join('');
   const rows = $$('.row', rowsEl);
 
-  /* ---------- Filter: die Werkarten im Kopf der Wand und die Knoepfe im Verzeichnis steuern dasselbe ---------- */
-  const fButtons = $$('.filter button');
-  const kinds = $('.kinds'), kindBtns = $$('.kind[data-filter]'), showAll = $('.kinds-all');
+  /* ---------- Filter: Wand und Verzeichnis haben jeder ihren eigenen ---------- */
   const countOf = cat => works.filter(w => cat === 'alle' || w.cat === cat).length;
-  fButtons.forEach(b => { b.querySelector('.count').textContent = countOf(b.dataset.filter); });
-  kindBtns.forEach(b => { $('.kc', b).textContent = countOf(b.dataset.filter); });
-  let filter = 'alle';
-  const setFilter = (cat, from) => {
-    if (cat === filter) return;
-    filter = cat;
-    fButtons.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.filter === cat)));
-    kindBtns.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.filter === cat)));
+  const wallBtns = $$('.wall-filter button'), kindBtns = $$('.kind[data-wf]'), kinds = $('.kinds');
+  const idxBtns = $$('.index-filter button');
+  [...wallBtns, ...idxBtns].forEach(b => { b.querySelector('.count').textContent = countOf(b.dataset.wf || b.dataset.filter); });
+  kindBtns.forEach(b => { $('.kc', b).textContent = countOf(b.dataset.wf); });
+
+  let wallCat = 'alle';
+  const setWall = (cat, jump) => {
+    const changed = cat !== wallCat;
+    wallCat = cat;
+    wallBtns.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.wf === cat)));
+    kindBtns.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.wf === cat)));
     kinds.classList.toggle('is-filtered', cat !== 'alle');
-    showAll.hidden = cat === 'alle';
-    const match = el => cat === 'alle' || el.dataset.cat === cat;
-    /* Wand: kurz ausblenden, neu haengen, am Anfang der Wand wieder einblenden */
-    const swapWall = () => {
-      hangs.forEach(h => { h.hidden = !match(h); });
+    const swap = () => {
+      hangs.forEach(h => { h.hidden = !(cat === 'alle' || h.dataset.cat === cat); });
       measure();
-      if (from === 'wall' && isH) { scrollTo({ top: wallTop, behavior: 'instant' }); cur = 0; }
+      if (isH && isOnWall()) { scrollTo({ top: wallTop, behavior: 'instant' }); cur = 0; }
     };
-    if (from === 'wall' && !reduce) {
-      track.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-in', fill: 'forwards' }).finished.then(() => {
-        swapWall(); settle([track]);
-        track.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: EASE });
-      });
-    } else swapWall();
-    /* Verzeichnis: Zeilen gleiten an ihren neuen Platz */
+    if (changed) {
+      if (!reduce && isOnWall()) {
+        track.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-in', fill: 'forwards' }).finished.then(() => {
+          swap(); settle([track]);
+          track.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: EASE });
+        });
+      } else swap();
+    }
+    if (jump) scrollTo({ top: wall.getBoundingClientRect().top + scrollY, behavior: reduce ? 'instant' : 'smooth' });
+  };
+  wallBtns.forEach(b => b.addEventListener('click', () => setWall(b.dataset.wf)));
+  kindBtns.forEach(b => b.addEventListener('click', () => setWall(b.getAttribute('aria-pressed') === 'true' ? 'alle' : b.dataset.wf, true)));
+
+  let idxCat = 'alle';
+  idxBtns.forEach(b => b.addEventListener('click', () => {
+    const cat = b.dataset.filter;
+    if (cat === idxCat) return;
+    idxCat = cat;
+    idxBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     const before = new Map(rows.filter(r => !r.hidden).map(r => [r, r.getBoundingClientRect().top]));
-    rows.forEach(r => { r.hidden = !match(r); });
-    if (reduce || from === 'wall') return;
+    rows.forEach(r => { r.hidden = !(cat === 'alle' || r.dataset.cat === cat); });
+    if (reduce) return;
     rows.filter(r => !r.hidden).forEach((r, n) => {
       const top = r.getBoundingClientRect().top;
       if (before.has(r)) {
@@ -156,10 +166,7 @@
         r.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 60 + n * 35, easing: EASE, fill: 'backwards' });
       }
     });
-  };
-  fButtons.forEach(b => b.addEventListener('click', () => setFilter(b.dataset.filter, 'index')));
-  kindBtns.forEach(b => b.addEventListener('click', () => setFilter(b.getAttribute('aria-pressed') === 'true' ? 'alle' : b.dataset.filter, 'wall')));
-  showAll.addEventListener('click', () => setFilter('alle', 'wall'));
+  }));
 
   /* Vorschau am Zeiger */
   const peek = $('.peek'), peekImg = $('img', peek);
@@ -221,7 +228,6 @@
   /* Schatten an der Wand und im Raum, beim Flug ineinander uebergeblendet (durch den Massstab geteilt, damit er echt bleibt) */
   const wallShadow = s => `0 ${1 / s}px ${1 / s}px rgb(0 0 0 / .05), 0 ${24 / s}px ${44 / s}px ${-26 / s}px rgb(0 0 0 / .38)`;
   const roomShadow = '0 0 0 0 rgb(0 0 0 / 0), 0 40px 90px -40px rgb(0 0 0 / .8)';
-  const isOnWall = () => { const r = wall.getBoundingClientRect(); return r.top < innerHeight / 2 && r.bottom > innerHeight / 2; };
 
   const open = (i, sourceEl, list) => {
     if (busy || viewer.open) return;
@@ -385,7 +391,7 @@
     if (!draft.hidden) add(draft.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 2100, fill: 'backwards' }));
     const art = arts[0], img = $('img', art), lab = $('.label', hangs[0]);
     const r = art.getBoundingClientRect();
-    if (isH && r.width) {
+    if (isH && r.width && r.top < innerHeight && r.bottom > 0) {
       const svg = $('.intro-frame'), rect = $('rect', svg);
       svg.style.display = 'block';
       svg.setAttribute('width', r.width + 1); svg.setAttribute('height', r.height + 1);
