@@ -59,9 +59,12 @@ button { font: inherit; color: inherit; }
 
 /* Kopf */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 30; height: var(--header); pointer-events: none; }
-.site-header::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 84%, transparent);
-  -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1); opacity: 0; transition: opacity .4s; }
-.site-header.is-solid::before { opacity: 1; }
+/* Kopf in Milchglas: gleiche Wandfarbe, darunter liegende Inhalte nur als weicher Schimmer */
+.site-header::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8); }
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: color-mix(in srgb, var(--fg) 9%, transparent); opacity: 0; transition: opacity .4s; }
+.site-header.is-solid::after { opacity: 1; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header::before { background: color-mix(in srgb, var(--bg) 96%, transparent); } }
 .bar { position: relative; height: 100%; padding-inline: var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .bar > * { pointer-events: auto; }
 .brand { font: 450 19px/1 var(--serif); letter-spacing: -.01em; text-decoration: none; padding: 13px 0; }
@@ -77,7 +80,6 @@ button { font: inherit; color: inherit; }
 .opening { min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; padding: calc(var(--header) + 24px) var(--gutter) clamp(48px, 11vh, 120px) !important; }
 .opening-in { width: 100%; }
 .opening .kinds { font-size: clamp(2rem, 8.6vw, 11rem); line-height: .96; letter-spacing: -.045em; white-space: nowrap; }
-.opening .kc { font-size: max(11px, .13em); margin-left: .12em; }
 .kinds-fit .kl-in { display: inline-block; }
 .opening-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: clamp(20px, 3.4vh, 40px); padding-top: clamp(14px, 2vh, 22px); border-top: 1px solid var(--line); }
 .kinds-novels { font: italic 330 clamp(1.6rem, 3.2vw, 3.4rem)/1 var(--serif); letter-spacing: -.02em; padding: 6px 0; }
@@ -90,7 +92,6 @@ button { font: inherit; color: inherit; }
   transition: color .35s, background-size .5s var(--ease); }
 .kind:hover, .kind[aria-pressed="true"] { background-size: 100% 1px; }
 .kinds.is-filtered .kind:not([aria-pressed="true"]):not(.kind--link) { color: var(--fg-3); }
-.kc { font: 500 max(11px, .2em)/1 var(--sans); letter-spacing: .02em; color: var(--fg-3); vertical-align: super; margin-left: .2em; font-variant-numeric: tabular-nums; }
 .kinds-meta { display: flex; align-items: center; gap: 28px; padding-bottom: .5em; }
 .kinds-all { border: 1px solid var(--line); background: none; border-radius: 999px; min-height: 40px; padding: 0 16px; font: 500 13.5px/1 var(--sans); color: var(--fg); cursor: pointer; transition: border-color .2s, background-color .2s; }
 .kinds-all:hover { border-color: var(--fg); }
@@ -165,8 +166,6 @@ h2 .w-in { display: inline-block; }
 .filter button:hover { color: var(--fg); border-color: var(--line); }
 .filter button[aria-pressed="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
 .filter button:active { transform: scale(.97); }
-.filter .count { font-variant-numeric: tabular-nums; color: var(--fg-3); margin-left: 5px; }
-.filter button[aria-pressed="true"] .count { color: color-mix(in srgb, var(--bg) 70%, var(--fg)); }
 
 .rows { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
 .row { border-top: 1px solid var(--line); position: relative; }
@@ -304,7 +303,6 @@ h2 .w-in { display: inline-block; }
   .opening .kinds { font-size: 6.6vw; }
   .portrait { grid-column: 1 / -1; width: 72%; }
   .opening-in { gap: 28px; }
-  .kc { font-size: 11px; }
   .hang .art { width: 100%; }
   .filter { gap: 0; }
   .filter button { padding: 10px 11px; font-size: 13.5px; }

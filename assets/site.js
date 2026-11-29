@@ -120,8 +120,6 @@
   const countOf = cat => works.filter(w => cat === 'alle' || w.cat === cat).length;
   const wallBtns = $$('.wall-filter button'), kindBtns = $$('.kind[data-wf]'), kinds = $('.kinds');
   const idxBtns = $$('.index-filter button');
-  [...wallBtns, ...idxBtns].forEach(b => { b.querySelector('.count').textContent = countOf(b.dataset.wf || b.dataset.filter); });
-  kindBtns.forEach(b => { $('.kc', b).textContent = countOf(b.dataset.wf); });
 
   let wallCat = 'alle';
   const setWall = (cat, jump) => {
@@ -130,13 +128,19 @@
     wallBtns.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.wf === cat)));
     kindBtns.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.wf === cat)));
     kinds.classList.toggle('is-filtered', cat !== 'alle');
+    /* Wer gerade an der Wand steht, bleibt an der Wand: nach dem Filtern geht es am Anfang der Wand weiter,
+       nicht dort, wo die nun kürzere Wand längst zu Ende wäre */
+    const wasOnWall = isOnWall();
     const swap = () => {
       hangs.forEach(h => { h.hidden = !(cat === 'alle' || h.dataset.cat === cat); });
       measure();
-      if (isH && isOnWall()) { scrollTo({ top: wallTop, behavior: 'instant' }); cur = 0; }
+      if (wasOnWall) {
+        const top = isH ? wallTop : wall.getBoundingClientRect().top + scrollY;
+        scrollTo({ top, behavior: 'instant' }); cur = 0;
+      }
     };
     if (changed) {
-      if (!reduce && isOnWall()) {
+      if (!reduce && wasOnWall) {
         track.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-in', fill: 'forwards' }).finished.then(() => {
           swap(); settle([track]);
           track.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: EASE });
@@ -360,7 +364,7 @@
       const now = String(cur < 40 ? 0 : best).padStart(2, '0');
       if (meterNow.textContent !== now) meterNow.textContent = now;
     }
-    header.classList.toggle('is-solid', isH ? scrollY > wallTop + wallH - innerHeight - 4 : scrollY > 8);
+    header.classList.toggle('is-solid', scrollY > 8);
 
     if (words.length && !reduce) {
       const r = statement.getBoundingClientRect();
