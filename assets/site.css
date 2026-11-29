@@ -101,6 +101,11 @@ button { font: inherit; color: inherit; }
 .walk-hint svg { width: 12px; height: 40px; animation: drop 2.6s var(--ease) 2.4s 3; }
 @keyframes drop { 0%, 100% { transform: none; } 30% { transform: translateY(8px); } }
 .hang[hidden] { display: none; }
+.wall-empty, .rows-empty { margin: 0; font: 330 clamp(1.4rem, 2.4vw, 2.2rem)/1.2 var(--serif); color: var(--fg-3); }
+.wall-empty { padding: 10vh var(--gutter); }
+.is-h .wall-empty { position: absolute; left: 0; top: 40%; padding: 0 var(--gutter); }
+.rows-empty { padding: 28px 0; }
+.wall-empty[hidden], .rows-empty[hidden], .wall-end[hidden] { display: none; }
 @keyframes nudge { 0%, 100% { transform: none; } 30% { transform: translateX(8px); } }
 
 .hang { margin: 0 0 clamp(56px, 10vh, 120px); position: relative; }

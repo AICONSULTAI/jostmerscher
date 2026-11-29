@@ -121,6 +121,9 @@
   const wallBtns = $$('.wall-filter button'), kindBtns = $$('.kind[data-wf]'), kinds = $('.kinds');
   const idxBtns = $$('.index-filter button');
 
+  const catName = { gemaelde: 'Gemälde', objekt: 'Objekte', collage: 'Collagen' };
+  const emptyText = cat => `${catName[cat]} folgen hier in Kürze.`;
+  const wallEmpty = $('.wall-empty'), rowsEmpty = $('.rows-empty');
   let wallCat = 'alle';
   const setWall = (cat, jump) => {
     const changed = cat !== wallCat;
@@ -133,6 +136,9 @@
     const wasOnWall = isOnWall();
     const swap = () => {
       hangs.forEach(h => { h.hidden = !(cat === 'alle' || h.dataset.cat === cat); });
+      const none = shown().length === 0;
+      wallEmpty.hidden = !none; wallEmpty.textContent = emptyText(cat);
+      $('.wall-end').hidden = none; $('.wall-meter').style.visibility = none ? 'hidden' : '';
       measure();
       if (wasOnWall) {
         const top = isH ? wallTop : wall.getBoundingClientRect().top + scrollY;
@@ -160,6 +166,7 @@
     idxBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     const before = new Map(rows.filter(r => !r.hidden).map(r => [r, r.getBoundingClientRect().top]));
     rows.forEach(r => { r.hidden = !(cat === 'alle' || r.dataset.cat === cat); });
+    rowsEmpty.hidden = rows.some(r => !r.hidden); rowsEmpty.textContent = emptyText(cat);
     if (reduce) return;
     rows.filter(r => !r.hidden).forEach((r, n) => {
       const top = r.getBoundingClientRect().top;

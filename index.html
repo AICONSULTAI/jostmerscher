@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=47">
+<link rel="stylesheet" href="assets/site.css?v=52">
 <script>
   /* Vor dem ersten Bild: JS-Klasse und, beim ersten Besuch der Sitzung, die Eroeffnung */
   (function () {
@@ -101,57 +101,49 @@
         </div>
       </div>
       <div class="wall-stage">
+      <p class="wall-empty" hidden></p>
       <div class="wall-track" id="track">
-        <!-- Je Werk: --h Höhe auf der Wand (vh), --gap Abstand davor (vw). Dateien in assets/works: -800, -1200 und groß. -->
-        <figure class="hang" data-cat="gemaelde" style="--ar:.789;--h:66;--gap:4">
-          <a class="art" href="assets/works/werk-01.jpg" data-cursor="Ansehen">
-            <img src="assets/works/werk-01-1200.jpg" srcset="assets/works/werk-01-800.jpg 632w, assets/works/werk-01-1200.jpg 947w" sizes="(min-width: 900px) 45vw, 86vw" width="947" height="1200" alt="Platzhalter für ein Gemälde: Farbfelder in Ocker, Grau und Braun" fetchpriority="high">
-          </a>
-          <figcaption class="label"><b>Platzhalter I</b><span>Gemälde</span><span>Technik, Maße, Jahr folgen</span></figcaption>
+        <!-- Je Werk: --h Höhe auf der Wand (vh), --gap Abstand davor (vw). Dateien in assets/works: -800, -1200 und groß.
+             Stand 29.11.2026: vorläufige Fotos aus WhatsApp (geringe Auflösung), Daten aus Werkinventar_2026-11-29; Originale folgen. -->
+        <figure class="hang" data-cat="collage" style="--ar:1.441;--h:64;--gap:4">
+          <a class="art" href="assets/works/triptychon-2026-09-04.jpg" data-cursor="Ansehen"><img src="assets/works/triptychon-2026-09-04-1200.jpg" srcset="assets/works/triptychon-2026-09-04-800.jpg 800w, assets/works/triptychon-2026-09-04-1200.jpg 1200w" sizes="(min-width: 900px) 45vw, 86vw" width="1200" height="833" fetchpriority="high" alt="Triptychon: drei geschwungene Wandformen aus kleinen Kartonstücken in Violett-Blau, Gelb-Orange und Rot"></a>
+          <figcaption class="label"><b>Triptychon</b><span>Collage</span><span>4. September 2026 · farbiger Karton · 228 x 438 cm</span></figcaption>
         </figure>
-        <figure class="hang" data-cat="collage" style="--ar:1;--h:44;--gap:9">
-          <a class="art" href="assets/works/werk-02.jpg" data-cursor="Ansehen"><img src="assets/works/werk-02-1200.jpg" srcset="assets/works/werk-02-800.jpg 800w, assets/works/werk-02-1200.jpg 1200w" sizes="(min-width: 900px) 45vw, 86vw" width="1200" height="1200" loading="lazy" alt="Platzhalter für eine Collage: gerissene Papiere in Grau und Ocker mit grauem Kreis"></a>
-          <figcaption class="label"><b>Platzhalter II</b><span>Collage</span><span>Technik, Maße, Jahr folgen</span></figcaption>
+        <figure class="hang" data-cat="collage" style="--ar:0.743;--h:60;--gap:9">
+          <a class="art" href="assets/works/2026-08-05-15.jpg" data-cursor="Ansehen"><img src="assets/works/2026-08-05-15-1200.jpg" srcset="assets/works/2026-08-05-15-800.jpg 594w, assets/works/2026-08-05-15-1200.jpg 891w" sizes="(min-width: 900px) 45vw, 86vw" width="891" height="1200" loading="lazy" alt="Zwei große, sehr dicht gefüllte Arbeiten aus farbigem Karton und Papier"></a>
+          <figcaption class="label"><b>5.8.2026 – 15.8.2026</b><span>Collage</span><span>zwei Arbeiten · Acryl, farbiger Karton und farbiges Papier auf Papier · je 222 x 114 cm</span></figcaption>
         </figure>
-        <figure class="hang" data-cat="objekt" style="--ar:.8;--h:54;--gap:8">
-          <a class="art" href="assets/works/werk-03.jpg" data-cursor="Ansehen"><img src="assets/works/werk-03-1200.jpg" srcset="assets/works/werk-03-800.jpg 640w, assets/works/werk-03-1200.jpg 960w" sizes="(min-width: 900px) 45vw, 86vw" width="960" height="1200" loading="lazy" alt="Platzhalter für ein Objekt: zwei gestapelte Blöcke mit dünnem Stab"></a>
-          <figcaption class="label"><b>Platzhalter III</b><span>Objekt</span><span>Material, Maße, Jahr folgen</span></figcaption>
+        <figure class="hang" data-cat="collage" style="--ar:0.806;--h:58;--gap:8">
+          <a class="art" href="assets/works/2026-06-21.jpg" data-cursor="Ansehen"><img src="assets/works/2026-06-21-1200.jpg" srcset="assets/works/2026-06-21-800.jpg 645w, assets/works/2026-06-21-1200.jpg 967w" sizes="(min-width: 900px) 45vw, 86vw" width="967" height="1200" loading="lazy" alt="Hochformat aus dichten gelben, grünen, blauen und schwarzen Kartonformen"></a>
+          <figcaption class="label"><b>21.6.2026</b><span>Collage</span><span>farbiger Karton · 133 x 86 cm</span></figcaption>
         </figure>
-        <figure class="hang" data-cat="gemaelde" style="--ar:1.357;--h:46;--gap:8">
-          <a class="art" href="assets/works/werk-04.jpg" data-cursor="Ansehen"><img src="assets/works/werk-04-1200.jpg" srcset="assets/works/werk-04-800.jpg 800w, assets/works/werk-04-1200.jpg 1200w" sizes="(min-width: 900px) 45vw, 86vw" width="1200" height="884" loading="lazy" alt="Platzhalter für ein Gemälde: Farbfelder in Oxidrot und Ocker"></a>
-          <figcaption class="label"><b>Platzhalter IV</b><span>Gemälde</span><span>Technik, Maße, Jahr folgen</span></figcaption>
+        <figure class="hang" data-cat="collage" style="--ar:0.821;--h:56;--gap:9">
+          <a class="art" href="assets/works/2026-06-11-17.jpg" data-cursor="Ansehen"><img src="assets/works/2026-06-11-17-1200.jpg" srcset="assets/works/2026-06-11-17-800.jpg 657w, assets/works/2026-06-11-17-1200.jpg 985w" sizes="(min-width: 900px) 45vw, 86vw" width="985" height="1200" loading="lazy" alt="Vier Blätter mit dicht gesetzten spitzen Blattformen in vielen Farben"></a>
+          <figcaption class="label"><b>11.6.2026 – 17.6.2026</b><span>Collage</span><span>Serie aus vier Blättern · Acryl und farbiger Karton auf Bütten · je 54,5 x 39,7 cm</span></figcaption>
         </figure>
-        <figure class="hang" data-cat="collage" style="--ar:.757;--h:60;--gap:9">
-          <a class="art" href="assets/works/werk-05.jpg" data-cursor="Ansehen"><img src="assets/works/werk-05-1200.jpg" srcset="assets/works/werk-05-800.jpg 605w, assets/works/werk-05-1200.jpg 908w" sizes="(min-width: 900px) 45vw, 86vw" width="908" height="1200" loading="lazy" alt="Platzhalter für eine Collage: helle Papiere mit dunklem Kreis und braunem Winkel"></a>
-          <figcaption class="label"><b>Platzhalter V</b><span>Collage</span><span>Technik, Maße, Jahr folgen</span></figcaption>
+        <figure class="hang" data-cat="collage" style="--ar:1.491;--h:44;--gap:8">
+          <a class="art" href="assets/works/2026-06-06.jpg" data-cursor="Ansehen"><img src="assets/works/2026-06-06-1200.jpg" srcset="assets/works/2026-06-06-800.jpg 800w, assets/works/2026-06-06-1200.jpg 1200w" sizes="(min-width: 900px) 45vw, 86vw" width="1200" height="805" loading="lazy" alt="Großes Querformat, sehr dicht mit kleinen bunten Papierformen"></a>
+          <figcaption class="label"><b>6.6.2026</b><span>Collage</span><span>farbiges Papier auf Papier · 149 x 283 cm</span></figcaption>
         </figure>
-        <figure class="hang" data-cat="gemaelde" style="--ar:1;--h:40;--gap:8">
-          <a class="art" href="assets/works/werk-06.jpg" data-cursor="Ansehen"><img src="assets/works/werk-06-1200.jpg" srcset="assets/works/werk-06-800.jpg 800w, assets/works/werk-06-1200.jpg 1200w" sizes="(min-width: 900px) 45vw, 86vw" width="1200" height="1200" loading="lazy" alt="Platzhalter für ein Gemälde: zwei braune Farbfelder"></a>
-          <figcaption class="label"><b>Platzhalter VI</b><span>Gemälde</span><span>Technik, Maße, Jahr folgen</span></figcaption>
+        <figure class="hang" data-cat="collage" style="--ar:0.806;--h:62;--gap:9">
+          <a class="art" href="assets/works/2026-05-02.jpg" data-cursor="Ansehen"><img src="assets/works/2026-05-02-1200.jpg" srcset="assets/works/2026-05-02-800.jpg 645w, assets/works/2026-05-02-1200.jpg 967w" sizes="(min-width: 900px) 45vw, 86vw" width="967" height="1200" loading="lazy" alt="Schlanke, S-förmig geschwungene Komposition aus feinen farbigen Formen auf Weiß"></a>
+          <figcaption class="label"><b>2.5.2026</b><span>Collage</span><span>farbiger Karton auf Papier · 249 x 115 cm</span></figcaption>
         </figure>
-        <figure class="hang" data-cat="objekt" style="--ar:1.231;--h:44;--gap:9">
-          <a class="art" href="assets/works/werk-07.jpg" data-cursor="Ansehen"><img src="assets/works/werk-07-1200.jpg" srcset="assets/works/werk-07-800.jpg 800w, assets/works/werk-07-1200.jpg 1200w" sizes="(min-width: 900px) 45vw, 86vw" width="1200" height="975" loading="lazy" alt="Platzhalter für ein Objekt: drei gestapelte Blöcke vor grauem Grund"></a>
-          <figcaption class="label"><b>Platzhalter VII</b><span>Objekt</span><span>Material, Maße, Jahr folgen</span></figcaption>
+        <figure class="hang" data-cat="collage" style="--ar:0.806;--h:58;--gap:8">
+          <a class="art" href="assets/works/2026-03-27.jpg" data-cursor="Ansehen"><img src="assets/works/2026-03-27-1200.jpg" srcset="assets/works/2026-03-27-800.jpg 645w, assets/works/2026-03-27-1200.jpg 967w" sizes="(min-width: 900px) 45vw, 86vw" width="967" height="1200" loading="lazy" alt="Aufsteigende, baumartige Form aus vielen kleinen farbigen Papierstücken"></a>
+          <figcaption class="label"><b>27.3.2026</b><span>Collage</span><span>farbiges Papier auf Papier · 114 x 169 cm</span></figcaption>
         </figure>
-        <figure class="hang" data-cat="collage" style="--ar:1.407;--h:48;--gap:8">
-          <a class="art" href="assets/works/werk-08.jpg" data-cursor="Ansehen"><img src="assets/works/werk-08-1200.jpg" srcset="assets/works/werk-08-800.jpg 800w, assets/works/werk-08-1200.jpg 1200w" sizes="(min-width: 900px) 45vw, 86vw" width="1200" height="853" loading="lazy" alt="Platzhalter für eine Collage: Papiere in Schwarz, Ocker und Rot mit dunklem Kreis"></a>
-          <figcaption class="label"><b>Platzhalter VIII</b><span>Collage</span><span>Technik, Maße, Jahr folgen</span></figcaption>
+        <figure class="hang" data-cat="collage" style="--ar:0.806;--h:56;--gap:9">
+          <a class="art" href="assets/works/2026-03-21.jpg" data-cursor="Ansehen"><img src="assets/works/2026-03-21-1200.jpg" srcset="assets/works/2026-03-21-800.jpg 645w, assets/works/2026-03-21-1200.jpg 967w" sizes="(min-width: 900px) 45vw, 86vw" width="967" height="1200" loading="lazy" alt="Hochformat mit rosa-rotem Grund, dicht gefüllt mit farbigen Formen"></a>
+          <figcaption class="label"><b>21.3.2026</b><span>Collage</span><span>Acryl und farbiger Karton auf Papier · 150 x 90 cm</span></figcaption>
         </figure>
-        <figure class="hang" data-cat="gemaelde" style="--ar:.75;--h:62;--gap:9">
-          <a class="art" href="assets/works/werk-09.jpg" data-cursor="Ansehen"><img src="assets/works/werk-09-1200.jpg" srcset="assets/works/werk-09-800.jpg 600w, assets/works/werk-09-1200.jpg 900w" sizes="(min-width: 900px) 45vw, 86vw" width="900" height="1200" loading="lazy" alt="Platzhalter für ein Gemälde: Farbfelder in Rot, Grau und Grüngrau"></a>
-          <figcaption class="label"><b>Platzhalter IX</b><span>Gemälde</span><span>Technik, Maße, Jahr folgen</span></figcaption>
+        <figure class="hang" data-cat="collage" style="--ar:0.806;--h:60;--gap:8">
+          <a class="art" href="assets/works/2026-03-10.jpg" data-cursor="Ansehen"><img src="assets/works/2026-03-10-1200.jpg" srcset="assets/works/2026-03-10-800.jpg 645w, assets/works/2026-03-10-1200.jpg 967w" sizes="(min-width: 900px) 45vw, 86vw" width="967" height="1200" loading="lazy" alt="Senkrechte Komposition aus geschwungenen Kartonformen"></a>
+          <figcaption class="label"><b>10.3.2026</b><span>Collage</span><span>farbiger Karton · 156 x 87,5 cm</span></figcaption>
         </figure>
-        <figure class="hang" data-cat="collage" style="--ar:1;--h:38;--gap:8">
-          <a class="art" href="assets/works/werk-10.jpg" data-cursor="Ansehen"><img src="assets/works/werk-10-1200.jpg" srcset="assets/works/werk-10-800.jpg 800w, assets/works/werk-10-1200.jpg 1200w" sizes="(min-width: 900px) 45vw, 86vw" width="1200" height="1200" loading="lazy" alt="Platzhalter für eine Collage: schwarzes und ockerfarbenes Papier mit braunem Kreis"></a>
-          <figcaption class="label"><b>Platzhalter X</b><span>Collage</span><span>Technik, Maße, Jahr folgen</span></figcaption>
-        </figure>
-        <figure class="hang" data-cat="objekt" style="--ar:.778;--h:56;--gap:9">
-          <a class="art" href="assets/works/werk-11.jpg" data-cursor="Ansehen"><img src="assets/works/werk-11-1200.jpg" srcset="assets/works/werk-11-800.jpg 622w, assets/works/werk-11-1200.jpg 933w" sizes="(min-width: 900px) 45vw, 86vw" width="933" height="1200" loading="lazy" alt="Platzhalter für ein Objekt: hoher Stapel aus Blöcken"></a>
-          <figcaption class="label"><b>Platzhalter XI</b><span>Objekt</span><span>Material, Maße, Jahr folgen</span></figcaption>
-        </figure>
-        <figure class="hang" data-cat="gemaelde" style="--ar:1.6;--h:42;--gap:9">
-          <a class="art" href="assets/works/werk-12.jpg" data-cursor="Ansehen"><img src="assets/works/werk-12-1200.jpg" srcset="assets/works/werk-12-800.jpg 800w, assets/works/werk-12-1200.jpg 1200w" sizes="(min-width: 900px) 45vw, 86vw" width="1200" height="750" loading="lazy" alt="Platzhalter für ein Gemälde: Farbfelder in Braungrau und Grüngrau"></a>
-          <figcaption class="label"><b>Platzhalter XII</b><span>Gemälde</span><span>Technik, Maße, Jahr folgen</span></figcaption>
+        <figure class="hang" data-cat="collage" style="--ar:1.491;--h:44;--gap:9">
+          <a class="art" href="assets/works/2026-03-08.jpg" data-cursor="Ansehen"><img src="assets/works/2026-03-08-1200.jpg" srcset="assets/works/2026-03-08-800.jpg 800w, assets/works/2026-03-08-1200.jpg 1200w" sizes="(min-width: 900px) 45vw, 86vw" width="1200" height="805" loading="lazy" alt="Annähernd runde Komposition aus geschwungenen Kartonformen"></a>
+          <figcaption class="label"><b>8.3.2026</b><span>Collage</span><span>farbiger Karton · 91 x 89 cm</span></figcaption>
         </figure>
 
         <div class="wall-end">
@@ -182,8 +174,9 @@
       </div>
       <!-- Die Zeilen baut site.js aus den Werken der Wand; ohne Skript bleibt die Wand die Liste. -->
       <ol class="rows" id="rows" aria-label="Werkverzeichnis"></ol>
+      <p class="rows-empty" hidden></p>
     </div>
-    <div class="peek" aria-hidden="true"><img src="assets/works/werk-01-800.jpg" alt="" width="632" height="800"></div>
+    <div class="peek" aria-hidden="true"><img src="assets/works/triptychon-2026-09-04-800.jpg" alt=""></div>
   </section>
 
   <section class="library" id="romane" data-room="bibliothek" aria-labelledby="romane-h">
@@ -265,7 +258,7 @@
   </div>
 </footer>
 
-<div class="draft" role="note"><span><strong>Entwurf.</strong> Alle Abbildungen sind Platzhalter.</span><button type="button" aria-label="Hinweis ausblenden">
+<div class="draft" role="note"><span><strong>Entwurf.</strong> Vorläufige Fotos in geringer Auflösung.</span><button type="button" aria-label="Hinweis ausblenden">
   <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9"/></svg></button></div>
 
 <div class="cursor" aria-hidden="true"><span></span></div>
@@ -279,7 +272,7 @@
     </button>
   </div>
   <div class="viewer-stage">
-    <img class="viewer-img" src="assets/works/werk-01-1200.jpg" alt="" width="947" height="1200">
+    <img class="viewer-img" src="assets/works/triptychon-2026-09-04-1200.jpg" alt="">
   </div>
   <div class="viewer-bottom">
     <div class="viewer-caption"><h3></h3><p></p></div>
@@ -296,6 +289,6 @@
 
 <svg class="intro-frame" aria-hidden="true"><rect x="0.5" y="0.5" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
 
-<script src="assets/site.js?v=47" defer></script>
+<script src="assets/site.js?v=52" defer></script>
 </body>
 </html>
