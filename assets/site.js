@@ -1,4 +1,4 @@
-/* Jost Merscher – Version 2: Eröffnung, Wand, Verzeichnis, Räume, Werkansicht */
+/* Jost Merscher – Version 2.1 (nach Gespräch mit Jost, 29.11.2026): Werkarten als Filter, Wand unter dem Kopf, Romane */
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,15 +16,21 @@
   const track = $('#track');
   const hangs = $$('.hang', track);
   const arts = hangs.map(h => $('.art', h));
-  const meterNow = $('#meter-now'), meterFill = $('#meter-fill');
-  $('#meter-all').textContent = String(hangs.length).padStart(2, '0');
+  const stage = $('.wall-stage');
+  const meterNow = $('#meter-now'), meterFill = $('#meter-fill'), meterAll = $('#meter-all');
+  const settle = els => els.forEach(el => el.getAnimations().forEach(a => a.cancel()));
+  const shown = () => hangs.map((h, i) => i).filter(i => !hangs[i].hidden);
 
   /* ---------- Wand: horizontal auf breiten Schirmen ---------- */
   let isH = false, dist = 0, wallTop = 0, wallH = 0, cur = 0, offs = [];
   const measure = () => {
     isH = innerWidth >= 900 && innerHeight >= 560 && !reduce;
     root.classList.toggle('is-h', isH);
+    const vis = shown();
+    hangs.forEach((h, i) => h.classList.toggle('is-first', i === vis[0]));
+    meterAll.textContent = String(vis.length).padStart(2, '0');
     if (!isH) { track.style.transform = ''; wall.style.removeProperty('--wall-h'); return; }
+    wall.style.setProperty('--avail', Math.round(stage.clientHeight * .84) + 'px');
     const last = track.lastElementChild;
     const w = last.offsetLeft + last.offsetWidth;
     dist = Math.max(0, w - innerWidth);
@@ -83,16 +89,7 @@
   $$('h2[data-rise], .books').forEach(el => once.observe(el));
   hangs.forEach(h => once.observe(h));
 
-  /* ---------- Satz unter „Zur Person“: faerbt sich beim Lesen ---------- */
-  const statement = $('[data-words]');
-  let words = [];
-  if (statement) {
-    const text = statement.textContent.trim();
-    statement.innerHTML = `<span class="visually-hidden">${text}</span><span aria-hidden="true">` +
-      text.split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ') + '</span>';
-    words = $$('.w', statement);
-    words.forEach(w => w.style.setProperty('--k', reduce ? 1 : 0));
-  }
+  const words = [], statement = null;
 
   /* ---------- E-Mail: Buchstaben rollen ins Kursive ---------- */
   $$('[data-roll]').forEach(a => {
@@ -119,16 +116,37 @@
       <svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>`).join('');
   const rows = $$('.row', rowsEl);
 
+  /* ---------- Filter: die Werkarten im Kopf der Wand und die Knoepfe im Verzeichnis steuern dasselbe ---------- */
   const fButtons = $$('.filter button');
-  fButtons.forEach(b => { b.querySelector('.count').textContent = rows.filter(r => b.dataset.filter === 'alle' || r.dataset.cat === b.dataset.filter).length; });
+  const kinds = $('.kinds'), kindBtns = $$('.kind[data-filter]'), showAll = $('.kinds-all');
+  const countOf = cat => works.filter(w => cat === 'alle' || w.cat === cat).length;
+  fButtons.forEach(b => { b.querySelector('.count').textContent = countOf(b.dataset.filter); });
+  kindBtns.forEach(b => { $('.kc', b).textContent = countOf(b.dataset.filter); });
   let filter = 'alle';
-  fButtons.forEach(b => b.addEventListener('click', () => {
-    if (b.dataset.filter === filter) return;
-    filter = b.dataset.filter;
-    fButtons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const setFilter = (cat, from) => {
+    if (cat === filter) return;
+    filter = cat;
+    fButtons.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.filter === cat)));
+    kindBtns.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.filter === cat)));
+    kinds.classList.toggle('is-filtered', cat !== 'alle');
+    showAll.hidden = cat === 'alle';
+    const match = el => cat === 'alle' || el.dataset.cat === cat;
+    /* Wand: kurz ausblenden, neu haengen, am Anfang der Wand wieder einblenden */
+    const swapWall = () => {
+      hangs.forEach(h => { h.hidden = !match(h); });
+      measure();
+      if (from === 'wall' && isH) { scrollTo({ top: wallTop, behavior: 'instant' }); cur = 0; }
+    };
+    if (from === 'wall' && !reduce) {
+      track.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-in', fill: 'forwards' }).finished.then(() => {
+        swapWall(); settle([track]);
+        track.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: EASE });
+      });
+    } else swapWall();
+    /* Verzeichnis: Zeilen gleiten an ihren neuen Platz */
     const before = new Map(rows.filter(r => !r.hidden).map(r => [r, r.getBoundingClientRect().top]));
-    rows.forEach(r => { r.hidden = !(filter === 'alle' || r.dataset.cat === filter); });
-    if (reduce) return;
+    rows.forEach(r => { r.hidden = !match(r); });
+    if (reduce || from === 'wall') return;
     rows.filter(r => !r.hidden).forEach((r, n) => {
       const top = r.getBoundingClientRect().top;
       if (before.has(r)) {
@@ -138,7 +156,10 @@
         r.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 60 + n * 35, easing: EASE, fill: 'backwards' });
       }
     });
-  }));
+  };
+  fButtons.forEach(b => b.addEventListener('click', () => setFilter(b.dataset.filter, 'index')));
+  kindBtns.forEach(b => b.addEventListener('click', () => setFilter(b.getAttribute('aria-pressed') === 'true' ? 'alle' : b.dataset.filter, 'wall')));
+  showAll.addEventListener('click', () => setFilter('alle', 'wall'));
 
   /* Vorschau am Zeiger */
   const peek = $('.peek'), peekImg = $('img', peek);
@@ -201,7 +222,6 @@
   const wallShadow = s => `0 ${1 / s}px ${1 / s}px rgb(0 0 0 / .05), 0 ${24 / s}px ${44 / s}px ${-26 / s}px rgb(0 0 0 / .38)`;
   const roomShadow = '0 0 0 0 rgb(0 0 0 / 0), 0 40px 90px -40px rgb(0 0 0 / .8)';
   const isOnWall = () => { const r = wall.getBoundingClientRect(); return r.top < innerHeight / 2 && r.bottom > innerHeight / 2; };
-  const settle = els => els.forEach(el => el.getAnimations().forEach(a => a.cancel()));
 
   const open = (i, sourceEl, list) => {
     if (busy || viewer.open) return;
@@ -285,7 +305,7 @@
     });
   };
 
-  arts.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); open(i, a); }));
+  arts.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); open(i, a, shown()); }));
   rowsEl.addEventListener('click', e => {
     const a = e.target.closest('a[data-i]'); if (!a) return;
     e.preventDefault();
@@ -316,19 +336,22 @@
       cur += (target - cur) * .11;
       if (Math.abs(target - cur) < .05) cur = target;
       track.style.transform = `translate3d(${(-cur).toFixed(2)}px, 0, 0)`;
-      let best = 0, bestD = Infinity;
+      let best = 0, bestD = Infinity, nr = 0;
       for (let i = 0; i < hangs.length; i++) {
-        const o = offs[i], left = o.left - cur, center = left + o.width / 2;
+        const o = offs[i];
+        if (!o.width) continue;
+        nr++;
+        const left = o.left - cur, center = left + o.width / 2;
         const inn = easeOut(clamp((innerWidth * 1.02 - left) / (innerWidth * .34)));
         const lab = clamp((inn - .75) / .25);
         const drift = clamp((center - innerWidth / 2) / innerWidth, -1, 1) * -o.width * .025;
         const s = hangs[i].style;
         s.setProperty('--in', inn.toFixed(3)); s.setProperty('--label', lab.toFixed(3)); s.setProperty('--drift', drift.toFixed(1));
         const d = Math.abs(center - innerWidth / 2);
-        if (d < bestD && left < innerWidth) { bestD = d; best = i; }
+        if (d < bestD && left < innerWidth) { bestD = d; best = nr; }
       }
       meterFill.style.setProperty('--p', (dist ? cur / dist : 0).toFixed(4));
-      const now = String(cur < 40 ? 0 : best + 1).padStart(2, '0');
+      const now = String(cur < 40 ? 0 : best).padStart(2, '0');
       if (meterNow.textContent !== now) meterNow.textContent = now;
     }
     header.classList.toggle('is-solid', isH ? scrollY > wallTop + wallH - innerHeight - 4 : scrollY > 8);
@@ -351,15 +374,13 @@
     requestAnimationFrame(tick);
   };
 
-  /* ---------- Eroeffnung: Rahmen zeichnet sich, das Werk erscheint, der Name steigt auf ---------- */
-  const title = $('#name');
-  $$('.word', title).forEach(w => { w.innerHTML = [...w.textContent].map(c => `<span class="ch">${c}</span>`).join(''); });
+  /* ---------- Eroeffnung: Rahmen zeichnet sich, das Werk erscheint, die Werkarten steigen auf ---------- */
 
   const runIntro = () => {
     try { sessionStorage.setItem('jm-intro', '1'); } catch (e) {}
     const anims = [];
     const add = a => (anims.push(a), a);
-    $$('.ch', title).forEach((c, n) => add(c.animate([{ transform: 'translateY(115%)' }, { transform: 'none' }], { duration: 1150, delay: 420 + n * 40, easing: EASE, fill: 'backwards' })));
+    $$('.kl-in', kinds).forEach((l, n) => add(l.animate([{ transform: 'translateY(115%)' }, { transform: 'none' }], { duration: 1150, delay: 420 + n * 140, easing: EASE, fill: 'backwards' })));
     $$('[data-intro="fade"]').forEach((el, n) => add(el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 1300 + n * 110, easing: EASE, fill: 'backwards' })));
     if (!draft.hidden) add(draft.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 2100, fill: 'backwards' }));
     const art = arts[0], img = $('img', art), lab = $('.label', hangs[0]);
