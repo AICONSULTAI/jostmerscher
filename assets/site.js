@@ -386,7 +386,9 @@
     try { sessionStorage.setItem('jm-intro', '1'); } catch (e) {}
     const anims = [];
     const add = a => (anims.push(a), a);
-    $$('.kl-in', kinds).forEach((l, n) => add(l.animate([{ transform: 'translateY(115%)' }, { transform: 'none' }], { duration: 1150, delay: 420 + n * 140, easing: EASE, fill: 'backwards' })));
+    $$('.kl-in', kinds).forEach((l, n) => add(l.animate([{ transform: 'translateY(115%)' }, { transform: 'none' }], { duration: 1250, delay: 380 + n * 140, easing: EASE, fill: 'backwards' })));
+    const foot = $('.opening-foot');
+    if (foot) add(foot.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1300, delay: 900, easing: GLIDE, fill: 'backwards' }));
     $$('[data-intro="fade"]').forEach((el, n) => add(el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 1300 + n * 110, easing: EASE, fill: 'backwards' })));
     if (!draft.hidden) add(draft.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 2100, fill: 'backwards' }));
     const art = arts[0], img = $('img', art), lab = $('.label', hangs[0]);
@@ -413,6 +415,25 @@
     evs.forEach(ev => addEventListener(ev, skip, { passive: true }));
     setTimeout(off, 3300);
   };
+
+  /* Einstieg: die Zeile der Werkarten genau auf die Breite setzen */
+  const fitLine = $('.kinds-fit'), fitBox = $('.opening-in');
+  const fit = () => {
+    if (!fitLine) return;
+    /* zweimal messen: die Schrift passt ihre Form der Größe an (optische Größen), daher ist die Breite nicht linear */
+    let fs = 100;
+    for (let k = 0; k < 3; k++) {
+      fitLine.style.fontSize = fs + 'px';
+      const w = fitLine.firstElementChild.getBoundingClientRect().width;
+      if (!w) return;
+      fs = Math.min(260, fs * fitBox.clientWidth / w);
+    }
+    fitLine.style.fontSize = Math.floor(fs * 0.995) + 'px';
+  };
+  fit();
+  if (document.fonts) { document.fonts.load('330 100px "Source Serif 4"').then(fit, fit); document.fonts.ready.then(fit); }
+  addEventListener('load', fit);
+  if (window.ResizeObserver && fitBox) new ResizeObserver(fit).observe(fitBox);
 
   /* Start */
   measure();

@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=41">
+<link rel="stylesheet" href="assets/site.css?v=45">
 <script>
   /* Vor dem ersten Bild: JS-Klasse und, beim ersten Besuch der Sitzung, die Eroeffnung */
   (function () {
@@ -76,12 +76,15 @@
   <section class="opening" id="top" data-room="wand" aria-label="Einstieg">
     <div class="opening-in">
       <h1 class="visually-hidden">Jost Merscher – Gemälde, Objekte, Collagen und Romane</h1>
+      <!-- Typografischer Einstieg: die drei Werkarten laufen genau über die ganze Breite (site.js passt die Größe an). -->
       <p class="kinds" role="group" aria-label="Werke nach Art zeigen">
-        <span class="kinds-line"><span class="kl-in"><button type="button" class="kind" data-wf="gemaelde" aria-pressed="false">Gemälde<sup class="kc"></sup></button>, <button type="button" class="kind" data-wf="objekt" aria-pressed="false">Objekte<sup class="kc"></sup></button>, <button type="button" class="kind" data-wf="collage" aria-pressed="false">Collagen<sup class="kc"></sup></button></span></span>
-        <span class="kinds-line"><span class="kl-in"><a class="kind kind--link" href="#romane">Romane</a></span></span>
+        <span class="kinds-line kinds-fit"><span class="kl-in"><button type="button" class="kind" data-wf="gemaelde" aria-pressed="false">Gemälde<sup class="kc"></sup></button>, <button type="button" class="kind" data-wf="objekt" aria-pressed="false">Objekte<sup class="kc"></sup></button>, <button type="button" class="kind" data-wf="collage" aria-pressed="false">Collagen<sup class="kc"></sup></button></span></span>
       </p>
-      <a class="walk-hint" href="#werke" data-intro="fade"><span>Zu den Werken</span>
-        <svg viewBox="0 0 12 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 0v38M1 33l5 5 5-5"/></svg></a>
+      <div class="opening-foot" data-intro="fade">
+        <a class="walk-hint" href="#werke"><span>Zu den Werken</span>
+          <svg viewBox="0 0 12 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 0v38M1 33l5 5 5-5"/></svg></a>
+        <a class="kind kind--link kinds-novels" href="#romane">Romane</a>
+      </div>
     </div>
   </section>
 
@@ -231,12 +234,15 @@
       <h2 id="person-h" data-rise>Person</h2>
       <!-- Platzhalter: hier kommt Josts Porträt hin (Hochformat 4:5, z. B. assets/person/jost.jpg) -->
       <figure class="portrait"><div class="portrait-frame" role="img" aria-label="Platzhalter für ein Porträt von Jost Merscher"><span>Porträt folgt</span></div></figure>
+      <div class="person-text">
+      <p class="person-name">Jost Merscher</p>
       <dl class="facts">
         <div><dt>1952</dt><dd>geboren in Montreal</dd></div>
         <div><dt>Studium</dt><dd>Mathematik, Philosophie</dd></div>
         <div><dt>Werk</dt><dd>Gemälde, Objekte, Collagen</dd></div>
         <div><dt>Romane</dt><dd><i>Tage der Tauben</i> (2018, mit Martin Murch), <i>Letzter Reigen</i> (2020), <i>Vulkane, Paradiese und andere Zumutungen</i> (2024), Ganymed Edition</dd></div>
       </dl>
+      </div>
     </div>
   </section>
 
@@ -290,6 +296,6 @@
 
 <svg class="intro-frame" aria-hidden="true"><rect x="0.5" y="0.5" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
 
-<script src="assets/site.js?v=41" defer></script>
+<script src="assets/site.js?v=45" defer></script>
 </body>
 </html>
