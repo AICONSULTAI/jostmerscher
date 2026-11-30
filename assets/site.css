@@ -249,14 +249,6 @@ h2 .w-in { display: inline-block; }
 .text-link:hover span { background-size: 0 1px; background-position: 100% 100%; }
 .text-link svg { width: 14px; height: 14px; }
 
-/* Entwurfshinweis */
-.draft { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 14px; border-radius: 999px;
-  background: #171717; color: #e9e7e1; font: 400 12.5px/1.3 var(--sans); box-shadow: 0 10px 30px -12px rgb(0 0 0 / .4); transition: opacity .6s; }
-.draft strong { color: #fff; font-weight: 600; }
-.draft button { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
-.draft button:hover { background: rgb(255 255 255 / .1); }
-.draft svg { width: 12px; height: 12px; }
-.draft[hidden] { display: none; }
 
 /* Zeiger: ein ruhiger Kreis mit Wort, nur ueber Werken */
 .cursor { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; display: none; }
@@ -290,7 +282,6 @@ h2 .w-in { display: inline-block; }
 .intro [data-intro="fade"] { opacity: 0; }
 .intro .hang.is-first .art { clip-path: inset(0 0 100% 0); }
 .intro .hang.is-first .label { opacity: 0; }
-.intro .draft { opacity: 0; }
 
 /* ---------- Breiten ---------- */
 @media (max-width: 1000px) {
@@ -321,7 +312,6 @@ h2 .w-in { display: inline-block; }
   .book3d { --bh: min(420px, 110vw); }
   .facts div { grid-template-columns: 6.5em 1fr; }
   .viewer-img { max-height: calc(100svh - 190px); }
-  .draft { left: 16px; right: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { transition: none; }
@@ -331,5 +321,5 @@ h2 .w-in { display: inline-block; }
   .nav a[href="#verzeichnis"] { display: none; }
 }
 @media print {
-  .site-header, .draft, .filter, .viewer, .cursor, .walk-hint, .wall-meter { display: none !important; }
+  .site-header, .filter, .viewer, .cursor, .walk-hint, .wall-meter { display: none !important; }
 }

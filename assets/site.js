@@ -11,7 +11,6 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
   const header = $('.site-header');
-  const draft = $('.draft');
   const wall = $('#werke');
   const track = $('#track');
   const hangs = $$('.hang', track);
@@ -257,7 +256,7 @@
     hiddenSrc = sourceEl; sourceEl.style.visibility = 'hidden';
     const to = vImg.getBoundingClientRect();
     vBg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
-    [header, draft].forEach(el => el.animate([{ opacity: 0 }], { duration: 200, fill: 'forwards' }));
+    header.animate([{ opacity: 0 }], { duration: 200, fill: 'forwards' });
     vBars.forEach((b, n) => b.animate([{ opacity: 0, transform: `translateY(${n ? 12 : -12}px)` }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 560, easing: EASE, fill: 'backwards' }));
     const f = flip(from, to);
     vImg.animate([{ transform: f.t, boxShadow: wallShadow(f.s) }, { offset: .25, boxShadow: wallShadow(f.s) }, { transform: 'none', boxShadow: roomShadow }], { duration: 860, easing: GLIDE }).finished.finally(() => { busy = false; });
@@ -279,7 +278,7 @@
       hiddenSrc = null; busy = false;
       settle([vImg, vBg, ...vBars, viewer]);
     };
-    [header, draft].forEach(el => { const a = el.animate([{ opacity: 1 }], { duration: 400, delay: 200, fill: 'forwards' }); a.finished.then(() => a.cancel(), () => {}); });
+    { const a = header.animate([{ opacity: 1 }], { duration: 400, delay: 200, fill: 'forwards' }); a.finished.then(() => a.cancel(), () => {}); }
     const link = isOnWall() ? w.art : $(`.row a[data-i="${w.i}"]`);
     busy = true;
     if (reduce || !target) {
@@ -341,10 +340,6 @@
   viewer.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
   viewer.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); });
 
-  /* ---------- Entwurfshinweis ---------- */
-  try { if (sessionStorage.getItem('jm-draft') === '0') draft.hidden = true; } catch (e) {}
-  $('button', draft).addEventListener('click', () => { draft.hidden = true; try { sessionStorage.setItem('jm-draft', '0'); } catch (e) {} });
-
   /* ---------- Ein Takt fuer alles, was der Bewegung folgt ---------- */
   const lastK = [];
   const tick = () => {
@@ -401,7 +396,6 @@
     const foot = $('.opening-foot');
     if (foot) add(foot.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1300, delay: 900, easing: GLIDE, fill: 'backwards' }));
     $$('[data-intro="fade"]').forEach((el, n) => add(el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 1300 + n * 110, easing: EASE, fill: 'backwards' })));
-    if (!draft.hidden) add(draft.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 2100, fill: 'backwards' }));
     const art = arts[0], img = $('img', art), lab = $('.label', hangs[0]);
     const r = art.getBoundingClientRect();
     if (isH && r.width && r.top < innerHeight && r.bottom > 0) {
