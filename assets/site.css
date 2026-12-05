@@ -174,14 +174,14 @@ h2 .w-in { display: inline-block; }
 
 .rows { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
 .row { border-top: 1px solid var(--line); position: relative; }
-.row a { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 9rem minmax(0, 15rem) 2rem; align-items: baseline; gap: 16px; padding: 22px 0; text-decoration: none; position: relative; cursor: zoom-in; }
+.row a { display: grid; grid-template-columns: 3.5rem 64px minmax(0, 1fr) 9rem minmax(0, 15rem) 2rem; align-items: center; gap: 16px 20px; padding: 12px 0; text-decoration: none; position: relative; cursor: zoom-in; }
 .row a::before { content: ""; position: absolute; inset: -1px 0 auto; border-top: 1px solid var(--fg); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
 .row .nr { font: 500 13px/1 var(--sans); color: var(--fg-3); font-variant-numeric: tabular-nums; }
 .row .t { font: 400 clamp(1.3rem, 2vw, 1.75rem)/1.15 var(--serif); letter-spacing: -.015em; transition: transform .55s var(--ease); }
 .row .k, .row .m { font: 400 14px/1.4 var(--sans); color: var(--fg-2); }
 .row .m { color: var(--fg-3); }
 .row .go { justify-self: end; width: 16px; height: 16px; opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .45s var(--ease); align-self: center; }
-.row .thumb { display: none; }
+.row .thumb { display: block; width: 64px; height: 64px; object-fit: cover; background: var(--line); }
 .row a:hover::before, .row a:focus-visible::before { transform: scaleX(1); }
 .row a:hover .t { transform: translateX(14px); }
 .row a:hover .go, .row a:focus-visible .go { opacity: 1; transform: none; }
@@ -285,7 +285,8 @@ h2 .w-in { display: inline-block; }
 
 /* ---------- Breiten ---------- */
 @media (max-width: 1000px) {
-  .row a { grid-template-columns: 3.2rem minmax(0, 1fr) 7rem 2rem; }
+  .row a { grid-template-columns: 3.2rem 56px minmax(0, 1fr) 7rem 2rem; }
+  .row .thumb { width: 56px; height: 56px; }
   .row .m { display: none; }
   .person-text { grid-column: 1 / -1; }
   .portrait { grid-column: 1 / span 6; }
@@ -296,7 +297,9 @@ h2 .w-in { display: inline-block; }
   .bar { justify-content: flex-start; }
   .nav { gap: 16px; }
   .nav a { font-size: 13.5px; }
-  .opening .kinds { font-size: 6.6vw; }
+  .opening { min-height: 0; padding-top: calc(var(--header) + 14vh) !important; padding-bottom: 56px !important; }
+  .opening .kinds { font-size: 6.6vw; line-height: .98; }
+  .kinds-fit .kw { display: block; }
   .portrait { grid-column: 1 / -1; width: 72%; }
   .opening-in { gap: 28px; }
   .hang .art { width: 100%; }
