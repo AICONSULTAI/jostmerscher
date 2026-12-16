@@ -15,19 +15,68 @@
   const wall = $('#werke');
   const track = $('#track');
   const hangs = $$('.hang', track);
+  /* Ansicht B. Die Katalogseiten verwenden dieselben Werkdaten wie die Wand. */
   if (catalog) {
+    $('meta[name="theme-color"]')?.setAttribute('content', '#faf9f5');
     $('.ansicht a').removeAttribute('aria-current');
     $('.ansicht a:last-child').setAttribute('aria-current', 'page');
-    const heading = document.createElement('h1');
-    heading.innerHTML = 'Werke<sup aria-live="polite"></sup>';
-    $('.wall-head').prepend(heading);
-    $$('.wall-filter button').forEach(button => {
-      const cat = button.dataset.wf;
-      button.hidden = cat !== 'alle' && !hangs.some(h => h.dataset.cat === cat);
+    $('.brand').insertAdjacentHTML('afterbegin', `
+      <svg class="zeichen" viewBox="0 0 70 48" aria-hidden="true">
+        <path fill="#d53c20" d="M1 7 6 1C14 2 22 9 30 10L36 16Q25 23 19 34C22 23 13 10 1 7Z"/>
+        <path fill="#193f8c" d="M25 25C40 6 56 10 69 27C54 18 42 27 25 25Z"/>
+        <path fill="#edaa13" d="M6 38Q21 39 33 28Q41 30 54 28L35 40Q28 39 10 47Z"/>
+      </svg>`);
+    $('.wall-head').insertAdjacentHTML('afterbegin', '<h1>Werke</h1>');
+    $('.wall-head').insertAdjacentHTML('beforeend', `
+      <div class="density" role="group" aria-label="Anordnung der Werke">
+        <button type="button" aria-label="Galerie" title="Galerie" aria-pressed="true">
+          <svg viewBox="0 0 20 18" aria-hidden="true"><path d="M0 1h8v16H0zM11 1h9v16h-9z"/></svg>
+        </button>
+        <button type="button" aria-label="Kompakte Übersicht" title="Kompakte Übersicht" aria-pressed="false">
+          <svg viewBox="0 0 20 18" aria-hidden="true"><path d="M0 0h5v5H0zM7.5 0h5v5h-5zM15 0h5v5h-5zM0 6.5h5v5H0zM7.5 6.5h5v5h-5zM15 6.5h5v5h-5zM0 13h5v5H0zM7.5 13h5v5h-5zM15 13h5v5h-5z"/></svg>
+        </button>
+      </div>`);
+    const views = $$('.density button');
+    views.forEach((button, i) => button.addEventListener('click', () => {
+      views.forEach(v => v.setAttribute('aria-pressed', String(v === button)));
+      track.classList.toggle('compact', i === 1);
+      catalogStart(wall);
+    }));
+
+    $$('.wall-filter button, .index-filter button').forEach(button => {
+      const cat = button.dataset.wf || button.dataset.filter;
+      const total = hangs.filter(h => cat === 'alle' || h.dataset.cat === cat).length;
+      button.hidden = !total;
+      button.setAttribute('aria-label', button.textContent + ' (' + total + ')');
+      button.insertAdjacentHTML('beforeend', `<sup>${total}</sup>`);
     });
-    $$('img', track).forEach(img => {
-      img.sizes = '(max-width: 720px) 43vw, (max-width: 950px) 28vw, 21vw';
+    hangs.forEach((hang, i) => {
+      const img = $('img', hang);
+      const wide = +img.getAttribute('width') > 1.8 * img.getAttribute('height');
+      hang.classList.toggle('wide', wide);
+      img.sizes = wide ? '(max-width: 720px) 91vw, 51vw' : '(max-width: 720px) 44vw, 25vw';
+      if (i < 3) img.loading = 'eager';
+      $('.art', hang).removeAttribute('data-cursor');
+      $('.label', hang).addEventListener('click', () => $('.art', hang).click());
     });
+    $$('.section-head, .wall-head').forEach(head => head.classList.add('chapter'));
+    $$('.person h2, .contact h2').forEach(h => {
+      const head = document.createElement('div');
+      head.className = 'chapter';
+      h.before(head);
+      head.append(h);
+    });
+    $$('.chapter h2').forEach(h => h.removeAttribute('data-rise'));
+    $('.library .chapter').append($('.section-note'));
+    $('.mail').removeAttribute('data-roll');
+    const arrow = '<svg class="diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg>';
+    $$('.section-note a, .book-info a, .mail').forEach(a => a.insertAdjacentHTML('beforeend', arrow));
+    $('.site-footer .wrap').insertAdjacentHTML('beforeend', '<a href="#top">Nach oben ↑</a>');
+  }
+  function catalogStart(section) {
+    // Bei kürzeren Filterergebnissen den ersten Treffer unter dem Titel zeigen.
+    const top = section.getBoundingClientRect().top + scrollY - header.offsetHeight;
+    scrollTo({top, behavior: 'instant'});
   }
   const arts = hangs.map(h => $('.art', h));
   const stage = $('.wall-stage');
@@ -43,7 +92,6 @@
     root.classList.toggle('is-h', isH);
     const vis = shown();
     hangs.forEach((h, i) => h.classList.toggle('is-first', i === vis[0]));
-    if (catalog) $('.wall-head sup').textContent = vis.length;
     meterAll.textContent = String(vis.length).padStart(2, '0');
     if (!isH) { track.style.transform = ''; wall.style.removeProperty('--wall-h'); return; }
     wall.style.setProperty('--avail', Math.round(stage.clientHeight * .84) + 'px');
@@ -80,7 +128,21 @@
       if (e.target.id) navLinks.forEach(a => a.setAttribute('aria-current', String(a.hash === '#' + e.target.id)));
     });
   }, { rootMargin: '-50% 0px -50% 0px' });
-  $$('[data-room]', document.body).forEach(s => io.observe(s));
+  if (!catalog) $$('[data-room]', document.body).forEach(s => io.observe(s));
+  else {
+    let active;
+    const sections = navLinks.map(a => $(a.hash));
+    const markSection = () => {
+      const y = header.offsetHeight + 4;
+      const current = sections.filter(s => s.getBoundingClientRect().top <= y).pop() || wall;
+      if (current === active) return;
+      active = current;
+      navLinks.forEach(a => a.setAttribute('aria-current', String(a.hash === '#' + current.id)));
+    };
+    addEventListener('scroll', markSection, {passive: true});
+    addEventListener('resize', markSection);
+    markSection();
+  }
 
   /* Spruenge: weich anfahren; der Hinweis auf der Wand geht ein Stueck an ihr entlang */
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
@@ -89,6 +151,7 @@
     let top;
     if (id === '#top') top = 0;
     else { const el = id.length > 1 && $(id); if (!el) return; top = el.getBoundingClientRect().top + scrollY; }
+    if (catalog) top -= header.offsetHeight;
     e.preventDefault();
     scrollTo({ top, behavior: reduce ? 'instant' : 'smooth' });
     history.replaceState(null, '', id === '#top' ? location.pathname + location.search : id);
@@ -155,13 +218,14 @@
       wallEmpty.hidden = !none; wallEmpty.textContent = emptyText(cat);
       $('.wall-end').hidden = none; $('.wall-meter').style.visibility = none ? 'hidden' : '';
       measure();
-      if (wasOnWall && !catalog) {
+      if (catalog) catalogStart(wall);
+      else if (wasOnWall) {
         const top = isH ? wallTop : wall.getBoundingClientRect().top + scrollY;
         scrollTo({ top, behavior: 'instant' }); cur = 0;
       }
     };
     if (changed) {
-      if (!reduce && wasOnWall) {
+      if (!catalog && !reduce && wasOnWall) {
         track.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-in', fill: 'forwards' }).finished.then(() => {
           swap(); settle([track]);
           track.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: EASE });
@@ -179,9 +243,14 @@
     if (cat === idxCat) return;
     idxCat = cat;
     idxBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    const before = new Map(rows.filter(r => !r.hidden).map(r => [r, r.getBoundingClientRect().top]));
+    const before = catalog ? null : new Map(rows.filter(r => !r.hidden).map(r => [r, r.getBoundingClientRect().top]));
     rows.forEach(r => { r.hidden = !(cat === 'alle' || r.dataset.cat === cat); });
     rowsEmpty.hidden = rows.some(r => !r.hidden); rowsEmpty.textContent = emptyText(cat);
+    if (catalog) {
+      catalogStart($('#verzeichnis'));
+      showPlate(rows.find(r => !r.hidden));
+      return;
+    }
     if (reduce) return;
     rows.filter(r => !r.hidden).forEach((r, n) => {
       const top = r.getBoundingClientRect().top;
@@ -197,7 +266,36 @@
   /* Vorschau am Zeiger */
   const peek = $('.peek'), peekImg = $('img', peek);
   let peekOn = false, px = 0, py = 0, pxT = 0, pyT = 0;
-  if (fine) {
+  // Fester Platz neben dem Verzeichnis, auch beim Scrollen ohne Zeiger.
+  const showPlate = row => {
+    if (!row || row.classList.contains('current')) return;
+    const link = $('a', row);
+    const w = works[+link.dataset.i];
+    $('.row.current')?.classList.remove('current');
+    row.classList.add('current');
+    peekImg.src = w.small;
+    $('.plate-title', peek).textContent = w.title;
+  };
+  if (catalog) {
+    $('.index .wrap').append(peek);
+    peek.insertAdjacentHTML('beforeend', '<span class="plate-title"></span>');
+    rows.forEach(row => {
+      row.addEventListener('mouseenter', () => showPlate(row));
+      row.addEventListener('focusin', () => showPlate(row));
+    });
+    const previewHead = $('.index .chapter');
+    const syncPlate = () => {
+      if (!peek.offsetWidth) return;
+      const top = previewHead.getBoundingClientRect().bottom;
+      if (top >= innerHeight || top <= header.offsetHeight) return;
+      const current = $('.row.current', rowsEl)?.getBoundingClientRect();
+      if (current && current.bottom > top && current.top < innerHeight) return;
+      showPlate(rows.find(row => !row.hidden && row.getBoundingClientRect().bottom > top + 8));
+    };
+    addEventListener('scroll', syncPlate, {passive: true});
+    addEventListener('resize', syncPlate);
+    showPlate(rows[0]);
+  } else if (fine) {
     rows.forEach(r => r.addEventListener('mouseenter', () => {
       const w = works[+$('a', r).dataset.i];
       if (peekImg.getAttribute('src') !== w.small) {
@@ -212,7 +310,7 @@
   /* ---------- Zeiger ---------- */
   const cursor = $('.cursor'), cursorLabel = $('span', cursor);
   let mx = -200, my = -200, cx = -200, cy = -200;
-  addEventListener('pointermove', e => {
+  if (!catalog) addEventListener('pointermove', e => {
     mx = e.clientX; my = e.clientY;
     pxT = mx + 28; pyT = my - 120;
     if (!fine) return;
@@ -264,6 +362,10 @@
     root.style.overflow = 'hidden';
     cursor.classList.remove('is-on');
     const from = visibleRect(sourceEl);
+    if (catalog) {
+      if (!reduce) viewer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 210, easing: EASE });
+      return;
+    }
     if (reduce || !from) {
       viewer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduce ? 200 : 450, easing: EASE });
       return;
@@ -294,6 +396,12 @@
       hiddenSrc = null; busy = false;
       settle([vImg, vBg, ...vBars, viewer]);
     };
+    if (catalog) {
+      busy = true;
+      if (reduce) done();
+      else viewer.animate([{opacity: 1}, {opacity: 0}], {duration: 160, fill: 'forwards'}).finished.then(done);
+      return;
+    }
     { const a = header.animate([{ opacity: 1 }], { duration: 400, delay: 200, fill: 'forwards' }); a.finished.then(() => a.cancel(), () => {}); }
     const link = isOnWall() ? w.art : $(`.row a[data-i="${w.i}"]`);
     busy = true;
@@ -318,6 +426,7 @@
     if (busy) return;
     pos = (pos + dir + seq.length) % seq.length;
     const w = works[seq[pos]];
+    if (catalog && reduce) { fill(w); return; }
     if (reduce) {
       vImg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 70, fill: 'forwards' }).finished.then(() => { fill(w); settle([vImg]); vImg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 90 }); });
       return;
@@ -462,7 +571,7 @@
   addEventListener('load', measure);
   hangs.forEach(h => { const im = $('img', h); if (!im.complete) im.addEventListener('load', measure, { once: true }); });
   cur = wallTarget();
-  requestAnimationFrame(tick);
+  if (!catalog) requestAnimationFrame(tick);
 
   if (root.classList.contains('intro')) {
     const firstImg = $('img', arts[0]);
