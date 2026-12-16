@@ -20,13 +20,35 @@
     $('meta[name="theme-color"]')?.setAttribute('content', '#faf9f5');
     $('.ansicht a').removeAttribute('aria-current');
     $('.ansicht a:last-child').setAttribute('aria-current', 'page');
+    $('.brand').innerHTML = '<span>Jost Merscher</span>';
     $('.brand').insertAdjacentHTML('afterbegin', `
       <svg class="zeichen" viewBox="0 0 70 48" aria-hidden="true">
         <path fill="#d53c20" d="M1 7 6 1C14 2 22 9 30 10L36 16Q25 23 19 34C22 23 13 10 1 7Z"/>
-        <path fill="#193f8c" d="M25 25C40 6 56 10 69 27C54 18 42 27 25 25Z"/>
+        <path fill="#191917" d="M25 25C40 6 56 10 69 27C54 18 42 27 25 25Z"/>
         <path fill="#edaa13" d="M6 38Q21 39 33 28Q41 30 54 28L35 40Q28 39 10 47Z"/>
       </svg>`);
-    $('.wall-head').insertAdjacentHTML('afterbegin', '<h1>Werke</h1>');
+    const cover = $('#top');
+    cover.className = 'catalog-cover';
+    $('.opening-in', cover).hidden = true;
+    cover.insertAdjacentHTML('beforeend', `
+      <div class="cover-title">
+        <h1>Jost <i>Merscher</i></h1>
+        <p>Bildender Künstler <br>und Autor</p>
+      </div>
+      <div class="fragments" role="group" aria-label="Werkdetails"></div>
+      <div class="cover-controls">
+        <div class="turn">
+          <button type="button" aria-label="Vorherige Auswahl">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2m8-8-8 8 8 8"/></svg>
+          </button>
+          <button type="button" aria-label="Nächste Auswahl">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-8-8 8 8-8 8"/></svg>
+          </button>
+          <span aria-live="polite" aria-atomic="true"></span>
+        </div>
+        <a href="#werke"><span class="long-label">Zu den Werken</span><span class="short-label">Werke</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v21m-8-8 8 8 8-8"/></svg></a>
+      </div>`);
+    $('.wall-head').insertAdjacentHTML('afterbegin', '<h2>Werke</h2>');
     $('.wall-head').insertAdjacentHTML('beforeend', `
       <div class="density" role="group" aria-label="Anordnung der Werke">
         <button type="button" aria-label="Galerie" title="Galerie" aria-pressed="true">
@@ -50,12 +72,12 @@
       button.setAttribute('aria-label', button.textContent + ' (' + total + ')');
       button.insertAdjacentHTML('beforeend', `<sup>${total}</sup>`);
     });
-    hangs.forEach((hang, i) => {
+    hangs.forEach(hang => {
       const img = $('img', hang);
       const wide = +img.getAttribute('width') > 1.8 * img.getAttribute('height');
       hang.classList.toggle('wide', wide);
       img.sizes = wide ? '(max-width: 720px) 91vw, 51vw' : '(max-width: 720px) 44vw, 25vw';
-      if (i < 3) img.loading = 'eager';
+      img.loading = 'lazy';
       $('.art', hang).removeAttribute('data-cursor');
       $('.label', hang).addEventListener('click', () => $('.art', hang).click());
     });
@@ -131,13 +153,15 @@
   if (!catalog) $$('[data-room]', document.body).forEach(s => io.observe(s));
   else {
     let active;
+    const coverTitle = $('.cover-title');
     const sections = navLinks.map(a => $(a.hash));
     const markSection = () => {
       const y = header.offsetHeight + 4;
-      const current = sections.filter(s => s.getBoundingClientRect().top <= y).pop() || wall;
+      header.classList.toggle('on-cover', coverTitle.getBoundingClientRect().bottom > y);
+      const current = sections.filter(s => s.getBoundingClientRect().top <= y).pop() || null;
       if (current === active) return;
       active = current;
-      navLinks.forEach(a => a.setAttribute('aria-current', String(a.hash === '#' + current.id)));
+      navLinks.forEach(a => a.setAttribute('aria-current', String(!!current && a.hash === '#' + current.id)));
     };
     addEventListener('scroll', markSection, {passive: true});
     addEventListener('resize', markSection);
@@ -153,7 +177,8 @@
     else { const el = id.length > 1 && $(id); if (!el) return; top = el.getBoundingClientRect().top + scrollY; }
     if (catalog) top -= header.offsetHeight;
     e.preventDefault();
-    scrollTo({ top, behavior: reduce ? 'instant' : 'smooth' });
+    const longJump = catalog && Math.abs(top - scrollY) > innerHeight * 3;
+    scrollTo({ top, behavior: reduce || longJump ? 'instant' : 'smooth' });
     history.replaceState(null, '', id === '#top' ? location.pathname + location.search : id);
   }));
 
@@ -445,6 +470,55 @@
       const n = works[seq[(pos + dir + seq.length) % seq.length]]; const pre = new Image(); pre.src = n.mid;
     });
   };
+
+  // Titelseite von B. Jeder Ausschnitt verweist auf das vollständige Werk.
+  if (catalog) {
+    const strip = $('.fragments');
+    const pageLabel = $('.turn span');
+    const sets = [
+      ['22', '05', '20', '01'],
+      ['06', '21', '13', '19'],
+      ['17', '09', '16', '11']
+    ].map(ids => ids.map(id => works.find(w => w.href.endsWith('/werk-' + id + '.jpg'))).filter(Boolean))
+      .filter(set => set.length === 4);
+    if (!sets.length) sets.push(works.slice(0, 4));
+    let page = 0, request = 0;
+    const turn = async direction => {
+      const current = ++request;
+      page = (page + direction + sets.length) % sets.length;
+      const selection = sets[page];
+      const links = selection.map(w => {
+        const link = document.createElement('a');
+        link.href = w.href;
+        link.dataset.title = w.title;
+        link.setAttribute('aria-label', w.title + ' – ganzes Werk ansehen');
+        const image = new Image();
+        image.alt = 'Detail aus „' + w.title + '“';
+        image.fetchPriority = 'high';
+        image.src = w.mid;
+        link.append(image);
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+          event.preventDefault();
+          open(w.i, link, selection.map(item => item.i));
+        });
+        return link;
+      });
+      // Beim Blättern erst umschalten, wenn alle vier Bilder bereit sind.
+      if (direction) {
+        await Promise.all(links.map(link => $('img', link).decode().catch(() => {})));
+        if (current !== request) return;
+      }
+      strip.replaceChildren(...links);
+      pageLabel.textContent = 'Werkdetails ' + (page + 1) + ' / ' + sets.length;
+      if (direction && !reduce) strip.animate([{opacity: .3}, {opacity: 1}], {duration: 380, easing: EASE});
+    };
+    $$('.turn button').forEach((button, i) => {
+      button.hidden = sets.length < 2;
+      button.addEventListener('click', () => turn(i ? 1 : -1));
+    });
+    turn(0);
+  }
 
   arts.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); open(i, a, shown()); }));
   rowsEl.addEventListener('click', e => {

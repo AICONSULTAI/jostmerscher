@@ -27,7 +27,7 @@
   scroll-padding-top: var(--header);
   transition: none;
 }
-.katalog :is(.opening, .wall-end, .wall-meter, .cursor, .portrait:has(.portrait-frame)) { display: none; }
+.katalog :is(.opening, .opening-in[hidden], .wall-end, .wall-meter, .cursor, .portrait:has(.portrait-frame)) { display: none; }
 .katalog main { padding-top: var(--header); }
 .katalog .site-header { background: var(--bg); }
 .katalog .site-header::before, .katalog .site-header::after { display: none; }
@@ -166,15 +166,15 @@
 .katalog .facts div { grid-template-columns: 22% 1fr; padding: 1.6em 0; }
 .katalog .facts dd { font-size: clamp(20px, 1.75vw, 32px); line-height: 1.28; }
 .katalog .contact, .katalog .site-footer {
-  --bg: #152f59; --fg: #fffcf1; --fg-2: #e6e9f4; --line: #ffffff52;
+  --bg: #141413; --fg: #f5f4ef; --fg-2: #e4e3de; --line: #ffffff52;
   background: var(--bg); color: var(--fg);
 }
 .katalog .contact .wrap { min-height: calc(100svh - var(--header) - 72px); padding-bottom: 60px; }
 .katalog .contact .chapter { border-color: transparent; border-bottom: 1px solid var(--line); }
 .katalog .mail { display: inline-block; margin: 12svh 0 2svh; font-size: min(7vw, 128px); letter-spacing: -.052em; }
-.katalog .mail .diagonal { color: #ffbf3d; transition: transform .3s; }
+.katalog .mail .diagonal { color: #f5f4ef; transition: transform .3s; }
 .katalog .mail:hover .diagonal { transform: translate(6%, -6%); }
-.katalog :is(.contact, .site-footer) :focus-visible { outline-color: #ffbf3d; }
+.katalog :is(.contact, .site-footer) :focus-visible { outline-color: #f5f4ef; }
 .katalog .site-footer { color: var(--fg-2); padding-block: 20px; }
 .katalog .site-footer .wrap { align-items: center; }
 .katalog .viewer-stage { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
@@ -285,4 +285,109 @@
   .katalog .brand { display: none; }
   .katalog .nav { width: calc(100% - 62px); justify-content: space-between; }
   .katalog .nav a[href] { font-size: clamp(9px, 2.6vw, 13px); }
+}
+
+/* B · Titelblatt mit vier Ausschnitten aus dem Bestand */
+.katalog .on-cover .brand span { opacity: 0; pointer-events: none; }
+.katalog .cover-controls .short-label { display: none; }
+.katalog .catalog-cover {
+  width: var(--wrap); margin: auto;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  height: clamp(min(39vw, 720px), 98svh - var(--header), min(70vw, 1060px));
+  border-top: 1px solid var(--fg);
+}
+.katalog .cover-title {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding: clamp(25px, 4.8svh, 70px) 0 clamp(32px, 6svh, 90px);
+}
+.katalog .cover-title h1 {
+  margin: 0 0 0 -.012em; font: 370 min(12.5vw, 226px)/.87 var(--serif);
+  letter-spacing: -.065em; word-spacing: .05em; white-space: nowrap;
+}
+.katalog .cover-title i { font-weight: 340; letter-spacing: -.06em; }
+.katalog .cover-title p {
+  margin: 0 0 .32em; font: 440 clamp(16px, 1.53vw, 28px)/1.22 var(--sans);
+  letter-spacing: -.025em;
+}
+.katalog .fragments { display: flex; gap: clamp(8px, 1vw, 20px); }
+.katalog .fragments a {
+  flex: 1 1 0; display: block; position: relative; overflow: hidden;
+  cursor: zoom-in; background: var(--line);
+}
+.katalog .fragments a:nth-child(1) { flex-grow: 1.2; }
+.katalog .fragments a:nth-child(2) { flex-grow: .8; }
+.katalog .fragments a:nth-child(3) { flex-grow: 1.1; }
+.katalog .fragments img {
+  position: absolute; width: 100%; height: 100%; object-fit: cover; transform: scale(1.35);
+}
+.katalog .fragments a::after {
+  content: attr(data-title); position: absolute; left: 12px; bottom: 12px;
+  max-width: calc(100% - 24px); background: var(--bg); color: var(--fg);
+  font: 430 16px/1.2 var(--serif); padding: 6px 10px; opacity: 0;
+}
+.katalog .fragments a:focus-visible::after { opacity: 1; }
+@media (hover: hover) {
+  .katalog .fragments a:hover::after { opacity: 1; }
+}
+.katalog .fragments img[src*="werk-22-"] { transform-origin: 40% 43%; }
+.katalog .fragments img[src*="werk-20-"] { transform-origin: 70% 20%; }
+.katalog .fragments img[src*="werk-01-"] { transform-origin: 39% 50%; }
+.katalog .cover-controls, .katalog .turn, .katalog .cover-controls a {
+  display: flex; align-items: center;
+}
+.katalog .cover-controls {
+  justify-content: space-between; padding-block: clamp(15px, 2.8svh, 42px);
+  font: 480 clamp(14px, 1.04vw, 18px)/1 var(--sans);
+}
+.katalog .turn { gap: 10px; }
+.katalog .turn span { margin-left: 10px; font-variant-numeric: tabular-nums; }
+.katalog .cover-controls svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.35; }
+.katalog .turn button {
+  display: grid; place-items: center; padding: 0; cursor: pointer;
+  border: 1px solid #a6a59f; background: transparent; border-radius: 50%;
+  width: 46px; height: 46px;
+}
+.katalog .turn button[hidden] { display: none; }
+.katalog .turn button:hover { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+.katalog .cover-controls a { gap: 12px; min-height: 44px; text-decoration: none; }
+.katalog .cover-controls a:hover { color: var(--red); }
+@media (prefers-reduced-motion: no-preference) {
+  .katalog .brand span { transition: opacity .25s; }
+  .katalog .turn button { transition: background .25s, color .25s; }
+  .katalog .fragments a::after { transition: opacity .25s; }
+  .katalog .fragments a { transition: flex-grow .65s var(--ease); }
+  .katalog .fragments a:focus-visible { flex-grow: 1.65; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .katalog .fragments a:hover { flex-grow: 1.65; }
+}
+@media (max-width: 720px) and (min-height: 501px) {
+  .katalog .catalog-cover { height: clamp(456px, 100svh - var(--header) - 12px, 144vw + 130px); }
+  .katalog .cover-title { display: block; padding-block: 4svh; }
+  .katalog .cover-title h1 { font-size: 15.6vw; }
+  .katalog .cover-title p { margin: 16px 0 0; font-size: 15px; }
+  .katalog .cover-title br { display: none; }
+  .katalog .fragments { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
+  .katalog .on-cover .brand { margin-inline: auto; justify-content: center; }
+  .katalog .on-cover .brand span { position: absolute; }
+}
+@media (max-width: 720px) {
+  .katalog .cover-controls { font-size: 12px; padding-block: 14px; }
+  .katalog .turn { gap: 6px; }
+  .katalog .turn button { width: 39px; height: 39px; }
+  .katalog .turn span { margin-left: 4px; }
+  .katalog .cover-controls a { gap: 5px; }
+  .katalog .cover-controls svg { width: 17px; }
+}
+@media (max-height: 500px) {
+  .katalog .cover-title { padding-block: 12px 20px; }
+  .katalog .cover-title h1 { font-size: 9vw; }
+  .katalog .cover-title p { font-size: 14px; }
+  .katalog .cover-controls { padding-block: 7px; }
+  .katalog .catalog-cover { min-height: 308px; }
+}
+
+@media (max-width: 370px) {
+  .katalog .cover-controls .short-label { display: inline; }
+  .katalog .cover-controls .long-label { display: none; }
 }
