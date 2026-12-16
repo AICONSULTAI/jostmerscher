@@ -1,0 +1,75 @@
+/* Der Schalter liegt im freien Rand über dem Namen. */
+.ansicht {
+  position: absolute; top: 2px; left: var(--gutter); z-index: 1;
+  pointer-events: auto; display: flex; padding: 1px;
+  border-radius: 20px; background: color-mix(in srgb, var(--fg) 9%, var(--bg));
+}
+.ansicht a {
+  display: grid; place-items: center; width: 26px; height: 20px;
+  border-radius: 20px; text-decoration: none; font: 600 11px/1 var(--sans);
+}
+.ansicht a:hover { text-decoration: underline; }
+.ansicht [aria-current] { background: #b53126; color: white; }
+
+.katalog .opening, .katalog .wall-end { display: none; }
+.katalog .brand { font-size: 24px; letter-spacing: -.035em; }
+.katalog .bar { padding-top: 9px; }
+.katalog .wall { padding-top: var(--header); }
+:root.katalog .wall-head {
+  margin-inline: var(--gutter); padding: 22px 0 18px;
+  border-bottom: 1px solid var(--line); align-items: baseline;
+}
+.katalog h1 {
+  margin: 0; font: 330 clamp(56px, 7.6vw, 128px)/1 var(--serif);
+  letter-spacing: -.055em;
+}
+.katalog h1 sup {
+  vertical-align: top; display: inline-block; margin: .85em 0 0 .6em;
+  font: 450 clamp(14px, 1.2vw, 20px)/1 var(--sans);
+  letter-spacing: 0; color: var(--fg-3);
+}
+.katalog .wall-filter { gap: clamp(16px, 2.4vw, 40px); }
+.katalog .wall-filter button {
+  background: none; border: 0; color: var(--fg-3); padding: 0; font-size: 15px;
+}
+.katalog .wall-filter button:is(:hover,[aria-pressed=true]) {
+  color: var(--fg); text-decoration: underline; text-underline-offset: 6px;
+}
+:root.katalog .wall-track {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4.5vw 3vw; padding-top: clamp(28px, 3.5vw, 64px);
+}
+.katalog .hang { margin: 0; display: grid; grid-template-rows: min(22vw, 410px) auto; align-items: end; }
+.katalog .hang[hidden] { display: none; }
+:root.katalog .hang .art {
+  justify-self: center; width: min(100%, min(22vw, 410px) * var(--ar)); height: auto;
+  clip-path: none; box-shadow: none; transition: none;
+}
+:root.katalog .hang .art img { object-fit: contain; transform: none; }
+:root.katalog .hang .label {
+  align-self: start; text-align: center; opacity: 1; transform: none; transition: none;
+}
+.katalog .label b { font-size: clamp(17px, 1.35vw, 24px); letter-spacing: -.02em; }
+.katalog .label span:last-child { display: none; }
+.katalog .art:is(:hover,:focus-visible) + .label b { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 950px) {
+  :root.katalog .wall-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .katalog .hang { grid-template-rows: 29vw auto; }
+  :root.katalog .hang .art { width: min(100%, 29vw * var(--ar)); }
+}
+@media (max-width: 720px) {
+  .katalog .bar { display: block; padding-top: 0; }
+  .katalog .brand { display: block; width: fit-content; margin: auto; padding: 7px 0 0; font-size: 21px; }
+  .katalog .ansicht { top: 9px; }
+  .katalog .nav { justify-content: space-between; gap: 4px; }
+  .katalog .nav a[href] { display: block; font-size: clamp(11px, 3.2vw, 13px); }
+  :root.katalog .wall-head { gap: 6px; padding: 14px 0 4px; }
+  .katalog .wall-filter button { font-size: 13px; }
+  :root.katalog .wall-track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 5vw; }
+  .katalog .hang { grid-template-rows: 48vw auto; }
+  :root.katalog .hang .art { width: min(100%, 48vw * var(--ar)); }
+  .katalog .label b { font-size: 15px; }
+}
+@media (max-height: 650px), (max-width: 720px) {
+  :root.katalog .wall-head { position: relative; top: auto; }
+}
