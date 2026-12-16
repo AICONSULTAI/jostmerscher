@@ -33,7 +33,6 @@
     cover.insertAdjacentHTML('beforeend', `
       <div class="cover-title">
         <h1>Jost <i>Merscher</i></h1>
-        <p>Bildender Künstler <br>und Autor</p>
       </div>
       <div class="fragments" role="group" aria-label="Werkdetails"></div>
       <div class="cover-controls">
@@ -205,17 +204,23 @@
   const rowsEl = $('#rows');
   const works = hangs.map((h, i) => {
     const a = $('.art', h), img = $('img', a), lab = $$('.label > *', h);
+    const title = lab[0].textContent;
+    const date = title.match(/, \d{1,2}\.\d{1,2}\.(\d{4})$/);
     return {
+      indexTitle: date ? title.slice(0, date.index) : title,
+      year: h.dataset.year || date?.[1] || 'NA',
       i, cat: h.dataset.cat, href: a.getAttribute('href'), mid: img.getAttribute('src'),
       small: img.getAttribute('src').replace('-1200', '-800'), alt: img.alt,
       w: +img.getAttribute('width'), h: +img.getAttribute('height'),
-      title: lab[0].textContent, kind: lab[1].textContent, meta: lab[2].textContent, art: a
+      title, kind: lab[1].textContent, meta: lab[2].textContent, art: a
     };
   });
   rowsEl.innerHTML = works.map(w => `<li class="row" data-cat="${w.cat}"><a href="${w.href}" data-i="${w.i}">
       <span class="nr">${String(w.i + 1).padStart(2, '0')}</span>
       <img class="thumb" src="${w.small}" alt="" loading="lazy" width="56" height="56">
-      <span class="t">${w.title}</span><span class="k">${w.kind}</span><span class="m">${w.meta}</span>
+      <span class="t">${w.indexTitle}</span>
+      <span class="year" title="Entstehungsjahr"><span class="visually-hidden">Entstehungsjahr </span>${w.year}</span>
+      <span class="k">${w.kind}</span><span class="m">${w.meta}</span>
       <svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>`).join('');
   const rows = $$('.row', rowsEl);
 
