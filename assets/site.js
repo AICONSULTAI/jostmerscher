@@ -1,6 +1,7 @@
 /* Jost Merscher – Version 2.1 (nach Gespräch mit Jost, 29.11.2026): Werkarten als Filter, Wand unter dem Kopf, Romane */
 (() => {
   const root = document.documentElement;
+  const catalog = root.classList.contains('katalog');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -14,6 +15,20 @@
   const wall = $('#werke');
   const track = $('#track');
   const hangs = $$('.hang', track);
+  if (catalog) {
+    $('.ansicht a').removeAttribute('aria-current');
+    $('.ansicht a:last-child').setAttribute('aria-current', 'page');
+    const heading = document.createElement('h1');
+    heading.innerHTML = 'Werke<sup aria-live="polite"></sup>';
+    $('.wall-head').prepend(heading);
+    $$('.wall-filter button').forEach(button => {
+      const cat = button.dataset.wf;
+      button.hidden = cat !== 'alle' && !hangs.some(h => h.dataset.cat === cat);
+    });
+    $$('img', track).forEach(img => {
+      img.sizes = '(max-width: 720px) 43vw, (max-width: 950px) 28vw, 21vw';
+    });
+  }
   const arts = hangs.map(h => $('.art', h));
   const stage = $('.wall-stage');
   const meterNow = $('#meter-now'), meterFill = $('#meter-fill'), meterAll = $('#meter-all');
@@ -24,10 +39,11 @@
   /* ---------- Wand: horizontal auf breiten Schirmen ---------- */
   let isH = false, dist = 0, wallTop = 0, wallH = 0, cur = 0, offs = [];
   const measure = () => {
-    isH = innerWidth >= 900 && innerHeight >= 560 && !reduce;
+    isH = !catalog && innerWidth >= 900 && innerHeight >= 560 && !reduce;
     root.classList.toggle('is-h', isH);
     const vis = shown();
     hangs.forEach((h, i) => h.classList.toggle('is-first', i === vis[0]));
+    if (catalog) $('.wall-head sup').textContent = vis.length;
     meterAll.textContent = String(vis.length).padStart(2, '0');
     if (!isH) { track.style.transform = ''; wall.style.removeProperty('--wall-h'); return; }
     wall.style.setProperty('--avail', Math.round(stage.clientHeight * .84) + 'px');
@@ -75,7 +91,7 @@
     else { const el = id.length > 1 && $(id); if (!el) return; top = el.getBoundingClientRect().top + scrollY; }
     e.preventDefault();
     scrollTo({ top, behavior: reduce ? 'instant' : 'smooth' });
-    history.replaceState(null, '', id === '#top' ? location.pathname : id);
+    history.replaceState(null, '', id === '#top' ? location.pathname + location.search : id);
   }));
 
   /* ---------- Ueberschriften: Woerter steigen aus ihrer Zeile ---------- */
@@ -139,7 +155,7 @@
       wallEmpty.hidden = !none; wallEmpty.textContent = emptyText(cat);
       $('.wall-end').hidden = none; $('.wall-meter').style.visibility = none ? 'hidden' : '';
       measure();
-      if (wasOnWall) {
+      if (wasOnWall && !catalog) {
         const top = isH ? wallTop : wall.getBoundingClientRect().top + scrollY;
         scrollTo({ top, behavior: 'instant' }); cur = 0;
       }
@@ -424,7 +440,7 @@
   /* Einstieg: die Zeile der Werkarten genau auf die Breite setzen */
   const fitLine = $('.kinds-fit'), fitBox = $('.opening-in');
   const fit = () => {
-    if (!fitLine) return;
+    if (catalog || !fitLine) return;
     /* zweimal messen: die Schrift passt ihre Form der Größe an (optische Größen), daher ist die Breite nicht linear */
     let fs = 100;
     for (let k = 0; k < 3; k++) {
