@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111110">
+<meta name="robots" content="noindex,nofollow">
+<title>Jost Merscher · Bildpaare</title>
+<link rel="stylesheet" href="assets/paare.css">
+<script src="assets/paare.js" defer></script>
+</head>
+<body>
+<header>
+<nav class="switch" aria-label="Ansicht wechseln"><a href="./">A</a><a href="./?ansicht=b">B</a><a href="./?ansicht=c">C</a><a href="d.html" aria-current="page">D</a></nav>
+<h1><a href="#werke">Jost <em>Merscher</em></a></h1>
+<nav class="menu" aria-label="Hauptnavigation">
+<a href="#werke">Bildpaare</a><a href="#verzeichnis">Verzeichnis</a><a href="#romane">Romane</a><a href="#person">Person</a><a href="#kontakt">Kontakt</a>
+</nav>
+</header>
+<main>
+<section id="werke" aria-label="Bildpaare">
+<div class="pair"></div>
+<div class="tray">
+<div class="tools"><span id="choose">Bild wechseln</span><button data-side="0">Links</button><button data-side="1">Rechts</button><button class="swap" title="Seiten tauschen">Tauschen ⇄</button></div>
+<div class="cuts" role="group" aria-labelledby="choose"></div>
+</div>
+</section>
+<section id="verzeichnis" hidden>
+<div class="head"><h2>Verzeichnis</h2>
+<div class="filters"><button data-cat="alle" aria-pressed="true">Alle</button><button data-cat="gemaelde">Gemälde</button><button data-cat="collage">Collagen</button></div></div>
+<div id="list"></div>
+</section>
+<section id="romane" hidden><h2>Romane</h2><div id="titles"></div><article id="book"></article></section>
+<section id="person" hidden><h2>Person</h2>
+<div class="bio"><figure><button id="shelf"><img src="assets/works/werk-15-1200.jpg" alt="Werk 15 vor einem Bücherregal"></button><figcaption>Werk 15 · Collage</figcaption></figure>
+<div><p>Jost Merscher wurde 1952 in Montreal geboren. Er studierte Mathematik und Philosophie.</p>
+<p>Zu seinem Werk gehören <a href="#werke">Gemälde, Objekte und Collagen</a>. Seine <a href="#romane">Romane</a> erscheinen bei der Ganymed Edition.</p></div></div></section>
+<section id="kontakt" hidden><h2>Kontakt</h2>
+<div class="letter"><a class="mail" href="mailto:kontakt@jostmerscher.de">kontakt@<br>jostmerscher.de</a>
+<button id="copy">Adresse kopieren</button></div>
+<p>Bücher und Leseproben bei der <a href="https://www.ganymed-edition.de/autoren-bei-ganymed/jost-merscher/">Ganymed Edition ↗</a></p></section>
+</main>
+<footer><span>© 2026 Jost Merscher</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+<dialog aria-label="Werkansicht"><button id="close" aria-label="Schließen">×</button><img alt=""><div><button id="prev" aria-label="Zurück">←</button><span aria-live="polite"></span><button id="next" aria-label="Weiter">→</button></div></dialog>
+<noscript><a href="./">Zur Werkübersicht ohne JavaScript</a></noscript>
+</body></html>
