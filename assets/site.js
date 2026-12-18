@@ -1,6 +1,7 @@
 /* Jost Merscher – Version 2.1 (nach Gespräch mit Jost, 29.11.2026): Werkarten als Filter, Wand unter dem Kopf, Romane */
 (() => {
   const root = document.documentElement;
+  const folded = root.classList.contains("leporello");
   const catalog = root.classList.contains('katalog');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -17,9 +18,9 @@
   const hangs = $$('.hang', track);
   /* Ansicht B. Die Katalogseiten verwenden dieselben Werkdaten wie die Wand. */
   if (catalog) {
-    $('meta[name="theme-color"]')?.setAttribute('content', '#faf9f5');
+    $('meta[name="theme-color"]')?.setAttribute('content', folded ? '#ffffff' : '#faf9f5');
     $('.ansicht a').removeAttribute('aria-current');
-    $('.ansicht a:last-child').setAttribute('aria-current', 'page');
+    $$('.ansicht a')[folded ? 2 : 1].setAttribute('aria-current', 'page');
     $('.brand').innerHTML = '<span>Jost Merscher</span>';
     $('.brand').insertAdjacentHTML('afterbegin', `
       <svg class="zeichen" viewBox="0 0 70 48" aria-hidden="true">
@@ -47,6 +48,19 @@
         </div>
         <a href="#werke"><span class="long-label">Zu den Werken</span><span class="short-label">Werke</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v21m-8-8 8 8 8-8"/></svg></a>
       </div>`);
+    if (folded) {
+      const strip = $('.fragments', cover);
+      strip.className = 'fold-strip';
+      strip.setAttribute('aria-label', 'Leporello');
+      const toggle = document.createElement('button');
+      toggle.className = 'unfold';
+      toggle.textContent = 'Auffalten';
+      toggle.addEventListener('click', () => {
+        const flat = strip.classList.toggle('flat');
+        toggle.textContent = flat ? 'Falten' : 'Auffalten';
+      });
+      $('.turn', cover).after(toggle);
+    }
     $('.wall-head').insertAdjacentHTML('afterbegin', '<h2>Werke</h2>');
     $('.wall-head').insertAdjacentHTML('beforeend', `
       <div class="density" role="group" aria-label="Anordnung der Werke">
@@ -476,16 +490,23 @@
     });
   };
 
-  // Titelseite von B. Jeder Ausschnitt verweist auf das vollständige Werk.
+  // Titelseiten B und C. Die Bildauswahl wird aus den Originalen zusammengestellt.
   if (catalog) {
-    const strip = $('.fragments');
+    const strip = $(folded ? '.fold-strip' : '.fragments');
     const pageLabel = $('.turn span');
-    const sets = [
+    const pages = folded ? [
+      ['22', '05', '20', '09', '19'],
+      ['01', '06', '12', '07', '16'],
+      ['17', '18', '21', '13', '15'],
+      ['02', '03', '04', '08', '23'],
+      ['14', '10', '11']
+    ] : [
       ['22', '05', '20', '01'],
       ['06', '21', '13', '19'],
       ['17', '09', '16', '11']
-    ].map(ids => ids.map(id => works.find(w => w.href.endsWith('/werk-' + id + '.jpg'))).filter(Boolean))
-      .filter(set => set.length === 4);
+    ];
+    const sets = pages.map(ids => ids.map(id => works.find(w => w.href.endsWith('/werk-' + id + '.jpg'))).filter(Boolean))
+      .filter(set => folded ? set.length : set.length === 4);
     if (!sets.length) sets.push(works.slice(0, 4));
     let page = 0, request = 0;
     const turn = async direction => {
@@ -514,8 +535,12 @@
         await Promise.all(links.map(link => $('img', link).decode().catch(() => {})));
         if (current !== request) return;
       }
+      if (folded) {
+        strip.style.setProperty('--sheets', links.length);
+        strip.scrollLeft = 0;
+      }
       strip.replaceChildren(...links);
-      pageLabel.textContent = 'Werkdetails ' + (page + 1) + ' / ' + sets.length;
+      pageLabel.textContent = (folded ? 'Leporello ' : 'Werkdetails ') + (page + 1) + ' / ' + sets.length;
       if (direction && !reduce) strip.animate([{opacity: .3}, {opacity: 1}], {duration: 380, easing: EASE});
     };
     $$('.turn button').forEach((button, i) => {

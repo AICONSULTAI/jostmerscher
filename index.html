@@ -21,12 +21,14 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=65">
-<link rel="stylesheet" href="assets/vergleich.css?v=4">
+<link rel="stylesheet" href="assets/vergleich.css?v=5">
 <script>
   /* Vor dem ersten Bild: JS-Klasse und, beim ersten Besuch der Sitzung, die Eroeffnung */
   (function () {
     var d = document.documentElement; d.classList.add('js');
-    if (new URLSearchParams(location.search).get('ansicht') === 'b') {
+    var view = new URLSearchParams(location.search).get('ansicht');
+    if (view === 'b' || view === 'c') {
+      if (view === 'c') d.classList.add('leporello');
       d.classList.add('katalog');
       return;
     }
@@ -67,6 +69,7 @@
   <nav class="ansicht" aria-label="Ansicht wechseln">
     <a href="./" aria-label="A – Original" aria-current="page">A</a>
     <a href="?ansicht=b" aria-label="B – Werkübersicht">B</a>
+    <a href="?ansicht=c" aria-label="C – Leporello">C</a>
   </nav>
   <div class="bar">
     <a class="brand" href="#top" data-intro="fade">Jost Merscher</a>
@@ -347,6 +350,6 @@
 
 <svg class="intro-frame" aria-hidden="true"><rect x="0.5" y="0.5" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
 
-<script src="assets/site.js?v=68" defer></script>
+<script src="assets/site.js?v=69" defer></script>
 </body>
 </html>

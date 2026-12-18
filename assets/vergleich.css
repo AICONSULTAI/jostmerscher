@@ -383,3 +383,90 @@
   .katalog .cover-controls .short-label { display: inline; }
   .katalog .cover-controls .long-label { display: none; }
 }
+
+/* C – Die Falze liegen abwechselnd vorn und hinten. */
+:root.leporello { --bg: #fff; --fg: #10100f; --line: #dededa; }
+.leporello .zeichen { display: none; }
+.leporello .brand, .leporello .chapter h2, .leporello .row .t,
+.leporello .label b, .leporello .book-info h3, .leporello .person-name {
+  font-family: var(--sans); font-weight: 540; font-style: normal;
+}
+.leporello .chapter h2 { font-size: calc(.78 * var(--title)); }
+.leporello .row .t { font-size: clamp(15px,1.25vw,22px); }
+.leporello .label b { font-size: clamp(15px,1.2vw,22px); }
+.leporello .catalog-cover {
+  height: clamp(min(43vw, 780px), 98svh - var(--header), min(68vw, 1140px));
+  border: none; grid-template-rows: 1fr auto auto;
+}
+.leporello .cover-title { grid-row: 2; padding: 0; }
+.leporello .cover-title h1, .leporello .cover-title i {
+  font: 560 min(12.9vw, 234px)/1 var(--sans); letter-spacing: -.067em;
+}
+.leporello .cover-title h1 { margin-left: -.035em; word-spacing: .045em; }
+.fold-strip {
+  display:flex; grid-row: 1; align-items: center; justify-content: center;
+  min-height: 0; padding-block: 1.5vh 4vh;
+}
+.fold-strip a {
+  position: relative; flex: 0 0 calc(100% / var(--sheets)); height: 100%;
+  max-width: 32%; container-type: inline-size; cursor: zoom-in;
+}
+.fold-strip img, .fold-strip a::after {
+  position: absolute; inset: 0; width: calc(100% + .5px); height: 100%;
+  object-fit: cover; transform-origin: left center;
+  transform: perspective(400cqw) rotateY(40deg) scaleX(1.652);
+}
+.fold-strip a:nth-child(even) img, .fold-strip a:nth-child(even)::after {
+  transform-origin: right center;
+  transform: perspective(400cqw) rotateY(-40deg) scaleX(1.652);
+}
+.fold-strip a::after {
+  content: ''; pointer-events: none;
+  background: linear-gradient(90deg, transparent 3%, #130d051a 90%, #130d052e);
+}
+.fold-strip a:nth-child(even)::after { background: linear-gradient(90deg,#130d0570,#130d0526); }
+.fold-strip a:hover::after, .fold-strip a:focus-visible::after { opacity: .15; }
+.fold-strip.flat a img, .fold-strip.flat a::after { transform: none; }
+.fold-strip.flat a::after { opacity: 0; }
+.fold-strip.flat a img { width: 96%; left: 2%; object-fit: contain; }
+.leporello .unfold {
+  background: none; border: 0; padding: 14px 0; font: inherit; color: inherit;
+  cursor:pointer; text-decoration: underline; text-underline-offset: .32em;
+}
+.leporello .unfold:hover { color: var(--red); }
+.leporello .turn button { border: none; border-radius: 0; }
+.leporello .turn svg { width: 28px; }
+.leporello .turn button:hover { color: var(--red); background: transparent; }
+@media (prefers-reduced-motion:no-preference) {
+  .fold-strip img, .fold-strip a::after { transition: transform .6s var(--ease-io), opacity .4s; }
+}
+@media (max-width: 720px) and (min-height: 501px) {
+  .leporello .catalog-cover { height: clamp(460px, 98svh - var(--header), 172vw); }
+  .leporello .cover-title h1, .leporello .cover-title i { font-size: 19vw; line-height: .97; }
+  .leporello .cover-title i { display: block; }
+  .fold-strip { justify-content: start; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 2vh; }
+  .fold-strip a { max-width: none; flex-basis: 39%; scroll-snap-align: start; }
+  .fold-strip.flat a { flex-basis: 64%; }
+}
+@media (max-width: 600px) {
+  .leporello .turn { gap: 0; }
+  .leporello .turn button { width: 31px; }
+  .leporello .turn span { font-size: 11px; }
+  .leporello .cover-controls .short-label { display: inline; }
+  .leporello .cover-controls .long-label { display: none; }
+  .leporello .turn svg { width: 21px; }
+}
+@media (max-width: 365px) {
+  .ansicht a { width: 22px; }
+  .katalog .brand { margin-right: 0; }
+}
+@media (max-height: 500px) {
+  .katalog .brand { margin-left: 90px; }
+  .katalog .nav { max-width: calc(100% - 85px); }
+  .leporello .catalog-cover { min-height: 300px; }
+  .leporello .cover-title h1, .leporello .cover-title i { font-size: 9vw; }
+}
+@media (max-width: 720px) and (min-height: 501px) {
+  .leporello .brand { height: 48px; }
+  .katalog .ansicht a { width: 22px; }
+}
