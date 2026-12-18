@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Jost Merscher</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/kunst.css">
+<script>
+const variant = new URLSearchParams(location.search).get('ansicht');
+document.documentElement.className = ['f','g'].includes(variant) ? variant : 'e';
+</script>
+<script defer src="assets/kunst.js"></script>
+</head>
+<body>
+<header>
+<nav class="versions" aria-label="Variante"><a href="./">A</a><a href="./?ansicht=b">B</a><a href="./?ansicht=c">C</a><a href="d.html">D</a><a href="?ansicht=e">E</a><a href="?ansicht=f">F</a><a href="?ansicht=g">G</a></nav>
+<a href="#start" class="name">Jost Merscher</a>
+<nav class="menu" aria-label="Hauptnavigation">
+<a href="#werke">Werke</a><a href="#verzeichnis">Verzeichnis</a><a href="#romane">Romane</a><a href="#person">Person</a><a href="#kontakt">Kontakt</a>
+</nav>
+</header>
+<main>
+<section id="start" aria-label="Jost Merscher"></section>
+<section id="werke"><div class="heading"><h2>Werke</h2></div><div class="gallery"></div></section>
+<section id="verzeichnis"><div class="heading"><h2>Verzeichnis</h2></div><div class="records"></div></section>
+<section id="romane"><div class="heading"><h2>Romane</h2><a href="https://www.ganymed-edition.de/autoren-bei-ganymed/jost-merscher/">Ganymed Edition ↗</a></div><div class="books"></div></section>
+<section id="person"><div class="heading"><h2>Person</h2></div><div class="bio">
+<p>Jost Merscher, 1952 in Montreal geboren, studierte Mathematik und Philosophie.</p>
+<p>Neben seinen <a href="#werke">Gemälden, Objekten und Collagen</a> entstanden die <a href="#romane">Romane</a> <i>Tage der Tauben</i> (mit Martin Murch), <i>Letzter Reigen</i> und <i>Vulkane, Paradiese und andere Zumutungen</i>.</p>
+</div></section>
+<section id="kontakt"><div class="heading"><h2>Kontakt</h2></div>
+<a class="mail" href="mailto:kontakt@jostmerscher.de">kontakt@<wbr>jostmerscher.de</a>
+<p>Zu den Büchern bei der <a href="https://www.ganymed-edition.de/autoren-bei-ganymed/jost-merscher/">Ganymed Edition ↗</a></p>
+<footer>© 2026 Jost Merscher <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="#start">Nach oben ↑</a></footer>
+</section>
+</main>
+<dialog aria-label="Werkansicht"><button id="close" aria-label="Schließen">×</button><img alt=""><div><button id="prev" aria-label="Zurück">←</button><span aria-live="polite"></span><button id="next" aria-label="Weiter">→</button></div></dialog>
+<noscript><a href="./">Zur Werkübersicht ohne JavaScript</a></noscript>
+</body></html>

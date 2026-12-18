@@ -8,15 +8,21 @@
 <title>Jost Merscher · Bildpaare</title>
 <link rel="stylesheet" href="assets/paare.css">
 <script src="assets/paare.js" defer></script>
+<link rel="stylesheet" href="assets/wechsel.css">
 </head>
 <body>
 <header>
-<nav class="switch" aria-label="Ansicht wechseln"><a href="./">A</a><a href="./?ansicht=b">B</a><a href="./?ansicht=c">C</a><a href="d.html" aria-current="page">D</a></nav>
+<nav class="switch" aria-label="Ansicht wechseln"><a href="./">A</a><a href="./?ansicht=b">B</a><a href="./?ansicht=c">C</a><a href="d.html" aria-current="page">D</a><button class="more" popovertarget="extra" aria-label="Weitere Varianten E, F und G">+</button></nav>
 <h1><a href="#werke">Jost <em>Merscher</em></a></h1>
 <nav class="menu" aria-label="Hauptnavigation">
 <a href="#werke">Bildpaare</a><a href="#verzeichnis">Verzeichnis</a><a href="#romane">Romane</a><a href="#person">Person</a><a href="#kontakt">Kontakt</a>
 </nav>
 </header>
+<nav id="extra" popover aria-label="Weitere Varianten">
+<a href="kunst.html?ansicht=e">E · Ausstellungswand</a>
+<a href="kunst.html?ansicht=f">F · Plakat</a>
+<a href="kunst.html?ansicht=g">G · Bilderfeld</a>
+</nav>
 <main>
 <section id="werke" aria-label="Bildpaare">
 <div class="pair"></div>
