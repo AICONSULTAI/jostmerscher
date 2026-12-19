@@ -141,9 +141,56 @@ async function start() {
     const still=matchMedia('(prefers-reduced-motion: reduce)');
     const ease=t=>t*t*(3-2*t);
     let frame;
+    // Keep the measurements independent of the moving images and text.
+    const chapters=all('main section:not(#start)');
+    const nav=all('.menu a');
+    const ink=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    ink.setAttribute('viewBox','0 0 1000 48');
+    ink.setAttribute('preserveAspectRatio','none');
+    ink.setAttribute('aria-hidden','true');
+    ink.innerHTML='<path pathLength="1" d="M4 35 Q340 -4 984 15 Q1010 17 976 20 Q827 23 692 39"/>';
+    $('.mail').append(ink);
+    function chaptersAtScroll(){
+      const vh=innerHeight;
+      const end=document.documentElement.scrollHeight-vh-scrollY;
+      const bar=$('header').offsetHeight;
+      const changes=[];
+      let active=-1;
+      chapters.forEach((section,index)=>{
+        const box=section.getBoundingClientRect();
+        if(box.top<=bar+8 || end<=1) active=index;
+        if(box.bottom<0 || box.top>vh) return;
+        const progress=Math.min(1,Math.max(0,(vh-box.top)/Math.max(1,Math.min(box.height,end+vh-box.top))));
+        changes.push([section.querySelector('.heading'),'--read',progress]);
+        // Filters rebuild the lists. Read only the current chapter's live items.
+        const items=section.querySelectorAll('.gallery button,.records button,.books a,.bio button,.bio p,.mail');
+        for(const item of items){
+          const {top,bottom}=item.getBoundingClientRect();
+          if(top>vh+100 || bottom<0) continue;
+          const distance=section.id==='verzeichnis' ? .22 : .44;
+          const remaining=Math.min(vh*distance,end+vh-top);
+          const entered=(vh-top)/Math.max(1,remaining);
+          changes.push([item,'--enter',ease(Math.min(1,Math.max(0,entered)))]);
+        }
+      });
+      for(const [el,key,n] of changes){
+        const value=n.toFixed(4);
+        if(el.style.getPropertyValue(key)!==value) el.style.setProperty(key,value);
+      }
+      nav.forEach((link,i)=>{
+        const state=i===active?'location':'false';
+        if(link.getAttribute('aria-current')!==state) link.setAttribute('aria-current',state);
+      });
+    }
+    const layout=new ResizeObserver(schedule);
+    chapters.forEach(el=>layout.observe(el));
+    new MutationObserver(schedule).observe($('.gallery'),{childList:true});
+    new MutationObserver(schedule).observe($('.records'),{childList:true});
     function draw(){
       frame=0;
       const rect=home.getBoundingClientRect();
+      chaptersAtScroll();
+      if(rect.bottom<0) return;
       const width=stage.clientWidth, height=stage.clientHeight;
       const portrait=width<height;
       const cols=portrait?2:3, rows=6/cols;
@@ -208,6 +255,7 @@ async function start() {
       all('section').forEach(el=>el.hidden=el!==active);
       scrollTo(0,0);
     }else if(location.hash) active.scrollIntoView();
+    if(mode==='j') return;
     all('.menu a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+active.id?'page':'false'));
   }
   addEventListener('hashchange',navigate);

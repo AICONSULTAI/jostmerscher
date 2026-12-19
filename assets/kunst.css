@@ -305,3 +305,53 @@ body:has(dialog[open]){overflow:hidden}
  .j .jump{bottom:0;font-size:13px}
  .j .jump span{font-size:20px}
 }
+
+/* J · Die Kapitel nehmen die Bewegung des Fächers auf. */
+.j .menu [aria-current=location]{text-decoration:underline;text-underline-offset:.32em}
+.j .mail{position:relative;width:fit-content;max-width:100%;margin-bottom:max(12vh,1em)}
+.j .mail svg{position:absolute;top:102%;left:0;width:100%;height:.38em;fill:none;stroke:#b33420;stroke-width:4;stroke-linecap:round;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .j .heading::before{
+   content:"";position:absolute;inset:-1px 0 auto;height:2px;background:#b33420;
+   transform-origin:left;transform:scaleX(var(--read,0))
+ }
+ .j :is(.gallery button,.records button,.books a,.bio button,.bio p,.mail){
+   --rest:calc(1 - var(--enter,1))
+ }
+ .j :is(button,a):focus-visible{--rest:0}
+ .j .gallery button{--side:0}
+ .j .gallery button:nth-child(3n+1){--side:-1}
+ .j .gallery button:nth-child(3n){--side:1}
+ .j .gallery img{
+   transform-origin:50% 70%;
+   transform:translate(calc(-23% * var(--side) * var(--rest)),calc(12% * var(--rest)))
+     rotate(calc(var(--side) * 11deg * var(--rest))) scale(calc(1 - .24 * var(--rest)))
+ }
+ .j .gallery span{opacity:calc(1 - .8 * var(--rest))}
+ .j .records button{position:relative;border-top-color:transparent}
+ .j .records button::before{
+   content:"";position:absolute;inset:0 0 auto;height:1px;background:#80808065;
+   transform-origin:left;transform:scaleX(var(--enter,1))
+ }
+ .j .records img{transform:translateX(calc(14px * var(--rest))) scale(calc(1 - .36 * var(--rest)))}
+ .j .records strong{transform:translateX(calc(20px * var(--rest)))}
+ .j .books a{--side:0;min-width:0}
+ .j .books a:first-child{--side:-1}
+ .j .books a:last-child{--side:1}
+ .j .books img{
+   transform:perspective(900px) translateX(calc(-62% * var(--side) * var(--rest)))
+     rotateY(calc(-45deg * var(--rest))) rotate(calc(13deg * var(--side) * var(--rest)))
+     scale(calc(1 - .18 * var(--rest)))
+ }
+ .j .bio img{
+   transform:translateY(calc(10% * var(--rest))) rotate(calc(-8deg * var(--rest))) scale(calc(1 - .2 * var(--rest)));
+   clip-path:inset(0 calc(70% * var(--rest)) 0 0)
+ }
+ .j .bio p{opacity:calc(1 - .55 * var(--rest))}
+ .j .mail path{stroke-dasharray:1;stroke-dashoffset:var(--rest)}
+}
+@media(max-width:850px) and (prefers-reduced-motion:no-preference){
+ .j .gallery button:nth-child(odd){--side:-1}
+ .j .gallery button:nth-child(even){--side:1}
+ .j .books a img{transform-origin:left center;transform:perspective(500px) rotateY(calc(-70deg * var(--rest)))}
+}
