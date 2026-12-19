@@ -27,3 +27,6 @@ header :is(.ansicht,.switch,.versions) a[aria-current=page]{background:#b33420;c
 @media(min-width:721px) and (max-height:500px){
   .katalog .site-header .brand{margin-left:192px}
 }
+@media(max-width:350px){
+  header :is(.versions,.switch){--size:18px}
+}

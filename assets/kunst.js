@@ -3,6 +3,7 @@ const all = s => [...document.querySelectorAll(s)];
 const dialog = $('dialog');
 let sequence, position;
 const mode=document.documentElement.className;
+if(mode==='i') document.documentElement.classList.add('g');
 $('.versions a[href="?ansicht='+mode+'"]').setAttribute('aria-current','page');
 // Dieselben Beschriftungen, Dateien und Verlagslinks wie im Werkbestand von A–C.
 async function start() {
@@ -161,7 +162,7 @@ async function start() {
   }
   function navigate(){
     const active=all('section').find(el=>'#'+el.id===location.hash)||home;
-    if(mode==='g'){
+    if(mode==='g'||mode==='i'){
       all('section').forEach(el=>el.hidden=el!==active);
       scrollTo(0,0);
     }else if(location.hash) active.scrollIntoView();

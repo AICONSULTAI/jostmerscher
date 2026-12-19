@@ -242,3 +242,22 @@ body:has(dialog[open]){overflow:hidden}
  .h .strip button:nth-child(4n){flex:1}
  .h .strip button:nth-child(4){flex:1.6}
 }
+
+/* I · Bilderfeld von G mit der Plakatschrift von F */
+.i{--ground:#fff;--ink:#111;--face:Libre,Arial,sans-serif}
+.i h1{font:660 min(10.8vw,15svh)/.89 Libre,sans-serif;letter-spacing:-.082em}
+.i h1 i{font:inherit}
+.i .name{font-family:Libre,sans-serif;font-weight:660;letter-spacing:-.065em}
+.i .menu,.i .picture span{font-weight:600}
+.i h2{font-weight:720;letter-spacing:-.07em;font-size:clamp(34px,7vw,140px)}
+.i .records strong,.i h3{font-weight:640;letter-spacing:-.045em}
+.i h3{font-size:clamp(20px,2.6vw,60px)}
+.i .bio{font-style:normal;font-weight:520;letter-spacing:-.045em}
+.i .mail{font-style:normal;font-weight:630;letter-spacing:-.07em}
+@media(max-width:850px){
+ .i h1{left:48%;font-size:min(12vw,14svh)}
+}
+@media(max-width:600px){
+ .i #start button:nth-of-type(2){left:29%}
+ .i #start button:nth-of-type(6){left:65%}
+}
