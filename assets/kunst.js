@@ -59,7 +59,8 @@ async function start() {
     const a=book.querySelector('h3 a');
     const card=document.createElement('a');
     card.href=a.href;
-    card.innerHTML=`<img src="${book.querySelector('img').src}" alt=""><div><h3>${a.textContent}</h3><small>${book.querySelector('.book-meta').textContent}</small></div>`;
+    const binding=book.querySelector('.book3d');
+    card.innerHTML=`<span class="book3d" style="${binding.getAttribute('style')}">${binding.innerHTML}</span><div><h3>${a.textContent}</h3><small>${book.querySelector('.book-meta').textContent}</small></div>`;
     $('.books').append(card);
   }
   for(const target of ['werke','verzeichnis']){
@@ -161,7 +162,9 @@ async function start() {
         if(box.top<=bar+8 || end<=1) active=index;
         if(box.bottom<0 || box.top>vh) return;
         const progress=Math.min(1,Math.max(0,(vh-box.top)/Math.max(1,Math.min(box.height,end+vh-box.top))));
-        changes.push([section.querySelector('.heading'),'--read',progress]);
+        const heading=section.querySelector('.heading');
+        changes.push([heading,'--read',progress]);
+        changes.push([heading,'--lift',ease(Math.min(1,Math.max(0,1-(vh-box.top)/(vh*.28))))]);
         // Filters rebuild the lists. Read only the current chapter's live items.
         const items=section.querySelectorAll('.gallery button,.records button,.books a,.bio button,.bio p,.mail');
         for(const item of items){

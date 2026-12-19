@@ -55,7 +55,7 @@ time{font-size:14px;color:var(--gold)}
 .entry div button{padding:10px;font-size:13px}
 #titles{font-size:21px;margin:2vh 0 6vh}
 #book,.bio{display:flex;align-items:center;gap:3vw}
-#book>img{width:29%;box-shadow:10px 15px 40px #000}
+#book>.book3d{width:29%;height:auto;box-shadow:10px 15px 40px #000}
 #book div{flex:1}
 h3,.bio p{font:350 clamp(24px,2.6vw,56px)/1.16 Serif;letter-spacing:-.025em;margin:0 0 .7em}
 #book p{color:var(--grey)}
@@ -78,7 +78,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){
  .cuts img{transition:transform .28s}
  .cuts button:enabled:hover img{transform:translateY(-5px)}
- .pair img,#book>img{animation:appear .38s}
+ .pair img,#book>.book3d{animation:appear .38s}
  @keyframes appear{from{opacity:.45}}
 }
 @media(max-width:900px),(max-height:620px){
@@ -109,7 +109,7 @@ body:has(dialog[open]){overflow:hidden}
  .record{width:100%;grid-template-columns:55px 1fr 3em;gap:5px 12px}
  .record img{height:68px}
  .bio,#book{display:block}
- #book>img,figure{width:55%;margin-bottom:22px}
+ #book>.book3d,figure{width:55%;margin-bottom:22px}
  #motif{display:flex;align-items:center;gap:18px;margin-top:30px;width:100%}
  #motif img{width:26%}
  #titles{margin:0 0 3vh}

@@ -36,7 +36,7 @@ h2{font:350 clamp(42px,5vw,110px)/1 var(--face);letter-spacing:-.05em}
 small{font-size:clamp(12px,1vw,16px);font-weight:400}
 .books{display:flex;gap:5vw;justify-content:center;text-align:center}
 .books a{flex:1}
-.books img{height:26vw;filter:drop-shadow(3px 10px 9px #0002)}
+.books .book3d{--bh:26vw;margin-inline:auto}
 .books h3{margin:1em 0 .4em;text-wrap:balance}
 .bio{display:grid;grid-template-columns:36% 1fr;gap:1em 5vw;font:350 clamp(24px,2.7vw,54px)/1.23 var(--face);letter-spacing:-.025em}
 .bio .picture{grid-row:1/3;align-self:start}
@@ -99,7 +99,7 @@ body:has(dialog[open]){overflow:hidden}
 .f .records strong{font-weight:640;font-size:2.25vw}
 .f .books{display:block;text-align:left}
 .f .books a{display:flex;align-items:center;gap:5vw;border-top:2px solid;padding:3vw 0}
-.f .books img{width:16vw;height:auto}
+.f .books .book3d{flex:none;width:16vw;height:auto;margin:0}
 .f h3{font-size:5.4vw;font-weight:620;letter-spacing:-.07em}
 .f .books h3{margin:0 0 12px}
 .f .bio{grid-template-columns:1fr 34%;font-weight:520}
@@ -143,7 +143,7 @@ body:has(dialog[open]){overflow:hidden}
 .g .records small{grid-column:2/-1}
 .g .books{flex-direction:row-reverse}
 .g .books a:nth-child(2){margin-top:7vw}
-.g .books img{height:21vw}
+.g .books .book3d{--bh:21vw}
 .g .bio{grid-template-columns:18% 1fr 18%;font-style:italic}
 .g .bio button:last-of-type{grid-column:3;align-self:end}
 .g .mail{font-style:italic}
@@ -173,7 +173,7 @@ body:has(dialog[open]){overflow:hidden}
  .f .records strong{font-size:17px}
  .books,.g .books{flex-direction:column;text-align:left}
  .books a{display:flex;align-items:center;gap:18px}
- .books img,.g .books img,.f .books img{width:27vw;height:auto}
+ .books a .book3d,.g .books .book3d,.f .books .book3d{flex:none;margin:0;width:27vw;height:auto}
  .books h3{margin:0 0 10px}
  .g .books a:nth-child(2){margin:0}
  .bio,.g .bio,.f .bio{display:block}
@@ -338,9 +338,9 @@ body:has(dialog[open]){overflow:hidden}
  .j .books a{--side:0;min-width:0}
  .j .books a:first-child{--side:-1}
  .j .books a:last-child{--side:1}
- .j .books img{
+ .j .books .book3d{
    transform:perspective(900px) translateX(calc(-62% * var(--side) * var(--rest)))
-     rotateY(calc(-45deg * var(--rest))) rotate(calc(13deg * var(--side) * var(--rest)))
+     rotateY(calc(-18deg * var(--rest))) rotate(calc(13deg * var(--side) * var(--rest)))
      scale(calc(1 - .18 * var(--rest)))
  }
  .j .bio img{
@@ -353,5 +353,13 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:850px) and (prefers-reduced-motion:no-preference){
  .j .gallery button:nth-child(odd){--side:-1}
  .j .gallery button:nth-child(even){--side:1}
- .j .books a img{transform-origin:left center;transform:perspective(500px) rotateY(calc(-70deg * var(--rest)))}
+ .j .books a .book3d{transform:translateY(calc(10% * var(--rest))) rotate(calc(-7deg * var(--rest))) scale(calc(1 - .12 * var(--rest)))}
+}
+@media(prefers-reduced-motion:no-preference){
+ .j .heading h2{
+   transform-origin:left bottom;
+   transform:perspective(650px) rotateX(calc(-52deg * var(--lift,0))) translateY(calc(.28em * var(--lift,0)));
+ }
+ .j .gallery span{transform:translateY(calc(-.75em * var(--rest)))}
+ .j .books a:focus-visible .book3d{transform:none}
 }

@@ -1,0 +1,26 @@
+.book3d { --book-ease:cubic-bezier(.16,1,.3,1); position: relative; display: block; height: var(--bh, clamp(320px, 30vw, 430px)); width: auto; max-width: 100%; aspect-ratio: var(--ba, 2 / 3); perspective: 1600px; text-decoration: none; color: inherit; }
+.pages { position: absolute; inset: 1.2% 0 1.2% 2%; background: #fbfaf6; border-radius: 1px 3px 3px 1px; display: grid; place-items: center; padding: 18%;
+  box-shadow: inset -2px 0 0 #e8e5dd, inset -4px 0 0 #f6f4ee, inset -6px 0 0 #e6e3da, 0 24px 40px -22px rgb(0 0 0 / .4); }
+.leaf { font: italic 400 15px/1.4 var(--serif, Source, Georgia, serif); color: #4a4843; text-align: center; opacity: 0; transition: opacity .35s .12s; }
+.cover { position: absolute; inset: 0; container-type: inline-size; background: #eee;
+  transform-origin: left center; transform: rotateY(var(--peek,0deg)); transition: transform 1s var(--book-ease), box-shadow 1s var(--book-ease); backface-visibility: hidden; overflow: hidden;
+  box-shadow: 0 1px 1px rgb(0 0 0 / .06), 0 12px 26px -10px rgb(30 25 20 / .3), 0 34px 60px -34px rgb(30 25 20 / .4); }
+.cover::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / .16) 0, rgb(255 255 255 / .12) 1.8%, transparent 4.5%, transparent 92%, rgb(0 0 0 / .06)); }
+.cover::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent 40%, rgb(0 0 0 / .18)); opacity: 0; transition: opacity 1s var(--book-ease); }
+:is(.book3d,.books > a):hover .cover, :is(.book3d,.books > a):focus-visible .cover { transform: rotateY(-38deg); box-shadow: 0 1px 1px rgb(0 0 0 / .06), 18px 20px 40px -18px rgb(30 25 20 / .45); }
+:is(.book3d,.books > a):hover .cover::after, :is(.book3d,.books > a):focus-visible .cover::after { opacity: 1; }
+:is(.book3d,.books > a):hover .leaf, :is(.book3d,.books > a):focus-visible .leaf { opacity: 1; }
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+.book3d .cover img{display:block}
+.book3d .pages{container-type:inline-size}
+.book3d .leaf{font-size:clamp(8px,8cqw,15px);overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+  .book3d.book-hint{--peek:-18deg}
+  .book3d.book-hint .cover::after{opacity:.42}
+  .book3d.book-hint .cover{box-shadow:8px 14px 28px -12px #23191155}
+  :is(.book3d,.books > a):is(:hover,:focus-visible) .cover::after{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .book3d :is(.cover,.cover::after,.leaf){transition:none}
+}

@@ -104,7 +104,7 @@ async function start() {
   const books=[...source.querySelectorAll('.book')].reverse();
   function read(book) {
     const link=book.querySelector('h3 a');
-    $('#book').innerHTML=`<img src="${book.querySelector('img').src}" alt="Umschlag von ${link.textContent}">
+    $('#book').innerHTML=`${book.querySelector('.book3d').outerHTML}
       <div><h3>${link.textContent}</h3><p>${book.querySelector('.book-meta').textContent}</p>
       <a href="${link.href}">Zur Ganymed Edition ↗</a></div>`;
     if (link.href.includes('vulkane')) {
