@@ -6,16 +6,26 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Jost Merscher</title>
 <link rel="icon" href="assets/icon.svg">
-<link rel="stylesheet" href="assets/kunst.css">
+<link rel="stylesheet" href="assets/kunst.css?v=8">
+<link rel="stylesheet" href="assets/wechsel.css?v=8">
 <script>
 const variant = new URLSearchParams(location.search).get('ansicht');
-document.documentElement.className = ['f','g'].includes(variant) ? variant : 'e';
+document.documentElement.className = ['f','g','h'].includes(variant) ? variant : 'e';
 </script>
-<script defer src="assets/kunst.js"></script>
+<script defer src="assets/kunst.js?v=8"></script>
 </head>
 <body>
 <header>
-<nav class="versions" aria-label="Variante"><a href="./" aria-label="A – Original" title="Original">A</a><a href="./?ansicht=b" aria-label="B – Werkübersicht" title="Werkübersicht">B</a><a href="./?ansicht=c" aria-label="C – Leporello" title="Leporello">C</a><a href="d.html" aria-label="D – Bildpaare" title="Bildpaare">D</a><a href="?ansicht=e" aria-label="E – Ausstellungswand" title="Ausstellungswand">E</a><a href="?ansicht=f" aria-label="F – Plakat" title="Plakat">F</a><a href="?ansicht=g" aria-label="G – Bilderfeld" title="Bilderfeld">G</a></nav>
+<nav class="versions" aria-label="Variante">
+  <a href="./" aria-label="A – Original" title="Original">A</a>
+  <a href="./?ansicht=b" aria-label="B – Werkübersicht" title="Werkübersicht">B</a>
+  <a href="./?ansicht=c" aria-label="C – Leporello" title="Leporello">C</a>
+  <a href="d.html" aria-label="D – Bildpaare" title="Bildpaare">D</a>
+  <a href="?ansicht=e" aria-label="E – Ausstellungswand" title="Ausstellungswand">E</a>
+  <a href="?ansicht=f" aria-label="F – Plakat" title="Plakat">F</a>
+  <a href="?ansicht=g" aria-label="G – Bilderfeld" title="Bilderfeld">G</a>
+  <a href="?ansicht=h" aria-label="H – Bildfolge" title="Bildfolge">H</a>
+</nav>
 <a href="#start" class="name">Jost Merscher</a>
 <nav class="menu" aria-label="Hauptnavigation">
 <a href="#werke">Werke</a><a href="#verzeichnis">Verzeichnis</a><a href="#romane">Romane</a><a href="#person">Person</a><a href="#kontakt">Kontakt</a>

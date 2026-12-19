@@ -27,7 +27,7 @@
   (function () {
     var d = document.documentElement; d.classList.add('js');
     var view = new URLSearchParams(location.search).get('ansicht');
-    if (['e','f','g'].includes(view)) location.replace('kunst.html?ansicht=' + view + location.hash);
+    if (['e','f','g','h'].includes(view)) location.replace('kunst.html?ansicht=' + view + location.hash);
     if (view === 'd') location.replace('d.html' + location.hash);
     if (view === 'b' || view === 'c') {
       if (view === 'c') d.classList.add('leporello');
@@ -58,11 +58,7 @@
   ]
 }
 </script>
-<style>
-.ansicht a { width: 19.5px; }
-@media (max-width: 720px) { .katalog .ansicht a { width: 16.5px; } }
-</style>
-<link rel="stylesheet" href="assets/wechsel.css">
+<link rel="stylesheet" href="assets/wechsel.css?v=8">
 </head>
 <body>
 <!-- Version 2 · 25.11.2026 · Leitidee: die Website als Gang durch eine Ausstellung.
@@ -74,11 +70,15 @@
 
 <header class="site-header">
   <nav class="ansicht" aria-label="Ansicht wechseln">
-    <a href="./" aria-label="A – Original" aria-current="page">A</a>
-    <a href="?ansicht=b" aria-label="B – Werkübersicht">B</a>
-    <a href="?ansicht=c" aria-label="C – Leporello">C</a>
-    <a href="d.html" aria-label="D – Bildpaare">D</a><button class="more" popovertarget="extra" aria-label="Weitere Varianten E, F und G">+</button>
-  </nav>
+  <a href="./" aria-label="A – Original" title="Original" aria-current="page">A</a>
+  <a href="./?ansicht=b" aria-label="B – Werkübersicht" title="Werkübersicht">B</a>
+  <a href="./?ansicht=c" aria-label="C – Leporello" title="Leporello">C</a>
+  <a href="d.html" aria-label="D – Bildpaare" title="Bildpaare">D</a>
+  <a href="kunst.html?ansicht=e" aria-label="E – Ausstellungswand" title="Ausstellungswand">E</a>
+  <a href="kunst.html?ansicht=f" aria-label="F – Plakat" title="Plakat">F</a>
+  <a href="kunst.html?ansicht=g" aria-label="G – Bilderfeld" title="Bilderfeld">G</a>
+  <a href="kunst.html?ansicht=h" aria-label="H – Bildfolge" title="Bildfolge">H</a>
+</nav>
   <div class="bar">
     <a class="brand" href="#top" data-intro="fade">Jost Merscher</a>
     <nav class="nav" aria-label="Hauptnavigation" data-intro="fade">
@@ -90,11 +90,6 @@
     </nav>
   </div>
 </header>
-<nav id="extra" popover aria-label="Weitere Varianten">
-<a href="kunst.html?ansicht=e">E · Ausstellungswand</a>
-<a href="kunst.html?ansicht=f">F · Plakat</a>
-<a href="kunst.html?ansicht=g">G · Bilderfeld</a>
-</nav>
 
 <main id="inhalt">
   <!-- Erste Sektion: nur die Werkarten, mit Raum. Ein Klick filtert die Wand darunter. -->

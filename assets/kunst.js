@@ -126,6 +126,34 @@ async function start() {
       <a href="#romane"><img src="${find('17').src}" alt=""> Romane</a>`;
     all('[data-pick]').forEach(a=>a.onclick=()=>$('#werke [data-cat="'+a.dataset.pick+'"]').click());
     $('.bio').append(button(find('01')));
+  } else if(mode==='h'){
+    home.innerHTML=`<h1>Jost <i>Merscher</i></h1>
+      <div class="strip"></div>
+      <div class="sequence">
+        <button aria-label="Vorige Bildfolge">←</button>
+        <span aria-live="polite"></span>
+        <button aria-label="Nächste Bildfolge">→</button>
+      </div>`;
+    const sets=[
+      ['17','07','22','05','18','01','19'],
+      ['02','03','13','20','06','10','04','08'],
+      ['09','14','11','21','12','15','16','23']
+    ];
+    let current=0;
+    function change(step){
+      current=(current+step+sets.length)%sets.length;
+      const group=sets[current].map(find);
+      $('.strip').replaceChildren(...group.map(w=>{
+        const el=button(w,group);
+        el.querySelector('img').src=w.small;
+        return el;
+      }));
+      $('.sequence span').textContent='0'+(current+1)+' / 0'+sets.length;
+    }
+    $('.sequence button').onclick=()=>change(-1);
+    $('.sequence button:last-child').onclick=()=>change(1);
+    change(0);
+    $('.bio').prepend(button(find('01')));
   } else {
     home.innerHTML='<h1>Jost<br><i>Merscher</i></h1>';
     ['01','22','05','18','16','20','07','13','19','21'].map(find).forEach(w=>home.append(button(w)));

@@ -195,3 +195,50 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:365px){.versions a{width:18px}.name,.e .name{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* H · Bildfolge */
+.h{--ground:#faf9f5;--ink:#151513;--bar:76px;--margin:4.5vw}
+.h .name{display:none}
+.h .menu{font-size:clamp(14px,1.08vw,19px)}
+.h #start{min-height:calc(98svh - var(--bar));display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding:1vh 0 2vh;gap:3vh}
+.h h1{word-spacing:.16em;font:540 min(13.5vw,22svh)/.95 Libre,sans-serif;letter-spacing:-.085em;text-align:center}
+.h h1 i{font:330 1.04em/.95 Source,serif;letter-spacing:-.075em}
+.h .strip{display:flex;width:100%;height:clamp(240px,min(32vw,46svh),640px);align-items:center;gap:clamp(5px,.9vw,22px)}
+.h .strip button{flex:1;min-width:0;height:68%;overflow:hidden}
+.h .strip button:nth-child(4n+2){height:96%}
+.h .strip button:nth-child(4n+3){height:79%}
+.h .strip button:nth-child(4n){height:100%;flex:1.55}
+.h .strip img{height:100%;object-fit:cover}
+.h .strip span{display:none}
+@media(hover:hover){
+ .h .strip button:hover{flex:2.9;height:100%}
+}
+.h .strip button:focus-visible{flex:2.9;height:100%}
+@media(prefers-reduced-motion:no-preference){
+ .h .strip button{transition:flex-grow .55s cubic-bezier(.2,.7,.2,1),height .55s}
+}
+.sequence{display:flex;align-items:center;gap:16px;font-size:13px;font-variant-numeric:tabular-nums;word-spacing:.35em}
+.sequence button{font:26px/48px Arial;width:52px}
+.sequence button:hover{color:#b33420}
+.h h2{font:530 clamp(32px,4vw,86px)/1 Libre;letter-spacing:-.065em}
+.h .heading{margin-bottom:4vw}
+.h .gallery{align-items:center}
+.h .gallery button:nth-child(3n+2) img{height:22vw}
+.h .gallery span{font-style:italic}
+.h .records img{object-position:left}
+.h .books h3{font-style:italic}
+.h .bio{align-items:center}
+.h .mail{font-style:italic}
+@media(max-width:850px){
+ .h{--bar:100px}
+ .h header{display:flex;flex-direction:column;justify-content:center;gap:5px}
+ .h .menu{width:100%;font-size:clamp(12px,3.3vw,16px)}
+ .h .gallery button:nth-child(3n+2) img{height:42vw}
+}
+@media(max-width:600px){
+ .h h1{font-size:min(21.5vw,13svh);line-height:.85}
+ .h h1 i{display:block}
+ .h .strip{height:clamp(200px,37svh,85vw)}
+ .h .strip button:nth-child(4n){flex:1}
+ .h .strip button:nth-child(4){flex:1.6}
+}
