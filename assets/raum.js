@@ -9,9 +9,11 @@ const ease = t => t*t*(3-2*t);
 const image = (id,i) => 'assets/raeume/'+id+'-'+(i+1)+'.webp';
 
 async function setup(){
-  const [page,manifest] = await Promise.all(['index.html','assets/raeume/index.json'].map(url=>fetch(url)));
-  if(!page.ok || !manifest.ok) throw Error('Werkdaten fehlen');
+  const [page,manifest,formats] = await Promise.all(['index.html','assets/raeume/index.json','assets/raumteile/formate.json'].map(url=>fetch(url)));
+  if(!page.ok || !manifest.ok || !formats.ok) throw Error('Werkdaten fehlen');
   const rooms = await manifest.json();
+  const sizes = await formats.json();
+  const backgrounds = ['Ledersofa','Altbau','Palisander','Travertin','Gartenhaus','Schreibtisch','Lesezimmer','Betonhalle','Blaues Sideboard'];
   const source = new DOMParser().parseFromString(await page.text(),'text/html');
   const works = [...source.querySelectorAll('.hang')].map(figure=>{
     const [label,kind,meta] = [...figure.querySelectorAll('.label > *')].map(el=>el.textContent);
@@ -23,18 +25,37 @@ async function setup(){
   }).filter(w=>rooms[w.id]);
   let pos = works.findIndex(w=>w.id==='18'), layers, original=false, active=-1, frame;
   function fit(){
-    // Keep the full room height. On narrow screens retain furniture around the work.
+    // Fit the unaltered artwork independently of the full-bleed room.
     const W=wall.clientWidth,H=wall.clientHeight;
-    rooms[works[pos].id].forEach(([,x,,w],i)=>{
-      const scale=Math.min(H/941,W/Math.max(980,w+340));
-      const width=1672*scale,height=941*scale;
-      const offset=(viewport,length,focus)=>length<viewport?(viewport-length)/2:
-        Math.max(viewport-length,Math.min(0,viewport/2-focus*scale));
+    const top=$('header').offsetHeight+Math.max(14,.03*H);
+    const bottom=H-$('.desk').offsetHeight-12;
+    const [fw,fh]=sizes[works[pos].id];
+    const roomHeight=Math.max(H,Math.min(W*941/1672,H*1.1));
+    const roomWidth=Math.max(W,roomHeight*1672/941);
+    const dy=(H-roomHeight)*.72;
+    rooms[works[pos].id].forEach(([name,x,y,,h],i)=>{
       const layer=layers[i].parentElement;
-      layer.classList.toggle('fill',width<W-1 || height<H-1);
-      Object.assign(layers[i].style,{width:width+'px',height:height+'px',
-        left:offset(W,width,x)+'px',top:(H-height)/2+'px'});
+      // On phones retain a furnishing at the edge, with the work centred above it.
+      const anchors={Lesezimmer:390,Altbau:1270,Gartenhaus:1150,Betonhalle:410};
+      const focus=W<H && anchors[name] ? anchors[name] : x;
+      const dx=Math.min(0,Math.max(W-roomWidth,W/2-focus*roomWidth/1672));
+      layer.style.backgroundSize=roomWidth+'px '+roomHeight+'px';
+      layer.style.backgroundPosition=dx+'px '+dy+'px';
+      const portrait=W<H && anchors[name];
+      const left=portrait && name==='Lesezimmer'?Math.max(.06*W,dx+300*roomWidth/1672):.06*W;
+      const right=portrait && name==='Gartenhaus'?Math.min(.94*W,dx+1410*roomWidth/1672):.94*W;
+      const center=W<H?(left+right)/2:dx+x*roomWidth/1672;
+      const edge=portrait ? (name==='Lesezimmer'?520:635) : 744;
+      const limit=Math.min(bottom,dy+(name==='Ledersofa'?552:edge)*roomHeight/941);
+      const scale=Math.min(h*roomHeight/941/fh,(right-left)/fw,Math.max(1,limit-top)/fh);
+      const target=W<H?(top+limit)/2:dy+y*roomHeight/941;
+      const mid=Math.min(limit-fh*scale/2,Math.max(top+fh*scale/2,target));
+      // Each transparent frame includes 64 source pixels of shadow on every edge.
+      Object.assign(layers[i].style,{width:(fw+128)*scale+'px',height:(fh+128)*scale+'px',
+        left:center+'px',top:mid+'px'});
     });
+    stage.style.setProperty('--head',$('header').offsetHeight+'px');
+    stage.style.setProperty('--foot',$('.desk').offsetHeight+'px');
   }
   function paint(){
     frame=0;
@@ -66,9 +87,9 @@ async function setup(){
     $('#counter').textContent=pad(pos+1)+'　/　'+works.length;
     layers=rooms[work.id].map(([room],i)=>{
       const img=new Image();
-      img.src=image(work.id,i);
+      img.src='assets/raumteile/werk-'+work.id+'.webp';
       img.alt=work.title+' · '+room;
-      tabs[i].style.backgroundImage='url("'+img.src+'")';
+      tabs[i].style.backgroundImage='url("'+image(work.id,i)+'")';
       tabs[i].title=room;
       tabs[i].setAttribute('aria-label','Raum '+(i+1)+' · '+room);
       return img;
@@ -79,9 +100,9 @@ async function setup(){
     clean.src=work.src;
     layers.push(clean);
     const container=$('#layers');
-    const scenes=layers.slice(0,3).map(img=>{
+    const scenes=layers.slice(0,3).map((img,i)=>{
       const layer=document.createElement('div');
-      layer.style.setProperty('--room','url("'+img.src+'")');
+      layer.style.backgroundImage='url(assets/raumteile/'+backgrounds.indexOf(rooms[work.id][i][0])+'.webp)';
       layer.append(img);
       return layer;
     });
@@ -102,7 +123,7 @@ async function setup(){
   const dialog=$('dialog');
   $('#enlarge').onclick=()=>{
     const img=$('dialog img');
-    img.src=original?works[pos].full:layers[active].src;
+    img.src=original?works[pos].full:image(works[pos].id,active);
     img.alt=layers[original?3:active].alt;
     dialog.showModal();
   };
@@ -138,9 +159,10 @@ async function setup(){
     $('#grid').append(button);
   });
   show(pos);
-  new ResizeObserver(()=>{fit();schedule()}).observe(wall);
+  const observer=new ResizeObserver(()=>{fit();schedule()});
+  [wall,$('header'),$('.desk')].forEach(el=>observer.observe(el));
   window.addEventListener('scroll',schedule,{passive:true});
-  reduced.addEventListener('change',()=>{$('#layers').style.transform='';schedule()});
+  reduced.addEventListener('change',schedule);
   if(location.hash && document.getElementById(location.hash.slice(1))) document.getElementById(location.hash.slice(1)).scrollIntoView();
 }
 setup().catch(error=>{
