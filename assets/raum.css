@@ -76,8 +76,8 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:650px){
  header{grid-template-columns:1fr;gap:6px;background:linear-gradient(#000b,#0004 80%,transparent)}
  .name,.versions{justify-self:center}
- .versions{grid-row:3;width:100%;justify-content:space-between}
- .versions a{height:25px;flex:1}
+ .versions{grid-row:3;min-width:0;width:100%;justify-content:space-between}
+ .versions a{height:25px;min-width:0;width:auto;flex:1}
  .menu{width:100%;justify-content:space-between;gap:0;font-size:12px}
  .desk{gap:14px 6px;padding-block:16px}
  .tabs{grid-column:1/-1;justify-content:space-between}

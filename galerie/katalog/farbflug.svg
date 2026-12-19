@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="motif" viewBox="20 15 365 365" aria-hidden="true">
+  <defs>
+    <path id="leaf" d="M0 0Q49 -38 105 0Q45 26 0 0" />
+    <path id="hook" d="M0 0 C-9 -90 114 -88 100 8 Q60 -72 0 0" />
+    <path id="wing" d="M0 0 Q28 -19 26 -56 Q54 -28 107 -31 Q59 -14 45 26Z" />
+    <path id="fin" d="M0 0 Q75 -48 104 -8 Q59 -19 0 0" />
+  </defs>
+  <use href="#hook" transform="translate(149 102) rotate(5) scale(1.05)" fill="var(--c4)"/>
+  <use href="#leaf" transform="translate(194 44) rotate(55) scale(1.2)" fill="var(--c3)"/>
+  <use href="#wing" transform="translate(219 100) rotate(24) scale(0.93)" fill="var(--c6)"/>
+  <use href="#hook" transform="translate(280 145) rotate(-56) scale(0.86)" fill="var(--c1)"/>
+  <use href="#leaf" transform="translate(249 136) rotate(-41) scale(1.05)" fill="var(--c8)"/>
+  <use href="#wing" transform="translate(102 96) rotate(60) scale(1.12)" fill="var(--c1)"/>
+  <use href="#leaf" transform="translate(73 93) rotate(26) scale(1.29)" fill="var(--c2)"/>
+  <use href="#fin" transform="translate(86 145) rotate(-28) scale(0.91)" fill="var(--c0)"/>
+  <use href="#hook" transform="translate(81 170) rotate(7) scale(1.25)" fill="var(--c7)"/>
+  <use href="#wing" transform="translate(144 195) rotate(-27) scale(1.13)" fill="var(--c3)"/>
+  <use href="#leaf" transform="translate(215 97) rotate(128) scale(1.05)" fill="var(--c0)"/>
+  <use href="#hook" transform="translate(189 125) rotate(94) scale(0.96)" fill="var(--c5)"/>
+  <use href="#leaf" transform="translate(116 213) rotate(266) scale(0.94)" fill="var(--c8)"/>
+  <use href="#wing" transform="translate(67 246) rotate(-65) scale(0.76)" fill="var(--c4)"/>
+  <use href="#hook" transform="translate(178 195) rotate(170) scale(1.06)" fill="var(--c6)"/>
+  <use href="#wing" transform="translate(223 248) rotate(-76) scale(1)" fill="var(--c1)"/>
+  <use href="#leaf" transform="translate(159 257) rotate(-31) scale(1.2)" fill="var(--c4)"/>
+  <use href="#leaf" transform="translate(57 199) rotate(50) scale(1)" fill="var(--c1)"/>
+  <use href="#hook" transform="translate(169 280) rotate(136) scale(0.84)" fill="var(--c3)"/>
+  <use href="#fin" transform="translate(48 266) rotate(-40) scale(1.13)" fill="var(--c0)"/>
+  <use href="#leaf" transform="translate(149 284) rotate(-117) scale(0.84)" fill="var(--c7)"/>
+  <use href="#hook" transform="translate(238 211) rotate(74) scale(0.86)" fill="var(--c2)"/>
+  <use href="#leaf" transform="translate(215 283) rotate(-110) scale(1)" fill="var(--c8)"/>
+  <use href="#wing" transform="translate(99 284) rotate(58) scale(0.93)" fill="var(--c5)"/>
+  <use href="#leaf" transform="translate(145 349) rotate(-36) scale(1.2)" fill="var(--c6)"/>
+  <use href="#fin" transform="translate(205 329) rotate(-61) scale(0.94)" fill="var(--c1)"/>
+  <use href="#leaf" transform="translate(142 239) rotate(64) scale(1.23)" fill="var(--c0)"/>
+  <use href="#leaf" transform="translate(289 233) rotate(128) scale(0.66)" fill="var(--c3)"/>
+  <use href="#fin" transform="translate(282 185) rotate(-20) scale(0.75)" fill="var(--c7)"/>
+  <use href="#leaf" transform="translate(261 64) rotate(259) scale(0.43)" fill="var(--c0)"/>
+  <use href="#leaf" transform="translate(104 75) rotate(-43) scale(0.58)" fill="var(--c5)"/>
+  <use href="#fin" transform="translate(68 332) rotate(-23) scale(0.63)" fill="var(--c2)"/>
+  <use href="#leaf" transform="translate(212 362) rotate(-32) scale(0.5)" fill="var(--c4)"/>
+  <use href="#leaf" transform="translate(338 135) rotate(-46) scale(0.48)" fill="var(--c5)"/>
+  <use href="#leaf" transform="translate(33 170) rotate(-14) scale(0.54)" fill="var(--c3)"/>
+</svg>

@@ -1,5 +1,6 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {covers} from './schrift.mjs';
 import assert from 'node:assert/strict';
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const {artist,groups,art,books}=JSON.parse(readFileSync('katalog/werke.json','utf8'));
@@ -45,12 +46,18 @@ const nav=(front)=>`<nav class="navigation" aria-label="Hauptnavigation">
  <a href="${front?'':'index.html'}#person">Vita</a>
  <a href="#kontakt">Kontakt</a>
 </nav>`;
-function layout(file,title,description,content,cover,kind=''){
+function layout(file,title,description,content,cover,kind='',customHeader=''){
   const front=file==='index.html';
   const name=front?'Jost Merscher – Künstler':title+' – Jost Merscher';
   const head=front?`<h1>Jost Merscher <span>Künstler</span></h1>`:'<a class="brand" href="index.html">Jost Merscher</a>';
+  const displayFont=kind==='p'?'FarbflugPapier':'Cafeglas';
+  const preload=customHeader?`
+<link rel="preload" href="../assets/fonts/${displayFont}.woff2" as="font" type="font/woff2" crossorigin>`:'';
+  const typography=front?'':`${preload}
+<link rel="stylesheet" href="../assets/schrift.css">
+<script src="../assets/schrift.js"></script>`;
   const html=`<!doctype html>
-<html lang="de">
+<html lang="de"${customHeader?` data-edition="${kind}"`: ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -62,13 +69,13 @@ function layout(file,title,description,content,cover,kind=''){
 ${cover?`<meta property="og:image" content="https://www.jostmerscher.de/galerie/${src(cover,1200)}">`:''}
 <link rel="icon" href="../assets/icon.svg">
 <link rel="preload" href="../assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/galerie.css">
+<link rel="stylesheet" href="../assets/galerie.css">${typography}
 <script src="../assets/galerie.js" defer></script>
 </head>
 <body class="${kind}" id="oben">
 <!-- Aus galerie/katalog/werke.json mit node galerie/katalog/build.mjs erzeugt. -->
 <a class="skip" href="#inhalt">Zum Inhalt</a>
-<header>${head}${nav(front)}</header>
+<header>${customHeader||head+nav(front)}</header>
 <main id="inhalt">${content}</main>
 <footer id="kontakt">
  <div class="contact"><h2>Kontakt</h2><a href="${mail()}">kontakt@<wbr>jostmerscher.de ${arrow('out')}</a></div>
@@ -81,7 +88,7 @@ ${cover?`<meta property="og:image" content="https://www.jostmerscher.de/galerie/
 function img(w,sizes,priority=false){
   return `<img src="${src(w,1200)}" srcset="${src(w,800)} ${w.small}w, ${src(w,1200)} ${w.medium}w, ${src(w)} ${w.pixels}w" sizes="${sizes}" width="${w.pixels}" height="${w.lines}" alt="${esc(w.alt)}" ${priority?'fetchpriority="high"':'loading="lazy"'}>`;
 }
-const home=`
+const selection=`
 <section class="selection" aria-label="Ausgewählte Werke">
  <button class="prev" aria-label="Vorherige Auswahl">${arrow('left')}</button>
  <div class="slides" aria-live="polite">
@@ -94,7 +101,8 @@ const home=`
  }).join('\n')}
  </div>
  <button class="next" aria-label="Nächste Auswahl">${arrow()}</button>
-</section>
+</section>`;
+const overview=`
 <section class="groups" id="werkgruppen">
  <div class="section-top"><h2>Werkgruppen</h2><a class="link" href="werke.html">Alle ${art.length} Werke ${arrow()}</a></div>
  ${groups.map((g,i)=>`<a class="group" href="werke.html#${g.slug}">
@@ -102,7 +110,8 @@ const home=`
     <div class="samples">${g.ids.slice(0,3).map(id=>`<img src="${src(byId(id),800)}" loading="lazy" alt="">`).join('')}</div>
     ${arrow('out')}
   </a>`).join('\n')}
-</section>
+</section>`;
+const about=`
 <section class="bio" id="person">
  <div><h2>Vita</h2><p>Jost Merscher wurde 1952 in Montreal, Kanada, geboren. Er studierte zunächst Mathematik und Physik, später Philosophie und Geschichte.</p>
  <p>Nach vielen Jahren im kaufmännischen Bereich widmete er sich der bildenden Kunst und der Literatur. Sein Werk umfasst Gemälde, Objekte und Collagen.</p></div>
@@ -112,7 +121,16 @@ const home=`
  <div class="section-top"><h2>Romane</h2><a class="link" href="https://www.ganymed-edition.de/autoren-bei-ganymed/jost-merscher/">Ganymed Edition ${arrow('out')}</a></div>
  <div class="publications">${books.map(b=>`<a href="${esc(b.url)}"><img src="../assets/books/${b.cover}.jpg" alt="" loading="lazy"><div><h3>${esc(b.title)}</h3><span>${[b.author,b.year,b.pages+' Seiten'].filter(Boolean).join(' · ')}</span></div>${arrow('out')}</a>`).join('')}</div>
 </section>`;
-layout('index.html','','Ausgewählte Werke, Werkgruppen, Vita und Romane des bildenden Künstlers Jost Merscher.',home,byId(groups[0].selection),'home');
+layout('index.html','','Ausgewählte Werke, Werkgruppen, Vita und Romane des bildenden Künstlers Jost Merscher.',selection+overview+about,byId(groups[0].selection),'home');
+
+const {paper,cafe,menu,gallery}=covers({arrow,byId,esc,groups,img,num,page,total:art.length});
+function themed(html,edition){
+  return html.replace(/href="(werk(?:e|-\d+)\.html)/g,`href="$1?ansicht=${edition}`);
+}
+layout('farbflug.html','Farbflug','Collagen, Gemälde und Objekte von Jost Merscher.',
+  paper+gallery+themed(about,'p'),byId(5),'p',menu('p'));
+layout('cafeglas.html','Cafeglas','Blaues Café und weitere Werkgruppen von Jost Merscher.',
+  cafe+themed(overview+about,'q'),byId(18),'q',menu('q'));
 
 const gridIcon='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg>';
 const listIcon='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 3h20M0 10h20M0 17h20"/></svg>';

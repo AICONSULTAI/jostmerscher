@@ -6,7 +6,7 @@ Die neue Website besteht aus statischen HTML-Seiten. Änderungen an den Daten in
 node galerie/katalog/build.mjs
 ```
 
-Der Befehl erzeugt die Startseite, das Werkverzeichnis, die einzelnen Werkseiten sowie Impressum und Datenschutz. Er benötigt nur Node.js. Die Dateien lassen sich direkt im Browser öffnen. Die Varianten A bis N benötigen einen lokalen Webserver. M und N nutzen die aufgehellten Fotos in `galerie/works/` mit den Bildnummern aus der Hauptseite.
+Der Befehl erzeugt die Startseiten O, P und Q, das Werkverzeichnis, die einzelnen Werkseiten sowie Impressum und Datenschutz. Er benötigt nur Node.js. Die Dateien lassen sich direkt im Browser öffnen. Die Varianten A bis N benötigen einen lokalen Webserver. M und N nutzen die aufgehellten Fotos in `galerie/works/` mit den Bildnummern aus der Hauptseite.
 
 ## Ein Werk ergänzen
 
@@ -20,6 +20,12 @@ Der Befehl erzeugt die Startseite, das Werkverzeichnis, die einzelnen Werkseiten
 ## Werkgruppen
 
 Ein Eintrag in `groups` enthält `slug` für den Link, `title` für den Namen, `ids` für die Werke und `selection` für das Werk auf der Startseite. Für eine neue Gruppe einen Eintrag ergänzen. Die Gruppen außer „Blaues Café“ sind redaktionelle Zuordnungen.
+
+## Farbflug und Cafeglas
+
+`schrift.mjs` erzeugt die Einstiege P und Q und bindet die beiden SVG-Illustrationen aus dem Schriftmuster ein. Q verwendet die Werke 17 bis 19, P verlinkt auf die Gruppe `buetten`. Die gemeinsame Navigation übernimmt die Gestaltung über `?ansicht=p` bzw. `?ansicht=q` auf die Unterseiten. Die Auswahl der Farbpalette in P steckt im Parameter `farbe`. Für die Standardpalette Karton entfällt dieser Parameter.
+
+Die Webfonts liegen in `assets/fonts/`. In `assets/schrift.css` entsprechen die Farbwerte der Illustration den drei internen Paletten der Farbflug Papier.
 
 ## Vor Veröffentlichung
 

@@ -17,6 +17,10 @@ Die Varianten A bis L behalten ihre Werkfotos. M und N nutzen die Beschriftungen
 
 O liegt in `galerie/`. Für Änderungen die [Anleitung](galerie/katalog/README.md) beachten. Die HTML-Seiten sind bereits erzeugt. GitHub Pages braucht keinen Build. Bei Änderungen an Werkdaten, Impressum und Datenschutz auch die Galerie aktualisieren. Die vier Gruppierungen neben „Blaues Café“ sind redaktionell. Für die Werke 15 bis 23 sind die Größen in den Raumansichten geschätzt.
 
+## Schriftvarianten P und Q
+
+P (Farbflug) und Q (Cafeglas) verwenden dieselben Werkseiten wie O. Nach Änderungen an den Daten oder den Illustrationen im Katalog `node galerie/katalog/build.mjs` ausführen und die erzeugten HTML-Seiten mit einchecken.
+
 ## Aufbau der Seite
 
 Statisch, ohne Build: `index.html`, `assets/site.css`, `assets/site.js`. Schriften lokal (Source Serif 4, Libre Franklin).
@@ -133,3 +137,4 @@ Nur pushen, wenn Nico es will. Experimente nicht auf die Website, sondern aufs L
 | 05.12.2026 | cc3577b | Werk 23, Wand nach Art sortiert, Verzeichnis mit Vorschaubildern, Einstieg mobil größer |
 | 15.12.2026 | | Diese Stand-Datei und `tools/werkbild.py` |
 | 19.12.2026 | | M und N mit Fensterlicht sowie O mit Werkgruppen und 23 Einzelansichten ergänzt |
+| 19.12.2026 | | P mit Farbflug Papier und Farbflug sowie Q mit Cafeglas ergänzt |
