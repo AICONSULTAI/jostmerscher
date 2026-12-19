@@ -1,6 +1,6 @@
 # jostmerscher.de: Arbeitsstand
 
-Stand 15.12.2026. Diese Datei zuerst lesen, wenn in einem neuen Chat an der Seite weitergearbeitet wird, und nach jeder Sitzung aktualisieren.
+Stand 19.12.2026. Diese Datei zuerst lesen, wenn in einem neuen Chat an der Seite weitergearbeitet wird, und nach jeder Sitzung aktualisieren.
 
 Hinweis: Das Repository ist öffentlich, und GitHub Pages liefert jede Datei aus (`.nojekyll`). Diese Datei ist also auch unter www.jostmerscher.de/STAND.md abrufbar. Keine Zugangsdaten, Adressen oder privaten Angaben hier eintragen.
 
@@ -10,6 +10,12 @@ Hinweis: Das Repository ist öffentlich, und GitHub Pages liefert jede Datei aus
 - Live: https://www.jostmerscher.de über GitHub Pages, Repository `AICONSULTAI/jostmerscher`, Branch `main`, Wurzelordner. Die Domain liegt bei united-domains (DNS: 4× A und 4× AAAA auf GitHub, `www` als CNAME auf `aiconsultai.github.io`). **MX- und SPF-Einträge nie anfassen.**
 - Lokal: `C:\Users\nicol\CLAUDE\jostmerscher-website`. Vorschau-Server „jostmerscher“ (Port 8767) steht in `C:\Users\nicol\CLAUDE\.claude\launch.json`.
 - Die Seite steht noch auf `noindex, nofollow` (`index.html`, Zeile 10). Das wird erst beim offiziellen Start entfernt, siehe offene Punkte.
+
+## Entwürfe M bis O
+
+Die Varianten A bis L behalten ihre Werkfotos. M und N nutzen die Beschriftungen aus `index.html` und die mit LightCraft bearbeiteten Fotos in `galerie/works/`. Die beiden Räume und die Blattschatten sind in `assets/zimmer.js`, `assets/zimmer.css` und `assets/laubblick.js` umgesetzt.
+
+O liegt in `galerie/`. Für Änderungen die [Anleitung](galerie/katalog/README.md) beachten. Die HTML-Seiten sind bereits erzeugt. GitHub Pages braucht keinen Build. Bei Änderungen an Werkdaten, Impressum und Datenschutz auch die Galerie aktualisieren. Die vier Gruppierungen neben „Blaues Café“ sind redaktionell. Für die Werke 15 bis 23 sind die Größen in den Raumansichten geschätzt.
 
 ## Aufbau der Seite
 
@@ -126,3 +132,4 @@ Nur pushen, wenn Nico es will. Experimente nicht auf die Website, sondern aufs L
 | 03.12.2026 | 2a8cfa2 | Josts Werkliste eingearbeitet: Titel, Technik, Art, Drehungen |
 | 05.12.2026 | cc3577b | Werk 23, Wand nach Art sortiert, Verzeichnis mit Vorschaubildern, Einstieg mobil größer |
 | 15.12.2026 | | Diese Stand-Datei und `tools/werkbild.py` |
+| 19.12.2026 | | M und N mit Fensterlicht sowie O mit Werkgruppen und 23 Einzelansichten ergänzt |

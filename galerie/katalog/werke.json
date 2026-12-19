@@ -1,0 +1,480 @@
+{
+  "artist": {
+    "name": "Jost Merscher",
+    "city": "Hannover",
+    "street": "",
+    "postalCode": "",
+    "email": "kontakt@jostmerscher.de"
+  },
+  "groups": [
+    {
+      "slug": "blaues-cafe",
+      "title": "Blaues Café",
+      "ids": [
+        18,
+        17,
+        19
+      ],
+      "selection": 18
+    },
+    {
+      "slug": "karton",
+      "title": "Freie Formen",
+      "ids": [
+        1,
+        6,
+        7,
+        8,
+        12,
+        13,
+        16
+      ],
+      "selection": 1
+    },
+    {
+      "slug": "malerei",
+      "title": "Figürliche Malerei",
+      "ids": [
+        22,
+        20,
+        21
+      ],
+      "selection": 22
+    },
+    {
+      "slug": "buetten",
+      "title": "Collagen auf Bütten",
+      "ids": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "selection": 4
+    },
+    {
+      "slug": "strukturen",
+      "title": "Dichte Strukturen",
+      "ids": [
+        10,
+        11,
+        14,
+        9,
+        15,
+        23
+      ],
+      "selection": 23
+    }
+  ],
+  "art": [
+    {
+      "id": 1,
+      "title": "Werk 1",
+      "date": "4.9.2026",
+      "type": "Collage (Triptychon)",
+      "material": "Farbiger Karton",
+      "height": 228,
+      "width": 438,
+      "alt": "Triptychon: drei geschwungene Formen aus kleinen Kartonstücken in Rot, Violett-Blau und Gelb-Orange",
+      "focus": [
+        56,
+        46
+      ],
+      "trim": [
+        0,
+        0.09,
+        0,
+        0.08
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Werk 2",
+      "date": "11.6.2026",
+      "type": "Collage",
+      "material": "Acryl und farbiger Karton auf Bütten",
+      "height": 54.5,
+      "width": 39.7,
+      "alt": "Türkise, rote und dunkelblaue Spitzen schieben sich auf hellem Büttenpapier vom unteren Rand nach oben.",
+      "focus": [
+        52,
+        42
+      ],
+      "trim": [
+        0.12,
+        0.09,
+        0.12,
+        0.11
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Werk 3",
+      "date": "13.6.2026",
+      "type": "Collage",
+      "material": "Acryl und farbiger Karton auf Bütten",
+      "height": 54.5,
+      "width": 39.7,
+      "alt": "Schmale, mehrfarbige Blattformen kreuzen sich. Links unten laufen die Spitzen über den Rand des Farbfelds hinaus.",
+      "focus": [
+        55,
+        52
+      ],
+      "trim": [
+        0.065,
+        0.07,
+        0.13,
+        0.1
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Werk 4",
+      "date": "15.6.2026",
+      "type": "Collage",
+      "material": "Acryl und farbiger Karton auf Bütten",
+      "height": 54.5,
+      "width": 39.7,
+      "alt": "Rot und Violett durchziehen ein dichtes Feld aus grünen und türkisfarbenen Blattformen.",
+      "focus": [
+        41,
+        47
+      ],
+      "trim": [
+        0.12,
+        0.06,
+        0.07,
+        0.08
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Werk 5",
+      "date": "17.6.2026",
+      "type": "Collage",
+      "material": "Acryl und farbiger Karton auf Bütten",
+      "height": 54.5,
+      "width": 39.7,
+      "alt": "Zwischen kantigen Farbflächen blitzen weiße Dreiecke auf. Zwei türkisfarbene Bögen schließen das Bild unten ab.",
+      "focus": [
+        58,
+        57
+      ],
+      "trim": [
+        0.09,
+        0.07,
+        0.08,
+        0.06
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Werk 6",
+      "date": "8.3.2026",
+      "type": "Collage",
+      "material": "Farbiger Karton",
+      "height": 91,
+      "width": 89,
+      "alt": "Annähernd runde Komposition aus geschwungenen Kartonformen",
+      "focus": [
+        50,
+        52
+      ],
+      "trim": [
+        0.14,
+        0,
+        0.13,
+        0
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Werk 7",
+      "date": "27.3.2026",
+      "type": "Collage",
+      "material": "Farbiges Papier auf Papier",
+      "height": 114,
+      "width": 169,
+      "alt": "Viele kleine Papierschnipsel bilden einen breiten Schwarm, der nach rechts schmaler wird.",
+      "focus": [
+        58,
+        47
+      ],
+      "trim": [
+        0,
+        0.02,
+        0,
+        0.07
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Werk 8",
+      "date": "10.3.2026",
+      "type": "Collage",
+      "material": "Farbiger Karton",
+      "height": 156,
+      "width": 87.5,
+      "alt": "Senkrechte Komposition aus geschwungenen Kartonformen",
+      "focus": [
+        52,
+        32
+      ],
+      "trim": [
+        0.09,
+        0,
+        0.16,
+        0
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Werk 9",
+      "date": "21.3.2026",
+      "type": "Collage",
+      "material": "Acrylfarbe und farbiger Karton auf Papier",
+      "height": 150,
+      "width": 90,
+      "alt": "Hochformat mit rosa-rotem Grund, dicht gefüllt mit farbigen Formen",
+      "focus": [
+        50,
+        61
+      ],
+      "trim": [
+        0.135,
+        0.02,
+        0.12,
+        0.03
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Aufbruch",
+      "date": "5.8.2026",
+      "type": "Collage",
+      "material": "Acrylfarbe und farbiger Karton auf Papier",
+      "height": 222,
+      "width": 114,
+      "alt": "Im oberen Teil des langen Farbfeldes treffen Orange und Türkis aufeinander. Unten verdichten sich dunkle Blautöne.",
+      "focus": [
+        50,
+        41
+      ],
+      "trim": [
+        0.17,
+        0.045,
+        0.16,
+        0.055
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Der letzte Tag",
+      "date": "15.8.2026",
+      "type": "Collage",
+      "material": "Acrylfarbe und farbiger Karton auf Papier",
+      "height": 222,
+      "width": 114,
+      "alt": "Kleine rote, grüne, blaue und gelbe Papierformen verteilen sich gleichmäßig über ein schmales Hochformat.",
+      "focus": [
+        49,
+        53
+      ],
+      "trim": [
+        0.18,
+        0.065,
+        0.17,
+        0.065
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Werk 12",
+      "date": "2.5.2026",
+      "type": "Collage",
+      "material": "Farbiger Karton auf Papier",
+      "height": 249,
+      "width": 115,
+      "alt": "Langgestreckte, S-förmig geschwungene Komposition aus farbigen Formen",
+      "focus": [
+        51,
+        70
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Werk 13",
+      "date": "21.6.2026",
+      "type": "Collage",
+      "material": "Farbiger Karton",
+      "height": 133,
+      "width": 86,
+      "alt": "Hochformat aus dichten gelben, grünen, blauen und schwarzen Formen",
+      "focus": [
+        45,
+        40
+      ],
+      "trim": [
+        0.16,
+        0,
+        0.15,
+        0
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Werk 14",
+      "date": "6.6.2026",
+      "type": "Collage",
+      "material": "Farbiges Papier auf Papier",
+      "height": 283,
+      "width": 149,
+      "alt": "Im oberen Teil der Collage überwiegen schwarze und orangefarbene Formen. Nach unten öffnet sich die Fläche zum weißen Papier.",
+      "focus": [
+        50,
+        25
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Werk 15",
+      "type": "Collage",
+      "alt": "Ein hohes, vor Bücherregalen aufgehängtes Blatt mit ineinandergreifenden geschwungenen Streifen in Blau, Gelb und Orange.",
+      "focus": [
+        57,
+        54
+      ],
+      "trim": [
+        0.18,
+        0.016,
+        0.16,
+        0.03
+      ],
+      "estimate": 79
+    },
+    {
+      "id": 16,
+      "title": "Werk 16",
+      "type": "Collage",
+      "alt": "Kleine farbige Kartonstücke bilden eine verzweigte Form. Einzelne Stücke werfen Schatten auf die weiße Wand.",
+      "focus": [
+        55,
+        45
+      ],
+      "trim": [
+        0,
+        0.1,
+        0,
+        0.1
+      ],
+      "estimate": 88
+    },
+    {
+      "id": 17,
+      "title": "Blaues Café 1",
+      "type": "Gemälde",
+      "material": "Acryl auf Bütten",
+      "alt": "Blauer Raum mit rotem Tisch, Vase mit Zweigen, Kaffeehausstühlen und einem Pferdekopf vor großen Blättern",
+      "focus": [
+        70,
+        48
+      ],
+      "estimate": 83
+    },
+    {
+      "id": 18,
+      "title": "Blaues Café 2",
+      "type": "Gemälde",
+      "material": "Acryl auf Bütten",
+      "alt": "Querformat: blauer Raum mit Glasvitrinen, rotem Tisch, Stuhl, Kerzen und großen Blättern",
+      "focus": [
+        58,
+        64
+      ],
+      "estimate": 195
+    },
+    {
+      "id": 19,
+      "title": "Blaues Café 3",
+      "type": "Gemälde",
+      "material": "Acryl auf Bütten",
+      "alt": "Blauer Raum mit Garderobe, Hut, Schirm, einem gemusterten Fisch und rotem Vorhang",
+      "focus": [
+        64,
+        47
+      ],
+      "estimate": 85
+    },
+    {
+      "id": 20,
+      "title": "Der Tod des blinden Minotaurus",
+      "type": "Gemälde",
+      "material": "Acryl auf Bütten",
+      "alt": "Innenraum mit rotem Rahmen, Stierkopf, Horn, Glocke, Kerze und Glasgefäßen vor blauem Gitter",
+      "focus": [
+        66,
+        36
+      ],
+      "estimate": 88
+    },
+    {
+      "id": 21,
+      "title": "Meeresrauschen",
+      "type": "Gemälde",
+      "material": "Acryl auf Bütten",
+      "alt": "Dicht verschlungene Komposition aus Fischen, Schildkröten, Krebsen und Pflanzen auf gestreiftem Grund",
+      "focus": [
+        50,
+        38
+      ],
+      "estimate": 84
+    },
+    {
+      "id": 22,
+      "title": "Wächter",
+      "type": "Gemälde",
+      "material": "Acryl auf Bütten",
+      "alt": "Vogel in rotem Gehäuse vor Backsteinmauer, Turm und gelber Wolke, davor große Blätter",
+      "focus": [
+        42,
+        50
+      ],
+      "estimate": 86
+    },
+    {
+      "id": 23,
+      "title": "Werk 23",
+      "type": "Collage",
+      "alt": "Breites Querformat, dicht mit geschwungenen farbigen Bändern und kleinen Formen gefüllt, links grau-grün, rechts violett",
+      "focus": [
+        34,
+        42
+      ],
+      "estimate": 205
+    }
+  ],
+  "books": [
+    {
+      "title": "Vulkane, Paradiese und andere Zumutungen",
+      "year": "2024",
+      "pages": 276,
+      "url": "https://www.ganymed-edition.de/buch-infos/vulkane-paradiese/",
+      "cover": "vulkane"
+    },
+    {
+      "title": "Letzter Reigen",
+      "year": "2020",
+      "pages": 152,
+      "url": "https://www.ganymed-edition.de/buch-infos/letzter-reigen/",
+      "cover": "reigen"
+    },
+    {
+      "title": "Tage der Tauben",
+      "year": "2018",
+      "pages": 268,
+      "url": "https://www.ganymed-edition.de/buch-infos/tage-der-tauben/",
+      "cover": "tauben",
+      "author": "mit Martin Murch"
+    }
+  ]
+}
