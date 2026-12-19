@@ -1,6 +1,6 @@
 header :is(.ansicht,.switch,.versions){
   display:flex;width:fit-content;padding:2px;gap:0;border-radius:30px;
-  background:#eee;color:#171717;--size:26px
+  background:#eee;color:#171717;--size:clamp(20px,1.73vw,26px)
 }
 header :is(.ansicht,.switch,.versions) a,.katalog .ansicht a{
   display:grid;place-items:center;width:var(--size);height:var(--size);
@@ -25,10 +25,10 @@ header :is(.ansicht,.switch,.versions) a[aria-current=page]{background:#b33420;c
   .katalog .site-header .nav{max-width:none;gap:4px;justify-content:space-between}
 }
 @media(min-width:721px) and (max-height:500px){
-  .katalog .site-header .brand{margin-left:337px}
+  .katalog .site-header .brand{margin-left:380px}
 }
 @media(max-width:560px){
-  header :is(.versions,.switch),.site-header .ansicht{--size:min(22px,5.75vw)}
+  header :is(.versions,.switch),.site-header .ansicht{--size:min(22px,5.1vw)}
   .e .versions,.g .versions,.switch{grid-column:1/-1;justify-self:center}
   .e .name,.g .name,.switch + h1{grid-column:1/-1;justify-self:center}
   .switch + h1{margin-top:12px}

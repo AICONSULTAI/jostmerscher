@@ -29,6 +29,8 @@
     var view = new URLSearchParams(location.search).get('ansicht');
     if (['e','f','g','h','i','j','k','m','n'].includes(view)) location.replace('kunst.html?ansicht=' + view + location.hash);
     if (view === 'o') location.replace('galerie/' + location.hash);
+    if (view === 'p') location.replace('galerie/farbflug.html' + location.hash);
+    if (view === 'q') location.replace('galerie/cafeglas.html' + location.hash);
     if (view === 'l') location.replace('raum.html' + location.hash);
     if (view === 'd') location.replace('d.html' + location.hash);
     if (view === 'b' || view === 'c') {
@@ -60,7 +62,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/wechsel.css?v=15">
+<link rel="stylesheet" href="assets/wechsel.css?v=17">
 <link rel="stylesheet" href="assets/books.css">
 <script defer src="assets/books.js"></script>
 </head>
@@ -89,6 +91,8 @@
   <a href="kunst.html?ansicht=m" aria-label="M – Warmer Raum" title="Warmer Raum">M</a>
   <a href="kunst.html?ansicht=n" aria-label="N – Weißer Raum" title="Weißer Raum">N</a>
   <a href="galerie/" aria-label="O – Galerie" title="Galerie">O</a>
+  <a href="galerie/farbflug.html" aria-label="P – Farbflug" title="Farbflug">P</a>
+  <a href="galerie/cafeglas.html" aria-label="Q – Cafeglas" title="Cafeglas">Q</a>
 </nav>
   <div class="bar">
     <a class="brand" href="#top" data-intro="fade">Jost Merscher</a>

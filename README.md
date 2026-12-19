@@ -11,12 +11,16 @@ Statische Seite (HTML, CSS, JavaScript), veröffentlicht über GitHub Pages unte
 
 Schriften: Source Serif 4 und Libre Franklin (SIL Open Font License), lokal eingebunden.
 
-## Varianten M bis O
+## Varianten M bis Q
 
-Die Startseite bleibt Ansicht A. Im Schalter oben sind drei weitere Entwürfe wählbar.
+Die Startseite bleibt Ansicht A. Über den Schalter oben lassen sich die Entwürfe vergleichen.
 
 - **M** · `kunst.html?ansicht=m` zeigt die Werke in warmem Fensterlicht.
 - **N** · `kunst.html?ansicht=n` zeigt die Werke über einem hellen Stoffsofa. In beiden Räumen wechselt das Werk beim Scrollen. Die Blattschatten berücksichtigen die Einstellung für reduzierte Bewegung.
 - **O** · `galerie/` zeigt fünf Werkgruppen und ein filterbares Verzeichnis mit Einzelansichten. Die [Anleitung zum Katalog](galerie/katalog/README.md) beschreibt, wie weitere Werke und Gruppen hinzukommen.
+- **P** · `galerie/farbflug.html` verbindet die Collagen mit der mehrfarbigen Schrift Farbflug Papier und der einfarbigen Farbflug. Die vier Farbfelder wechseln die Palette für Schrift und Illustration.
+- **Q** · `galerie/cafeglas.html` zeigt die Serie „Blaues Café“ mit der Schrift Cafeglas. Der Tisch zwischen den Bildern öffnet „Blaues Café 2“.
+
+In P und Q öffnet das Monogramm „JM“ den Ansichtswechsel. Die drei eigenen Schriften sind lokal als WOFF2 eingebunden.
 
 Zum lokalen Vergleich im Projektverzeichnis `python3 -m http.server 8767 --bind 127.0.0.1` ausführen und [die Startseite](http://127.0.0.1:8767/) öffnen.
