@@ -10,13 +10,15 @@ async function start() {
   const response = await fetch('index.html');
   if (!response.ok) throw Error(response.status);
   const source = new DOMParser().parseFromString(await response.text(),'text/html');
+  const inRoom=mode==='m'||mode==='n';
+  const photo=url=>inRoom ? url.replace('/assets/works/','/galerie/works/') : url;
   const works = [...source.querySelectorAll('.hang')].map(h => {
     const [label,kind,meta] = [...h.querySelectorAll('.label > *')].map(el=>el.textContent);
     const date = label.match(/, \d+\.\d+\.(\d{4})$/);
     const img = h.querySelector('img');
     return {id:img.src.match(/werk-(\d+)/)[1], label, title:date ? label.slice(0,date.index) : label,
       year:h.dataset.year || date?.[1] || 'NA',kind,meta,cat:h.dataset.cat,alt:img.alt,
-      src:img.src,small:img.src.replace('-1200','-800'),full:h.querySelector('a').href};
+      src:photo(img.src),small:photo(img.src).replace('-1200','-800'),full:photo(h.querySelector('a').href)};
   });
   const find = id => works.find(w=>w.id===id);
   function show(step) {
@@ -95,7 +97,11 @@ async function start() {
     refresh('alle');
   }
 
-  if(mode==='k'){
+  if(inRoom){
+    const {zimmer}=await import('./zimmer.js');
+    zimmer({home,works,find,view,mode});
+    $('.bio').prepend(button(find('15')));
+  } else if(mode==='k'){
     const {umlauf}=await import('./umlauf.js');
     umlauf({home,button,find,$,all});
   } else if(mode==='e'){

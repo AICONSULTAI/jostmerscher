@@ -7,16 +7,18 @@
 <title>Jost Merscher</title>
 <link rel="icon" href="assets/icon.svg">
 <link rel="stylesheet" href="assets/kunst.css?v=12">
-<link rel="stylesheet" href="assets/wechsel.css?v=11">
+<link rel="stylesheet" href="assets/wechsel.css?v=15">
 <script>
 const variant = new URLSearchParams(location.search).get('ansicht');
+if (variant === 'o') location.replace('galerie/' + location.hash);
 if (variant === 'l') location.replace('raum.html' + location.hash);
-document.documentElement.className = ['f','g','h','i','j','k'].includes(variant) ? variant : 'e';
+document.documentElement.className = ['f','g','h','i','j','k','m','n'].includes(variant) ? variant : 'e';
 </script>
-<script defer src="assets/kunst.js?v=13"></script>
+<script defer src="assets/kunst.js?v=18"></script>
 <link rel="stylesheet" href="assets/books.css">
 <script defer src="assets/books.js"></script>
 <link rel="stylesheet" href="assets/umlauf.css">
+<link rel="stylesheet" href="assets/zimmer.css">
 </head>
 <body>
 <header>
@@ -33,6 +35,9 @@ document.documentElement.className = ['f','g','h','i','j','k'].includes(variant)
   <a href="?ansicht=j" aria-label="J – Fächer" title="Fächer">J</a>
   <a href="?ansicht=k" aria-label="K – Umlauf" title="Umlauf">K</a>
   <a href="raum.html" aria-label="L – Im Raum" title="Im Raum">L</a>
+  <a href="?ansicht=m" aria-label="M – Warmer Raum" title="Warmer Raum">M</a>
+  <a href="?ansicht=n" aria-label="N – Weißer Raum" title="Weißer Raum">N</a>
+  <a href="galerie/" aria-label="O – Galerie" title="Galerie">O</a>
 </nav>
 <a href="#start" class="name">Jost Merscher</a>
 <nav class="menu" aria-label="Hauptnavigation">

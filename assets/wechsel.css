@@ -2,7 +2,7 @@ header :is(.ansicht,.switch,.versions){
   display:flex;width:fit-content;padding:2px;gap:0;border-radius:30px;
   background:#eee;color:#171717;--size:26px
 }
-header :is(.ansicht,.switch,.versions) a{
+header :is(.ansicht,.switch,.versions) a,.katalog .ansicht a{
   display:grid;place-items:center;width:var(--size);height:var(--size);
   border-radius:50%;font:550 13px/1 Arial,sans-serif
 }
@@ -25,24 +25,11 @@ header :is(.ansicht,.switch,.versions) a[aria-current=page]{background:#b33420;c
   .katalog .site-header .nav{max-width:none;gap:4px;justify-content:space-between}
 }
 @media(min-width:721px) and (max-height:500px){
-  .katalog .site-header .brand{margin-left:192px}
+  .katalog .site-header .brand{margin-left:337px}
 }
-@media(max-width:350px){
-  header :is(.versions,.switch){--size:18px}
-}
-@media(max-width:380px){
-  header :is(.e .versions,.g .versions,.switch){--size:17px}
-}
-@media(max-width:330px){
-  header :is(.e .versions,.g .versions,.switch){--size:16px}
-}
-@media(min-width:721px) and (max-height:500px){
-  .katalog .site-header .brand{margin-left:228px}
-}
-@media(max-width:455px){
-  header :is(.e .versions,.g .versions,.switch){--size:clamp(15px,calc((90vw - 130px)/11),21px)}
-  .switch + h1,.e .name,.g .name{font-size:clamp(15px,4.4vw,19px)}
-}
-@media(min-width:721px) and (max-height:500px){
-  .katalog .site-header .brand{margin-left:248px}
+@media(max-width:560px){
+  header :is(.versions,.switch),.site-header .ansicht{--size:min(22px,5.75vw)}
+  .e .versions,.g .versions,.switch{grid-column:1/-1;justify-self:center}
+  .e .name,.g .name,.switch + h1{grid-column:1/-1;justify-self:center}
+  .switch + h1{margin-top:12px}
 }
