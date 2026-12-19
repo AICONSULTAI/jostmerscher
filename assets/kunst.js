@@ -127,6 +127,48 @@ async function start() {
       <a href="#romane"><img src="${find('17').src}" alt=""> Romane</a>`;
     all('[data-pick]').forEach(a=>a.onclick=()=>$('#werke [data-cat="'+a.dataset.pick+'"]').click());
     $('.bio').append(button(find('01')));
+  } else if(mode==='j'){
+    home.innerHTML=`<div class="stage">
+      <h1>Jost Merscher</h1>
+      <div class="fan"></div>
+      <a href="#werke" class="jump">Alle ${works.length} Werke <span aria-hidden="true">↓</span></a>
+    </div>`;
+    const group=['17','08','22','05','20','19'].map(find);
+    const panels=group.map(w=>button(w,group));
+    $('.fan').append(...panels);
+    $('.bio').prepend(button(find('01')));
+    const stage=$('.stage');
+    const still=matchMedia('(prefers-reduced-motion: reduce)');
+    const ease=t=>t*t*(3-2*t);
+    let frame;
+    function draw(){
+      frame=0;
+      const rect=home.getBoundingClientRect();
+      const width=stage.clientWidth, height=stage.clientHeight;
+      const portrait=width<height;
+      const cols=portrait?2:3, rows=6/cols;
+      const clamp=x=>Math.max(0,Math.min(1,x));
+      const p=still.matches?1:clamp((parseFloat(getComputedStyle(stage).top)-rect.top)/Math.max(1,rect.height-height));
+      const open=ease(clamp(p/.88));
+      const spread=Math.sin(Math.PI*open);
+      const cell=Math.min(width*.91/cols,(height*.74/rows)*.82);
+      const size=Math.min(width*(portrait ? .34 : .215),height*.316);
+      const mix=(a,b)=>a+(b-a)*open;
+      const title=$('.stage h1');
+      title.style.transform=`translateY(${mix(height*(portrait ? .22 : .18),height*.075)}px) translateY(-50%) scale(${mix(1,portrait ? .46 : .36)})`;
+      panels.forEach((panel,i)=>{
+        const d=i-2.5;
+        const x=mix(d*width*(portrait ? .103 : .125), (i%cols-(cols-1)/2)*cell*1.05)+spread*d*width*.019;
+        const y=mix(height*(.525+d*d*.014),height*.51+(Math.floor(i/cols)-(rows-1)/2)*cell/.82);
+        const angle=d*(portrait?10:8)*(1-open);
+        panel.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) rotate(${angle}deg) scale(${mix(size,cell*.86)/200})`;
+      });
+    }
+    function schedule(){if(!frame) frame=requestAnimationFrame(draw)}
+    addEventListener('scroll',schedule,{passive:true});
+    addEventListener('resize',schedule);
+    still.addEventListener('change',schedule);
+    draw();
   } else if(mode==='h'){
     home.innerHTML=`<h1>Jost <i>Merscher</i></h1>
       <div class="strip"></div>

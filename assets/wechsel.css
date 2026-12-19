@@ -30,3 +30,12 @@ header :is(.ansicht,.switch,.versions) a[aria-current=page]{background:#b33420;c
 @media(max-width:350px){
   header :is(.versions,.switch){--size:18px}
 }
+@media(max-width:380px){
+  header :is(.e .versions,.g .versions,.switch){--size:17px}
+}
+@media(max-width:330px){
+  header :is(.e .versions,.g .versions,.switch){--size:16px}
+}
+@media(min-width:721px) and (max-height:500px){
+  .katalog .site-header .brand{margin-left:228px}
+}
