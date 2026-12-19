@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="assets/wechsel.css?v=11">
 <script>
 const variant = new URLSearchParams(location.search).get('ansicht');
+if (variant === 'l') location.replace('raum.html' + location.hash);
 document.documentElement.className = ['f','g','h','i','j','k'].includes(variant) ? variant : 'e';
 </script>
 <script defer src="assets/kunst.js?v=13"></script>
@@ -31,6 +32,7 @@ document.documentElement.className = ['f','g','h','i','j','k'].includes(variant)
   <a href="?ansicht=i" aria-label="I – Bilderfeld auf Weiß" title="Bilderfeld auf Weiß">I</a>
   <a href="?ansicht=j" aria-label="J – Fächer" title="Fächer">J</a>
   <a href="?ansicht=k" aria-label="K – Umlauf" title="Umlauf">K</a>
+  <a href="raum.html" aria-label="L – Im Raum" title="Im Raum">L</a>
 </nav>
 <a href="#start" class="name">Jost Merscher</a>
 <nav class="menu" aria-label="Hauptnavigation">

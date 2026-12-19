@@ -28,6 +28,7 @@
     var d = document.documentElement; d.classList.add('js');
     var view = new URLSearchParams(location.search).get('ansicht');
     if (['e','f','g','h','i','j','k'].includes(view)) location.replace('kunst.html?ansicht=' + view + location.hash);
+    if (view === 'l') location.replace('raum.html' + location.hash);
     if (view === 'd') location.replace('d.html' + location.hash);
     if (view === 'b' || view === 'c') {
       if (view === 'c') d.classList.add('leporello');
@@ -83,6 +84,7 @@
   <a href="kunst.html?ansicht=i" aria-label="I – Bilderfeld auf Weiß" title="Bilderfeld auf Weiß">I</a>
   <a href="kunst.html?ansicht=j" aria-label="J – Fächer" title="Fächer">J</a>
   <a href="kunst.html?ansicht=k" aria-label="K – Umlauf" title="Umlauf">K</a>
+  <a href="raum.html" aria-label="L – Im Raum" title="Im Raum">L</a>
 </nav>
   <div class="bar">
     <a class="brand" href="#top" data-intro="fade">Jost Merscher</a>
