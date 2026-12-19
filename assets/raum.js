@@ -23,17 +23,17 @@ async function setup(){
   }).filter(w=>rooms[w.id]);
   let pos = works.findIndex(w=>w.id==='18'), layers, original=false, active=-1, frame;
   function fit(){
-    // Keep the entire work in view even when a phone crops the sides of the room.
+    // Keep the full room height. On narrow screens retain furniture around the work.
     const W=wall.clientWidth,H=wall.clientHeight;
-    rooms[works[pos].id].forEach(([,x,y,w,h],i)=>{
-      const scale=Math.min(Math.max(W/1672,H/941),W/(w+65),H/(h+70));
+    rooms[works[pos].id].forEach(([,x,,w],i)=>{
+      const scale=Math.min(H/941,W/Math.max(980,w+340));
       const width=1672*scale,height=941*scale;
       const offset=(viewport,length,focus)=>length<viewport?(viewport-length)/2:
         Math.max(viewport-length,Math.min(0,viewport/2-focus*scale));
       const layer=layers[i].parentElement;
       layer.classList.toggle('fill',width<W-1 || height<H-1);
       Object.assign(layers[i].style,{width:width+'px',height:height+'px',
-        left:offset(W,width,x)+'px',top:offset(H,height,y)+'px'});
+        left:offset(W,width,x)+'px',top:(H-height)/2+'px'});
     });
   }
   function paint(){
@@ -56,7 +56,6 @@ async function setup(){
     if($('#caption').textContent!==caption) $('#caption').textContent=caption;
     $('#original').setAttribute('aria-pressed',original);
     $('.track').style.transform='scaleX('+progress+')';
-    if(!reduced.matches) $('#layers').style.transform='scale('+(1+.026*Math.sin(Math.PI*step)**2)+')';
   }
   function schedule(){if(!frame) frame=requestAnimationFrame(paint)}
   function show(index){
