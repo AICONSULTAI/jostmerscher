@@ -7,14 +7,15 @@
 <title>Jost Merscher</title>
 <link rel="icon" href="assets/icon.svg">
 <link rel="stylesheet" href="assets/kunst.css?v=12">
-<link rel="stylesheet" href="assets/wechsel.css?v=10">
+<link rel="stylesheet" href="assets/wechsel.css?v=11">
 <script>
 const variant = new URLSearchParams(location.search).get('ansicht');
-document.documentElement.className = ['f','g','h','i','j'].includes(variant) ? variant : 'e';
+document.documentElement.className = ['f','g','h','i','j','k'].includes(variant) ? variant : 'e';
 </script>
-<script defer src="assets/kunst.js?v=12"></script>
+<script defer src="assets/kunst.js?v=13"></script>
 <link rel="stylesheet" href="assets/books.css">
 <script defer src="assets/books.js"></script>
+<link rel="stylesheet" href="assets/umlauf.css">
 </head>
 <body>
 <header>
@@ -29,6 +30,7 @@ document.documentElement.className = ['f','g','h','i','j'].includes(variant) ? v
   <a href="?ansicht=h" aria-label="H – Bildfolge" title="Bildfolge">H</a>
   <a href="?ansicht=i" aria-label="I – Bilderfeld auf Weiß" title="Bilderfeld auf Weiß">I</a>
   <a href="?ansicht=j" aria-label="J – Fächer" title="Fächer">J</a>
+  <a href="?ansicht=k" aria-label="K – Umlauf" title="Umlauf">K</a>
 </nav>
 <a href="#start" class="name">Jost Merscher</a>
 <nav class="menu" aria-label="Hauptnavigation">

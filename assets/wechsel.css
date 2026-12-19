@@ -39,3 +39,10 @@ header :is(.ansicht,.switch,.versions) a[aria-current=page]{background:#b33420;c
 @media(min-width:721px) and (max-height:500px){
   .katalog .site-header .brand{margin-left:228px}
 }
+@media(max-width:455px){
+  header :is(.e .versions,.g .versions,.switch){--size:clamp(15px,calc((90vw - 130px)/11),21px)}
+  .switch + h1,.e .name,.g .name{font-size:clamp(15px,4.4vw,19px)}
+}
+@media(min-width:721px) and (max-height:500px){
+  .katalog .site-header .brand{margin-left:248px}
+}

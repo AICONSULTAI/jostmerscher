@@ -27,7 +27,7 @@
   (function () {
     var d = document.documentElement; d.classList.add('js');
     var view = new URLSearchParams(location.search).get('ansicht');
-    if (['e','f','g','h','i','j'].includes(view)) location.replace('kunst.html?ansicht=' + view + location.hash);
+    if (['e','f','g','h','i','j','k'].includes(view)) location.replace('kunst.html?ansicht=' + view + location.hash);
     if (view === 'd') location.replace('d.html' + location.hash);
     if (view === 'b' || view === 'c') {
       if (view === 'c') d.classList.add('leporello');
@@ -58,7 +58,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/wechsel.css?v=10">
+<link rel="stylesheet" href="assets/wechsel.css?v=11">
 <link rel="stylesheet" href="assets/books.css">
 <script defer src="assets/books.js"></script>
 </head>
@@ -82,6 +82,7 @@
   <a href="kunst.html?ansicht=h" aria-label="H – Bildfolge" title="Bildfolge">H</a>
   <a href="kunst.html?ansicht=i" aria-label="I – Bilderfeld auf Weiß" title="Bilderfeld auf Weiß">I</a>
   <a href="kunst.html?ansicht=j" aria-label="J – Fächer" title="Fächer">J</a>
+  <a href="kunst.html?ansicht=k" aria-label="K – Umlauf" title="Umlauf">K</a>
 </nav>
   <div class="bar">
     <a class="brand" href="#top" data-intro="fade">Jost Merscher</a>

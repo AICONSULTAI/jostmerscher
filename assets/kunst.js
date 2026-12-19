@@ -95,7 +95,10 @@ async function start() {
     refresh('alle');
   }
 
-  if(mode==='e'){
+  if(mode==='k'){
+    const {umlauf}=await import('./umlauf.js');
+    umlauf({home,button,find,$,all});
+  } else if(mode==='e'){
     const rooms=[
       ['Blaues Café','Acryl auf Bütten',['17','18','19']],
       ['Papier und Karton','Collagen aus dem März 2026',['06','07','08']],
@@ -258,7 +261,7 @@ async function start() {
       all('section').forEach(el=>el.hidden=el!==active);
       scrollTo(0,0);
     }else if(location.hash) active.scrollIntoView();
-    if(mode==='j') return;
+    if(mode==='j'||mode==='k') return;
     all('.menu a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+active.id?'page':'false'));
   }
   addEventListener('hashchange',navigate);
