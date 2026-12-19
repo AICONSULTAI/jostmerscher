@@ -46,7 +46,13 @@ const nav=(front)=>`<nav class="navigation" aria-label="Hauptnavigation">
  <a href="${front?'':'index.html'}#person">Vita</a>
  <a href="#kontakt">Kontakt</a>
 </nav>`;
+// Use A's exact switch and resolve its links relative to the gallery.
+const picker=readFileSync('../index.html','utf8').replaceAll('\r\n','\n')
+  .match(/<nav class="ansicht view-picker"[\s\S]*?<\/nav>/)[0]
+  .replace(' aria-current="page"','').replaceAll('href="','href="../');
 function layout(file,title,description,content,cover,kind='',customHeader=''){
+  const active=['p','q'].includes(kind)?kind.toUpperCase():'O';
+  const switcher=picker.replace('>'+active+'</a>', ' aria-current="page">'+active+'</a>');
   const front=file==='index.html';
   const name=front?'Jost Merscher – Künstler':title+' – Jost Merscher';
   const head=front?`<h1>Jost Merscher <span>Künstler</span></h1>`:'<a class="brand" href="index.html">Jost Merscher</a>';
@@ -55,7 +61,7 @@ function layout(file,title,description,content,cover,kind='',customHeader=''){
 <link rel="preload" href="../assets/fonts/${displayFont}.woff2" as="font" type="font/woff2" crossorigin>`:'';
   const typography=front?'':`${preload}
 <link rel="stylesheet" href="../assets/schrift.css">
-<script src="../assets/schrift.js"></script>`;
+<script src="../assets/schrift.js?v=2"></script>`;
   const html=`<!doctype html>
 <html lang="de"${customHeader?` data-edition="${kind}"`: ''}>
 <head>
@@ -70,12 +76,15 @@ ${cover?`<meta property="og:image" content="https://www.jostmerscher.de/galerie/
 <link rel="icon" href="../assets/icon.svg">
 <link rel="preload" href="../assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/galerie.css">${typography}
+<link rel="stylesheet" href="../assets/wechsel.css?v=18">
 <script src="../assets/galerie.js" defer></script>
 </head>
 <body class="${kind}" id="oben">
 <!-- Aus galerie/katalog/werke.json mit node galerie/katalog/build.mjs erzeugt. -->
 <a class="skip" href="#inhalt">Zum Inhalt</a>
-<header>${customHeader||head+nav(front)}</header>
+<header class="gallery-header">
+${switcher}
+${customHeader||head+nav(front)}</header>
 <main id="inhalt">${content}</main>
 <footer id="kontakt">
  <div class="contact"><h2>Kontakt</h2><a href="${mail()}">kontakt@<wbr>jostmerscher.de ${arrow('out')}</a></div>

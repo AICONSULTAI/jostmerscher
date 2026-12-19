@@ -14,18 +14,34 @@
 <link rel="stylesheet" href="../assets/galerie.css">
 <link rel="preload" href="../assets/fonts/Cafeglas.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/schrift.css">
-<script src="../assets/schrift.js"></script>
+<script src="../assets/schrift.js?v=2"></script>
+<link rel="stylesheet" href="../assets/wechsel.css?v=18">
 <script src="../assets/galerie.js" defer></script>
 </head>
 <body class="q" id="oben">
 <!-- Aus galerie/katalog/werke.json mit node galerie/katalog/build.mjs erzeugt. -->
 <a class="skip" href="#inhalt">Zum Inhalt</a>
-<header><details class="editions">
-    <summary><span class="monogram">JM</span><span class="visually-hidden">Ansichten</span><svg width="12" height="7" viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
-    <nav aria-label="Ansichten"><a href="../">A – N</a><a href="index.html">O · Galerie</a>
-    <a href="farbflug.html">P · Farbflug</a>
-    <a href="cafeglas.html" aria-current="page">Q · Cafeglas</a></nav>
-  </details>
+<header class="gallery-header">
+<nav class="ansicht view-picker" aria-label="Ansicht wechseln">
+  <a href=".././" aria-label="A – Original" title="Original">A</a>
+  <a href=".././?ansicht=b" aria-label="B – Werkübersicht" title="Werkübersicht">B</a>
+  <a href=".././?ansicht=c" aria-label="C – Leporello" title="Leporello">C</a>
+  <a href="../d.html" aria-label="D – Bildpaare" title="Bildpaare">D</a>
+  <a href="../kunst.html?ansicht=e" aria-label="E – Ausstellungswand" title="Ausstellungswand">E</a>
+  <a href="../kunst.html?ansicht=f" aria-label="F – Plakat" title="Plakat">F</a>
+  <a href="../kunst.html?ansicht=g" aria-label="G – Bilderfeld" title="Bilderfeld">G</a>
+  <a href="../kunst.html?ansicht=h" aria-label="H – Bildfolge" title="Bildfolge">H</a>
+  <a href="../kunst.html?ansicht=i" aria-label="I – Bilderfeld auf Weiß" title="Bilderfeld auf Weiß">I</a>
+  <a href="../kunst.html?ansicht=j" aria-label="J – Fächer" title="Fächer">J</a>
+  <a href="../kunst.html?ansicht=k" aria-label="K – Umlauf" title="Umlauf">K</a>
+  <a href="../raum.html" aria-label="L – Im Raum" title="Im Raum">L</a>
+  <a href="../kunst.html?ansicht=m" aria-label="M – Warmer Raum" title="Warmer Raum">M</a>
+  <a href="../kunst.html?ansicht=n" aria-label="N – Weißer Raum" title="Weißer Raum">N</a>
+  <a href="../galerie/" aria-label="O – Galerie" title="Galerie">O</a>
+  <a href="../galerie/farbflug.html" aria-label="P – Farbflug" title="Farbflug">P</a>
+  <a href="../galerie/cafeglas.html" aria-label="Q – Cafeglas" title="Cafeglas" aria-current="page">Q</a>
+</nav>
+<span class="monogram">JM</span>
   <nav class="navigation" aria-label="Hauptnavigation">
    <a href="werke.html?ansicht=q">Werke<sup>23</sup></a><a href="#person">Vita</a><a href="#romane">Romane</a><a href="#kontakt">Kontakt</a>
   </nav></header>

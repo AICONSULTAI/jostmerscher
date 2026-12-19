@@ -8,18 +8,15 @@
   const selected=Math.max(0,palette.indexOf(query.get('farbe')));
   if(edition==='p')root.dataset.tone=selected;
   document.addEventListener('DOMContentLoaded',()=>{
-    const menu=document.querySelector('.editions');
-    if(menu){
-      document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
-      document.addEventListener('keydown',e=>{
-        if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}
-      });
+    for(const a of document.querySelectorAll('.view-picker a')){
+      if(a.textContent===edition.toUpperCase())a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
     }
     const home=edition==='p'?'farbflug.html':'cafeglas.html';
     const swatches=document.querySelector('.swatches');
     const buttons=swatches?[...swatches.querySelectorAll('button')]:[];
     const links=[...document.querySelectorAll('a[href]')].filter(a=>
-      !a.closest('.editions')&&/^(?:index|werk(?:e|-\d+)|datenschutz|impressum)\.html/.test(a.getAttribute('href')));
+      !a.closest('.view-picker')&&/^(?:index|werk(?:e|-\d+)|datenschutz|impressum)\.html/.test(a.getAttribute('href')));
     const apply=i=>{
       if(edition==='p')root.dataset.tone=i;
       buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));

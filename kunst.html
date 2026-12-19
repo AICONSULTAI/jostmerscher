@@ -7,7 +7,7 @@
 <title>Jost Merscher</title>
 <link rel="icon" href="assets/icon.svg">
 <link rel="stylesheet" href="assets/kunst.css?v=12">
-<link rel="stylesheet" href="assets/wechsel.css?v=17">
+<link rel="stylesheet" href="assets/wechsel.css?v=18">
 <script>
 const variant = new URLSearchParams(location.search).get('ansicht');
 if (variant === 'o') location.replace('galerie/' + location.hash);
@@ -16,15 +16,15 @@ if (variant === 'q') location.replace('galerie/cafeglas.html' + location.hash);
 if (variant === 'l') location.replace('raum.html' + location.hash);
 document.documentElement.className = ['f','g','h','i','j','k','m','n'].includes(variant) ? variant : 'e';
 </script>
-<script defer src="assets/kunst.js?v=18"></script>
+<script defer src="assets/kunst.js?v=19"></script>
 <link rel="stylesheet" href="assets/books.css">
 <script defer src="assets/books.js"></script>
 <link rel="stylesheet" href="assets/umlauf.css">
-<link rel="stylesheet" href="assets/zimmer.css?v=4">
+<link rel="stylesheet" href="assets/zimmer.css?v=5">
 </head>
 <body>
 <header>
-<nav class="versions" aria-label="Variante">
+<nav class="versions view-picker" aria-label="Ansicht wechseln">
   <a href="./" aria-label="A – Original" title="Original">A</a>
   <a href="./?ansicht=b" aria-label="B – Werkübersicht" title="Werkübersicht">B</a>
   <a href="./?ansicht=c" aria-label="C – Leporello" title="Leporello">C</a>

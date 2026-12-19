@@ -51,21 +51,8 @@ export function zimmer({home,works,find,view,mode}){
       </div>
     </div>`;
   const stage=$('.salon'), wall=$('.room'), canvas=$('.canvas');
-  const header=$('header'),versions=$('.versions');
+  const header=$('header');
   leafShadows($(".leaves"),stage,reduce);
-  const toggle=document.createElement('button');
-  toggle.className='room-switch';
-  toggle.innerHTML='Ansicht '+mode.toUpperCase()+' <span aria-hidden="true">⌄</span>';
-  toggle.setAttribute('aria-expanded','false');
-  header.insertBefore(toggle,versions);
-  versions.hidden=true;
-  function switchMenu(open){
-    versions.hidden=!open;
-    toggle.setAttribute('aria-expanded',String(open));
-  }
-  toggle.onclick=()=>switchMenu(versions.hidden);
-  document.addEventListener('click',e=>{if(!toggle.contains(e.target)&&!versions.contains(e.target)) switchMenu(false)});
-  header.addEventListener('focusout',e=>{if(!header.contains(e.relatedTarget)) switchMenu(false)});
 
   let current=-1, step, last, active, requested, target=-1;
   function frame(){
@@ -146,8 +133,7 @@ export function zimmer({home,works,find,view,mode}){
   $('.browse button:last-child').onclick=()=>move(1);
   $('.down').onclick=()=>current===sequence.length-1?$('#werke').scrollIntoView():move(1);
   addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!versions.hidden){switchMenu(false);toggle.focus();return}
-    if($('dialog').open||e.altKey||e.metaKey||e.ctrlKey||!versions.hidden)return;
+    if($('dialog').open||e.altKey||e.metaKey||e.ctrlKey)return;
     if(home.getBoundingClientRect().bottom<stage.clientHeight*.9)return;
     if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key)){
       const delta=['ArrowRight','ArrowDown'].includes(e.key)?1:-1;

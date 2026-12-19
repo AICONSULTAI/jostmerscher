@@ -98,7 +98,7 @@ async function start() {
   }
 
   if(inRoom){
-    const {zimmer}=await import('./zimmer.js');
+    const {zimmer}=await import('./zimmer.js?v=2');
     zimmer({home,works,find,view,mode});
     $('.bio').prepend(button(find('15')));
   } else if(mode==='k'){

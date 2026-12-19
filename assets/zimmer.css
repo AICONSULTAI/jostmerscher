@@ -5,9 +5,6 @@
 :is(.m,.n) header.paper{background:var(--ground)}
 :is(.m,.n) .name{order:-2;margin-right:auto;font:430 clamp(28px,2.4vw,48px)/1 Source;letter-spacing:-.055em}
 :is(.m,.n) .menu{order:-1;gap:2.2vw;font-size:clamp(14px,1vw,18px);font-weight:500}
-:is(.m,.n) .room-switch{display:flex;align-items:center;gap:8px;font-size:13px;border-left:1px solid #39240966;padding-left:2vw;line-height:1.55}
-:is(.m,.n) .room-switch span{font:18px/1 Arial;transform:translateY(-3px)}
-:is(.m,.n) header .versions{position:absolute;inset:78% var(--margin) auto auto;background:var(--ground);padding:6px;box-shadow:0 4px 24px #32140530}
 :is(.m,.n) #start{height:calc(100dvh + var(--steps) * max(220px,49svh));padding:0;margin-inline:calc(-1 * var(--margin));background:#c59c70}
 .salon{height:100vh;height:100dvh;position:sticky;top:0;overflow:hidden;isolation:isolate;background:#1c120d}
 .salon::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,#fff3d941,transparent 17%,transparent 72%,#1e0e025c 84%,#150b06c9)}
@@ -57,8 +54,6 @@
  :is(.m,.n){--bar:94px;--margin:5vw}
  :is(.m,.n) .menu{order:1;width:100%;justify-content:space-between;font-size:clamp(12px,3.3vw,15px)}
  :is(.m,.n) .menu a{padding:6px 0}
- :is(.m,.n) .room-switch{border:0;padding:8px 0}
- :is(.m,.n) header .versions{top:55%;z-index:2;--size:min(5vw,26px)}
  :is(.m,.n) .down{display:none}
  :is(.m,.n) .room-info{align-items:end;bottom:max(28px,env(safe-area-inset-bottom))}
  .browse{gap:7px;display:grid;grid-template-columns:repeat(2,1fr)}
@@ -74,7 +69,6 @@
  :is(.m,.n) .name{font-size:21px}
  :is(.m,.n) header{flex-wrap:nowrap}
  :is(.m,.n) .menu{order:-1;width:auto;gap:1.8vw;font-size:12px}
- :is(.m,.n) header .versions{top:92%}
  :is(.m,.n) .room-info{bottom:14px}
  .placard h1{font-size:22px}
  .placard p{margin-top:2px}
@@ -86,8 +80,7 @@
 /* N · Weißer Raum */
 .n{--scene:url(atelier.webp);--ground:#fff;--ink:#151619;--face:Libre,Arial,sans-serif}
 .n .name{font:620 clamp(22px,1.9vw,38px)/1 var(--face);letter-spacing:-.06em}
-.n .menu,.n .room-switch{font-weight:480;letter-spacing:-.015em}
-.n .room-switch{border-color:#17191a40}
+.n .menu{font-weight:480;letter-spacing:-.015em}
 .n #start,.n .salon{background:#f6f6f6}
 .n .salon::after{background:linear-gradient(to bottom,#ffffff50,transparent 16%,transparent 79%,#ffffffaa 100%)}
 .n .room::before{display:none}
@@ -108,7 +101,6 @@
 .n .counter,.n .down{font-weight:500}
 .n .heading h2,.n .mail{font-weight:490;letter-spacing:-.055em;font-style:normal}
 .n :is(.picture span,.records strong,h3){font:520 clamp(16px,1.3vw,26px)/1.2 var(--face);letter-spacing:-.03em}
-.n header .versions a[aria-current=page]{background:#161719}
 .n dialog{background:white;color:var(--ink)}
 @media(hover:hover){
   .n .browse button:hover{background:var(--ink);color:white}

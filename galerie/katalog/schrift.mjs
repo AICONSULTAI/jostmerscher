@@ -5,12 +5,7 @@ const colors=['Karton','Blaues Café','Abendrot','Einfarbig'];
 const swatches=colors.map((title,i)=>`<button data-tone="${i}" aria-label="${title}" title="${title}" aria-pressed="${i===0}"></button>`).join('');
 
 export function covers({arrow,byId,esc,groups,img,num,page,total}){
-  const menu=variant=>`<details class="editions">
-    <summary><span class="monogram">JM</span><span class="visually-hidden">Ansichten</span><svg width="12" height="7" viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
-    <nav aria-label="Ansichten"><a href="../">A – N</a><a href="index.html">O · Galerie</a>
-    <a href="farbflug.html"${variant==='p'?' aria-current="page"':''}>P · Farbflug</a>
-    <a href="cafeglas.html"${variant==='q'?' aria-current="page"':''}>Q · Cafeglas</a></nav>
-  </details>
+  const menu=variant=>`<span class="monogram">JM</span>
   <nav class="navigation" aria-label="Hauptnavigation">
    <a href="werke.html?ansicht=${variant}">Werke<sup>${total}</sup></a><a href="#person">Vita</a><a href="#romane">Romane</a><a href="#kontakt">Kontakt</a>
   </nav>`;
