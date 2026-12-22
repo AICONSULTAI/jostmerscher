@@ -5,8 +5,8 @@ header nav:is(.ansicht,.switch,.versions).view-picker{
   text-shadow:none;pointer-events:auto;
 }
 header nav.view-picker a,.katalog header nav.view-picker a{
-  display:grid;place-items:center;width:min(22px,5.1vw);height:min(22px,5.1vw);letter-spacing:normal;
-  border-radius:50%;font:550 13px/1 Arial,sans-serif;
+  display:grid;place-items:center;width:min(22px,4.35vw);height:min(22px,5.1vw);letter-spacing:normal;
+  border-radius:50%;font:550 min(13px,3.4vw)/1 Arial,sans-serif;
   color:inherit;text-decoration:none;
 }
 header nav.view-picker a[aria-current=page]{background:#b33420;color:white}
@@ -44,6 +44,8 @@ header nav.switch.view-picker{left:0}
   .f header .menu{width:100%}
   :is(.e,.g) header .name{grid-column:1/-1;justify-self:center}
 }
+
+@media(min-width:851px) and (max-width:1200px){.e header{padding-top:28px}}
 
 /* L */
 .stage header{padding-top:28px}

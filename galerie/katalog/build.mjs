@@ -76,7 +76,7 @@ ${cover?`<meta property="og:image" content="https://www.jostmerscher.de/galerie/
 <link rel="icon" href="../assets/icon.svg">
 <link rel="preload" href="../assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/galerie.css">${typography}
-<link rel="stylesheet" href="../assets/wechsel.css?v=18">
+<link rel="stylesheet" href="../assets/wechsel.css?v=19">
 <script src="../assets/galerie.js" defer></script>
 </head>
 <body class="${kind}" id="oben">

@@ -1,0 +1,92 @@
+/* U · Stücke. Dieselben Papierstücke legen sich von einem Werk ins nächste um. */
+@font-face { font-family: Familjen; src: url(../fonts/FamiljenGrotesk.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+:root { --rand: clamp(16px, 3.2vw, 60px); --schau: #0d0d14; }
+html { background: #fff; }
+body { font: 500 18px/1.4 Familjen, sans-serif; color: #0d0d14; }
+.kopf { position: absolute; inset: 0 0 auto; z-index: 20; color: #0d0d14; }
+.lebt .kopf { position: fixed; transition: translate .4s cubic-bezier(.16, 1, .3, 1); pointer-events: none; }
+.kopf > * { pointer-events: auto; }
+.kopf.fort:not(:focus-within) { translate: 0 -110px; }
+.marke, .menue { position: absolute; top: 34px; background: #fff; color: #0d0d14; border-radius: 99px; font-weight: 700; font-size: 17px; line-height: 24px; }
+.marke { left: var(--rand); padding: 10px 18px; text-decoration: none; }
+.menue { right: var(--rand); display: flex; padding: 0 8px; }
+.menue a { padding: 10px 11px; text-decoration: none; }
+.menue a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+h1, h2, h3, .post { font-weight: 700; letter-spacing: -.035em; line-height: .95; }
+
+/* Ohne Bühne (ohne Skript, ohne WebGL, reduzierte Bewegung): alles untereinander */
+#lage { display: none; }
+.start { padding: 130px var(--rand) 60px; }
+.start h1 { font-size: clamp(44px, 7.4vw, 140px); max-width: 9.5em; }
+.stueck { background: var(--g); color: var(--t); min-height: 100svh; display: grid; grid-template-columns: 1fr 2fr; align-items: end; gap: 4vw; padding: 90px var(--rand) var(--rand); }
+.stueck a.werk { grid-area: 1 / 2; justify-self: center; align-self: center; }
+.stueck a.werk img { max-height: 82svh; width: auto; }
+.stueck .text { grid-area: 1 / 1; }
+.stueck h2 { font-size: clamp(42px, 5.8vw, 116px); margin-bottom: .32em; text-wrap: balance; }
+.alle { background: #101a5c; color: #fff; padding: 90px var(--rand); }
+.alle h2, .romane h2, .person h2 { font-size: clamp(42px, 5.8vw, 116px); }
+.alle ul { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 30px; }
+.romane { background: #0c8273; color: #fff; padding: 90px var(--rand); display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 4vw; }
+.romane h2 { grid-column: 1 / -1; }
+.romane h3 { font-size: clamp(22px, 2vw, 34px); line-height: 1.04; letter-spacing: -.02em; margin: 18px 0 8px; text-wrap: balance; }
+.romane p a { font-weight: 700; }
+
+/* Mit Bühne */
+.lebt .strecke { height: calc(var(--zustaende) * var(--weg, 96svh) + 100svh); }
+.lebt .buehne { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #fff; }
+.lebt #lage { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .3s; }
+.liegt #lage { opacity: 1; }
+.lebt:not(.liegt) .start { visibility: visible; opacity: 1; }
+.lebt .tafel { position: absolute; inset: 0; padding: 0; background: none; min-height: 0; display: block; visibility: hidden; opacity: 0; pointer-events: none; }
+.lebt .tafel.da { visibility: visible; }
+.lebt .tafel.da a { pointer-events: auto; }
+.lebt .start h1 { position: absolute; left: var(--rand); bottom: 92px; }
+.lebt .start h1 span { display: inline-block; }
+.start p { font-size: 20px; }
+.lebt .start p { position: absolute; left: var(--rand); bottom: 34px; }
+.lebt .stueck a.werk { position: absolute; display: none; }
+.lebt .stueck.da a.werk { display: block; }
+.lebt .stueck a.werk img { width: 100%; height: 100%; max-height: none; opacity: 0; }
+.lebt .stueck a.werk.offen img { opacity: 1; }
+.lebt .stueck .text { position: absolute; left: var(--rand); bottom: var(--rand); width: 29vw; }
+.lebt .stueck.breit .text { width: auto; right: var(--rand); display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; }
+.lebt .stueck.breit h2 { margin: 0; }
+.lebt .alle h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lebt .alle ul { display: block; margin: 0; }
+.lebt .alle a { position: absolute; color: transparent; overflow: hidden; }
+.lebt .alle a:focus-visible, .lebt .alle a:hover { outline: 4px solid #fff; outline-offset: 5px; }
+#alle-name { position: absolute; left: var(--rand); bottom: 22px; font-size: 24px; font-weight: 700; color: #fff; }
+.lebt .romane h2 { position: absolute; left: var(--rand); top: 104px; }
+.lebt .romane article > a { position: absolute; }
+.lebt .romane article img { width: 100%; height: 100%; }
+.lebt .romane article > div { position: absolute; }
+
+.person { background: #ff5230; color: #0d0d14; padding: 15vh var(--rand); display: grid; grid-template-columns: 1fr 2fr; gap: 4vw; }
+.person p { font-size: clamp(24px, 2.9vw, 52px); line-height: 1.2; letter-spacing: -.015em; font-weight: 600; text-wrap: pretty; }
+.person p + p { margin-top: .8em; }
+.fuss { background: #ffdc22; padding: 13vh var(--rand) 34px; }
+.post { font-size: clamp(34px, 7.6vw, 150px); text-decoration-thickness: .05em; text-underline-offset: .13em; }
+.fuss p { margin-top: 11vh; display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.fuss p span { margin-left: auto; }
+
+@media (max-width: 760px) {
+  .person p { line-height: 1.3; }
+  body { font-size: 17px; }
+  .marke, .menue { font-size: min(14.5px, 3.7vw); line-height: 22px; }
+  .marke { padding: 11px 12px; }
+  .menue { padding: 0 5px; }
+  .menue a { padding: 11px min(6px, 1.45vw); }
+  .menue a:first-child { display: none; }
+  .stueck { grid-template-columns: 1fr; }
+  .stueck a.werk, .stueck .text { grid-area: auto; }
+  .lebt .start h1 { font-size: 13.4vw; bottom: 84px; }
+  .start p { font-size: 17px; }
+  .lebt .start p { bottom: 24px; right: var(--rand); }
+  .lebt .stueck .text, .lebt .stueck.breit .text { width: auto; right: var(--rand); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .stueck h2, .lebt .stueck.breit h2 { font-size: 11vw; margin: 0; }
+  .romane { grid-template-columns: 1fr; }
+  .lebt .romane h2 { top: 92px; font-size: 11vw; }
+  .romane h3 { margin-top: 0; font-size: 22px; }
+  .person { grid-template-columns: 1fr; }
+  .fuss p span { margin-left: 0; }
+}

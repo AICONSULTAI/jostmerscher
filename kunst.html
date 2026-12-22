@@ -7,13 +7,17 @@
 <title>Jost Merscher</title>
 <link rel="icon" href="assets/icon.svg">
 <link rel="stylesheet" href="assets/kunst.css?v=12">
-<link rel="stylesheet" href="assets/wechsel.css?v=18">
+<link rel="stylesheet" href="assets/wechsel.css?v=19">
 <script>
 const variant = new URLSearchParams(location.search).get('ansicht');
 if (variant === 'o') location.replace('galerie/' + location.hash);
 if (variant === 'p') location.replace('galerie/farbflug.html' + location.hash);
 if (variant === 'q') location.replace('galerie/cafeglas.html' + location.hash);
 if (variant === 'l') location.replace('raum.html' + location.hash);
+if (variant === 'r') location.replace('blog.html' + location.hash);
+if (variant === 's') location.replace('zeitung.html' + location.hash);
+if (variant === 't') location.replace('farbraum.html' + location.hash);
+if (variant === 'u') location.replace('stuecke.html' + location.hash);
 document.documentElement.className = ['f','g','h','i','j','k','m','n'].includes(variant) ? variant : 'e';
 </script>
 <script defer src="assets/kunst.js?v=19"></script>
@@ -42,6 +46,10 @@ document.documentElement.className = ['f','g','h','i','j','k','m','n'].includes(
   <a href="galerie/" aria-label="O – Galerie" title="Galerie">O</a>
   <a href="galerie/farbflug.html" aria-label="P – Farbflug" title="Farbflug">P</a>
   <a href="galerie/cafeglas.html" aria-label="Q – Cafeglas" title="Cafeglas">Q</a>
+  <a href="blog.html" aria-label="R – Blog" title="Blog">R</a>
+  <a href="zeitung.html" aria-label="S – Zeitung" title="Zeitung">S</a>
+  <a href="farbraum.html" aria-label="T – Farbraum" title="Farbraum">T</a>
+  <a href="stuecke.html" aria-label="U – Stücke" title="Stücke">U</a>
 </nav>
 <a href="#start" class="name">Jost Merscher</a>
 <nav class="menu" aria-label="Hauptnavigation">

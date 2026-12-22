@@ -22,4 +22,17 @@ Die Startseite bleibt Ansicht A. Über den Schalter oben lassen sich die Entwür
 
 In P und Q öffnet das Monogramm „JM“ den Ansichtswechsel. Die drei eigenen Schriften sind lokal als WOFF2 eingebunden.
 
+## Varianten R bis U
+
+- **R** · `blog.html` erzählt die Werke rückwärts nach ihrem Datum. Zwischen zwei Werken läuft der Kalender zurück, „Im Maßstab“ zeigt sie in wahren Größenverhältnissen.
+- **S** · `zeitung.html` ist eine Zeitung mit 16 Seiten. Aus Rasterpunkten wird das Titelbild, danach wird umgeblättert (Scrollen, Pfeiltasten oder Knöpfe).
+- **T** · `farbraum.html` führt durch die Farben: Man taucht in eine Farbe eines Werks ein und kommt beim nächsten heraus. Darunter steht das Register aller Farbpaletten.
+- **U** · `stuecke.html` baut jedes Werk aus denselben 7.000 Schnipseln (am Handy 3.600). „Alle“ zeigt die Übersicht.
+
+Die Seiten werden mit `node tools/varianten/bau.mjs` aus den Vorlagen in `tools/varianten/` erzeugt. Werkdaten kommen aus `galerie/katalog/werke.json`. Die fertigen HTML-Dateien gehören ins Repository, GitHub Pages braucht keinen Build. Alle vier funktionieren ohne JavaScript und mit reduzierter Bewegung.
+
+Aufbereitete Bilder in `assets/platten/` nach neuen Werkfotos in dieser Reihenfolge erzeugen (Python mit Pillow, NumPy, SciPy): `platten.py`, `farben.py`, `details.py`, `atlas.py`, zuletzt `ebene.py`. `lettern.py` erzeugt die Umrisse der großen Titel in T und braucht zusätzlich fontTools und brotli.
+
+Schriften in R bis U: Playfair, Familjen Grotesk, Besley, Sofia Sans Condensed, Sofia Sans Extra Condensed und Anybody (alle SIL Open Font License 1.1), lokal eingebunden.
+
 Zum lokalen Vergleich im Projektverzeichnis `python3 -m http.server 8767 --bind 127.0.0.1` ausführen und [die Startseite](http://127.0.0.1:8767/) öffnen.

@@ -1,0 +1,112 @@
+/* R · Blog. Das Jahr 2026 als Strom: Scrollen lässt den Kalender rückwärts laufen,
+   an den Tagen, an denen ein Werk datiert ist, bleibt er stehen. */
+@font-face { font-family: Playfair; src: url(../fonts/Playfair.woff2) format('woff2'); font-weight: 300 900; font-stretch: 87.5% 112.5%; font-display: swap; }
+@font-face { font-family: Familjen; src: url(../fonts/FamiljenGrotesk.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+:root { --rand: clamp(18px, 4vw, 72px); --schau: #14130f; }
+html { background: #d9261c; }
+body { font: 500 18px/1.45 Familjen, sans-serif; color: #fff; }
+h1, h2, .marke, .post, figcaption b, .schau-text b { font-family: Playfair, Georgia, serif; font-optical-sizing: auto; }
+
+/* Kopf */
+.kopf { position: absolute; inset: 0 0 auto; z-index: 20; padding: 34px var(--rand) 0; display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+.marke { font-size: 27px; font-weight: 800; text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+.menue { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+.menue a { text-decoration: none; padding: 8px 0; font-weight: 600; font-size: 17px; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 5px) / 0 2px no-repeat; transition: background-size .35s cubic-bezier(.16, 1, .3, 1); }
+.menue a:hover { background-size: 100% 2px; }
+
+/* Einstieg mit angeheftetem Werk */
+.anfang { background: #d9261c; padding: clamp(96px, 13vh, 150px) 0 0; }
+.anfang h1 { font-weight: 850; font-size: clamp(46px, 9.1vw, 178px); line-height: .88; letter-spacing: -.035em; padding: 0 var(--rand); color: #ffd31c; text-wrap: balance; }
+.anfang h1 span { color: #ffc9d2; }
+.anfang figure { margin-top: clamp(26px, 4vh, 52px); }
+.anfang a.werk img { width: 100%; }
+.anfang figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; padding: 20px var(--rand) 30px; background: #0b2a78; }
+.anfang figcaption b { font-size: 30px; line-height: 1.1; }
+.anfang figcaption a { margin-left: auto; font-weight: 650; }
+
+/* Der Strom. clip-path beschneidet auch die feststehende Ziffer: Sie wechselt genau an der Farbkante. */
+.eintrag { position: relative; clip-path: inset(0); background: var(--g); color: var(--t); padding: var(--vor) 0 var(--nach); }
+.eintrag:first-child { padding-top: 20vh; }
+.zahl { position: fixed; inset: 0; pointer-events: none; color: var(--z); font-family: Playfair, Georgia, serif; font-weight: 900; line-height: .8; letter-spacing: -.055em; font-variant-numeric: oldstyle-nums; }
+.gross { position: absolute; left: 1.5vw; bottom: 21svh; font-size: min(50vw, 88svh); }
+.monat { position: absolute; left: calc(var(--rand) + .1em); bottom: 9.5svh; font-size: min(8.4vw, 13svh); letter-spacing: -.035em; line-height: 1; }
+.jahre .gross { left: 1vw; bottom: 16svh; font-size: min(31vw, 88svh); }
+.eintrag article { position: relative; z-index: 1; width: fit-content; margin-left: auto; margin-right: calc(var(--rand) * 1.4); }
+.eintrag img { filter: drop-shadow(0 18px 22px rgb(0 0 0 / .26)); }
+.eintrag a.werk img { height: min(82svh, 46vw / var(--ar)); width: auto; max-width: none; transition: scale .7s cubic-bezier(.65, 0, .35, 1); transform-origin: 100% 100%; }
+.eintrag.quer a.werk img { height: auto; width: min(72vw, 82svh * var(--ar)); }
+.eintrag:nth-child(3n+2) article { margin-right: 15vw; }
+.text { width: fit-content; max-width: 25em; background: var(--g); padding: 16px 0 6px; margin-top: 14px; }
+.text h2 { font-weight: 850; font-size: clamp(34px, 3.9vw, 68px); line-height: .98; letter-spacing: -.025em; margin-bottom: 10px; text-wrap: balance; }
+.im-massstab .eintrag a.werk img { scale: var(--s, 1); }
+
+/* Zeitleiste */
+.lauf { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 26px; height: 58px; padding: 0 var(--rand); background: #fff; color: #14130f; translate: 0 102%; visibility: hidden; transition: translate .45s cubic-bezier(.16, 1, .3, 1), visibility 0s .45s; }
+.lauf.da { translate: 0 0; visibility: visible; transition-delay: 0s; }
+.lauf nav { flex: 1; }
+.skala { position: relative; height: 58px; }
+.skala span { position: absolute; left: calc(100% * (var(--x) - .2) / .75); top: 7px; font-size: 13px; font-weight: 600; color: #55524a; }
+.skala a { position: absolute; left: calc(100% * (var(--x) - .2) / .75); bottom: 0; width: 26px; height: 34px; margin-left: -13px; }
+.skala a::before { content: ""; position: absolute; left: 8px; bottom: 9px; width: 10px; height: 18px; background: var(--g); outline: 1px solid rgb(0 0 0 / .25); transition: height .25s; }
+.skala a:hover::before, .skala a[aria-current]::before { height: 25px; }
+#zeiger { position: absolute; left: 0; bottom: 0; width: 3px; height: 58px; margin-left: -1.5px; background: #14130f; }
+#massstab { flex: none; font-weight: 650; font-size: 16px; padding: 9px 16px; border-radius: 99px; background: #14130f; color: #fff; }
+#massstab[aria-pressed=true] { background: #c81f16; }
+
+/* Ohne Datum */
+.ohne { position: relative; z-index: 1; background: #0b2a78; padding: clamp(80px, 12vh, 150px) var(--rand) clamp(90px, 12vh, 160px); }
+.ohne h2 { font-weight: 880; font-size: clamp(60px, 15.4vw, 300px); line-height: .82; letter-spacing: -.05em; color: #ffd31c; margin: 0 0 .24em -.04em; }
+.zeile { display: flex; gap: clamp(18px, 2.4vw, 44px); align-items: flex-start; margin-bottom: clamp(44px, 5.4vw, 96px); }
+.zeile figure { flex: var(--ar) 1 0; min-width: 0; }
+.zeile img { width: 100%; }
+.zeile figcaption { padding-top: 14px; }
+.zeile figcaption b { display: block; font-size: clamp(22px, 1.9vw, 34px); line-height: 1.12; }
+
+/* Romane und Person */
+.buch article, .eintrag.buch:nth-child(n) article { margin-right: 6vw; }
+.buch .deckel { display: block; }
+.buch .deckel img { height: min(76svh, 42vw); width: auto; max-width: none; }
+.buch .text { max-width: min(76svh, 42vw); }
+.buch .text h2 { font-size: clamp(30px, 2.7vw, 48px); max-width: 11em; }
+.text a { font-weight: 650; }
+.person article { margin-right: 8vw; }
+.person .text { padding: 24px 28px; max-width: 30em; }
+.person .text p + p { margin-top: .8em; }
+
+.fuss { position: relative; z-index: 1; background: #ff9fb2; color: #2a0a12; padding: 12vh var(--rand) 40px; }
+.post { display: inline-block; font-weight: 850; font-size: clamp(34px, 6.6vw, 128px); line-height: 1; letter-spacing: -.035em; text-decoration-thickness: .05em; text-underline-offset: .12em; }
+.fuss p { margin-top: 9vh; display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.fuss p span { margin-left: auto; }
+
+@media (max-width: 1100px) { .jahre .gross { font-size: 23vw; } }
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .kopf { display: block; }
+  .menue { gap: 0 min(3.4vw, 18px); margin-top: 4px; flex-wrap: nowrap; }
+  .menue a { font-size: min(15.5px, 4vw); padding: 10px 0; white-space: nowrap; }
+  .anfang { padding-top: 136px; }
+  .anfang h1 { font-size: 15.6vw; }
+  .anfang figcaption a { margin-left: 0; width: 100%; }
+  .gross { bottom: auto; top: 6svh; left: 1vw; font-size: 74vw; }
+  .monat { bottom: auto; top: calc(6svh + 62vw); font-size: 17vw; }
+  .jahre .gross { top: 9svh; font-size: 44vw; }
+  .eintrag:first-child { padding-top: 40svh; }
+  .eintrag article, .eintrag:nth-child(3n+2) article { margin: 0 var(--rand) 0 auto; }
+  .eintrag a.werk img { height: min(70svh, 74vw / var(--ar)); }
+  .eintrag.quer a.werk img { width: 88vw; }
+  .text { padding: 14px 0 22px; margin-top: 0; box-shadow: 0 0 0 100vmax var(--g); clip-path: inset(0 -100vmax); }
+  .skala span:last-of-type { translate: -55%; }
+  .zeile { flex-direction: column; gap: 40px; }
+  .zeile figure { flex: none; width: 100%; }
+  .buch article, .eintrag.buch:nth-child(n) article { margin-right: var(--rand); }
+  .buch .deckel img { height: 104vw; }
+  .buch .text { max-width: 66vw; }
+  .person .text { margin-left: var(--rand); padding: 24px 0; }
+  .lauf { height: 52px; gap: 14px; padding: 0 14px; }
+  .skala, #zeiger { height: 52px; }
+  .skala span { font-size: 12px; letter-spacing: -.02em; }
+  .skala span:nth-of-type(even) { display: none; }
+  #massstab { font-size: 14px; padding: 9px 12px; }
+  .fuss p span { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .eintrag a.werk img, .lauf, .menue a { transition: none; } }
