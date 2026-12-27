@@ -37,7 +37,7 @@ const VARIANTEN = [
   ['E', 'kunst.html?ansicht=e', 'Ausstellungswand'], ['F', 'kunst.html?ansicht=f', 'Plakat'], ['G', 'kunst.html?ansicht=g', 'Bilderfeld'], ['H', 'kunst.html?ansicht=h', 'Bildfolge'],
   ['I', 'kunst.html?ansicht=i', 'Bilderfeld auf Weiß'], ['J', 'kunst.html?ansicht=j', 'Fächer'], ['K', 'kunst.html?ansicht=k', 'Umlauf'], ['L', 'raum.html', 'Im Raum'],
   ['M', 'kunst.html?ansicht=m', 'Warmer Raum'], ['N', 'kunst.html?ansicht=n', 'Weißer Raum'], ['O', 'galerie/', 'Galerie'], ['P', 'galerie/farbflug.html', 'Farbflug'], ['Q', 'galerie/cafeglas.html', 'Cafeglas'],
-  ['R', 'blog.html', 'Blog'], ['S', 'zeitung.html', 'Zeitung'], ['T', 'farbraum.html', 'Farbraum'], ['U', 'stuecke.html', 'Stücke'],
+  ['R', 'blog.html', 'Blog'], ['S', 'zeitung.html', 'Zeitung'], ['T', 'farbraum.html', 'Farbraum'], ['U', 'stuecke.html', 'Stücke'], ['V', 'wand.html', 'Ausstellungswand, überarbeitet'],
 ];
 export const NEU = VARIANTEN.slice(17);
 export const auswahl = aktiv => `<nav class="view-picker" aria-label="Ansicht wechseln">

@@ -1,6 +1,7 @@
 // Project a canopy onto the sunlit part of the room. All lengths are in room pixels.
 // The penumbra is much wider than a pixel, so a half-size shadow map is sufficient.
-export function leafShadows(canvas,stage,reduce){
+// The shadows rest while the viewer is open. Pass null if the room itself is inside the viewer.
+export function leafShadows(canvas,stage,reduce,viewer=document.querySelector('dialog')){
   const ctx=canvas.getContext('2d');
   if(!ctx)return;
   ctx.scale(.5,.5);
@@ -63,7 +64,6 @@ export function leafShadows(canvas,stage,reduce){
   }
 
   let visible=false,frame=0,last=0,elapsed=0;
-  const viewer=document.querySelector('dialog');
   function tick(now){
     if(now-last>=1000/30-1){
       elapsed+=Math.min(80,now-last)/1000;
@@ -73,7 +73,7 @@ export function leafShadows(canvas,stage,reduce){
     frame=requestAnimationFrame(tick);
   }
   function update(){
-    const play=visible&&!reduce.matches&&!document.hidden&&!viewer.open;
+    const play=visible&&!reduce.matches&&!document.hidden&&!viewer?.open;
     if(play&&!frame){
       last=performance.now();
       draw(elapsed);
@@ -88,7 +88,7 @@ export function leafShadows(canvas,stage,reduce){
     visible=entry.intersectionRatio>=.25;
     update();
   },{threshold:.25}).observe(stage);
-  new MutationObserver(update).observe(viewer,{attributes:true,attributeFilter:['open']});
+  if(viewer)new MutationObserver(update).observe(viewer,{attributes:true,attributeFilter:['open']});
   reduce.addEventListener('change',update);
   document.addEventListener('visibilitychange',update);
 }

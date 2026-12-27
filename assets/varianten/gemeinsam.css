@@ -13,9 +13,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .skip:focus { top: 12px; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
-/* Auswahl A bis U, gleich wie auf den übrigen Seiten */
+/* Auswahl A bis V, gleich wie auf den übrigen Seiten */
 .view-picker { position: absolute; top: 2px; left: var(--rand, 4vw); z-index: 2; display: flex; padding: 2px; border-radius: 30px; background: #eee; color: #171717; }
-.view-picker a { display: grid; place-items: center; width: min(22px, 4.35vw); height: min(22px, 5.1vw); border-radius: 50%; font: 550 min(13px, 3.4vw)/1 Arial, sans-serif; text-decoration: none; }
+.view-picker a { display: grid; place-items: center; width: min(20px, 4.1vw); height: min(20px, 5.1vw); border-radius: 50%; font: 550 min(13px, 3.4vw)/1 Arial, sans-serif; text-decoration: none; }
 .view-picker a[aria-current=page] { background: #b33420; color: #fff; }
 .view-picker a:hover { text-decoration: underline; }
 .view-picker a:focus-visible { outline: 2px solid #171717; outline-offset: 1px; }

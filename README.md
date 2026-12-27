@@ -35,4 +35,10 @@ Aufbereitete Bilder in `assets/platten/` nach neuen Werkfotos in dieser Reihenfo
 
 Schriften in R bis U: Playfair, Familjen Grotesk, Besley, Sofia Sans Condensed, Sofia Sans Extra Condensed und Anybody (alle SIL Open Font License 1.1), lokal eingebunden.
 
+## Variante V
+
+**V** · `wand.html` entwickelt Ansicht E weiter: Start mit Collagen, Gemälden und Objekten, darunter alle Werke nach Datum mit einer Nummer der Form `#2026-08-05`, zweispaltiges Verzeichnis, Ausstellungen und Newsletter. Ein Werk öffnet sich mit Gesamtansicht, Detail und zwei Räumen.
+
+Auch diese Seite erzeugt `node tools/varianten/bau.mjs`. Startgruppen, Objekte, zusätzliche Detailfotos und Ausstellungen stehen in `tools/varianten/wand.json`. Die Bilder in `assets/wand/` erzeugt `wandbilder.py`.
+
 Zum lokalen Vergleich im Projektverzeichnis `python3 -m http.server 8767 --bind 127.0.0.1` ausführen und [die Startseite](http://127.0.0.1:8767/) öffnen.

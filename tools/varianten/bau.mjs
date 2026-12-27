@@ -1,6 +1,6 @@
-// Erzeugt die Varianten R bis U: node tools/varianten/bau.mjs
+// Erzeugt die Varianten R bis V: node tools/varianten/bau.mjs
 import fs from 'node:fs';
-const ziel = { blog: 'blog.html', zeitung: 'zeitung.html', farbraum: 'farbraum.html', stuecke: 'stuecke.html' };
+const ziel = { blog: 'blog.html', zeitung: 'zeitung.html', farbraum: 'farbraum.html', stuecke: 'stuecke.html', wand: 'wand.html' };
 for (const [m, datei] of Object.entries(ziel)) {
   const quelle = new URL(`./${m}.mjs`, import.meta.url);
   if (!fs.existsSync(quelle)) continue;

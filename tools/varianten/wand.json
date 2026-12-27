@@ -1,0 +1,41 @@
+{
+ "objekte": [
+  {
+   "id": "o1",
+   "titel": "Objekt 1",
+   "art": "Objekt",
+   "datum": null,
+   "technik": "",
+   "mass": "",
+   "bild": "assets/wand/objekt-1.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Objekt aus zwei bemalten Tafeln auf einer Fensterbank: vorn eine hochkant, dahinter schräg eine quer, beide mit roten, grünen, cremefarbenen und schwarzen Feldern auf Dunkelbraun",
+   "ansichten": [["Detail", "assets/wand/objekt-1-detail.webp"]]
+  }
+ ],
+ "ansichten": {},
+ "start": [
+  { "titel": "Collagen", "filter": "collagen", "werke": [6, 7, 8], "breit": 7 },
+  { "titel": "Gemälde", "filter": "gemaelde", "werke": [17, 18, 19], "breit": 18 },
+  { "titel": "Objekte", "filter": "objekte", "werke": ["o1"], "breit": "o1" }
+ ],
+ "person": "Jost Merscher, geboren 1952 in Montreal, Studium Mathematik und Philosophie.",
+ "ausstellungen": [
+  {
+   "titel": "komplexe relationen",
+   "ort": "Kunstverein Wunstorf, 6. bis 25. September 2009",
+   "quelle": "https://www.kunstverein-wunstorf.de/event/herbstausstellung-komplexe-relationen",
+   "quelltitel": "Bilder: Kunstverein Wunstorf",
+   "bilder": [
+    ["assets/wand/komplexe-relationen-1.webp", 1024, 683, "Ausstellungswand mit zwölf farbigen, geometrischen Bildern in zwei Reihen"],
+    ["assets/wand/komplexe-relationen-2.webp", 1024, 683, "Raumecke mit Fachwerk: links drei Bilder übereinander, rechts ein großes Quadrat aus farbigen Dreiecken"],
+    ["assets/wand/komplexe-relationen-3.webp", 1024, 683, "Blick durch den Ausstellungsraum mit Balkendecke und Ziegelboden, links die lange Bilderwand"],
+    ["assets/wand/komplexe-relationen-4.webp", 1024, 683, "Vier Bilder aus farbigen Quadraten, je zwei übereinander zwischen Fachwerkbalken"],
+    ["assets/wand/komplexe-relationen-5.webp", 769, 768, "Gemälde aus roten, weißen und dunklen Balken, die waagerecht und senkrecht ineinandergreifen"],
+    ["assets/wand/komplexe-relationen-6.webp", 771, 768, "Gemälde aus schwarzen, weißen, blauen und roten Balken, die waagerecht und senkrecht ineinandergreifen"],
+    ["assets/wand/komplexe-relationen-7.webp", 525, 768, "Gemälde mit einem Raster aus farbigen Quadraten vor blauen Feldern mit grünem Rand"]
+   ]
+  }
+ ]
+}
