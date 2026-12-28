@@ -46,8 +46,8 @@ const nav=(front)=>`<nav class="navigation" aria-label="Hauptnavigation">
  <a href="${front?'':'index.html'}#person">Vita</a>
  <a href="#kontakt">Kontakt</a>
 </nav>`;
-// Use A's exact switch and resolve its links relative to the gallery.
-const picker=readFileSync('../index.html','utf8').replaceAll('\r\n','\n')
+// Take the switch from original.html (A) and resolve its links relative to the gallery.
+const picker=readFileSync('../original.html','utf8').replaceAll('\r\n','\n')
   .match(/<nav class="ansicht view-picker"[\s\S]*?<\/nav>/)[0]
   .replace(' aria-current="page"','').replaceAll('href="','href="../');
 function layout(file,title,description,content,cover,kind='',customHeader=''){
@@ -76,7 +76,8 @@ ${cover?`<meta property="og:image" content="https://www.jostmerscher.de/galerie/
 <link rel="icon" href="../assets/icon.svg">
 <link rel="preload" href="../assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/galerie.css">${typography}
-<link rel="stylesheet" href="../assets/wechsel.css?v=20">
+<link rel="stylesheet" href="../assets/wechsel.css?v=21">
+<link rel="stylesheet" href="../assets/auswahl.css">
 <script src="../assets/galerie.js" defer></script>
 </head>
 <body class="${kind}" id="oben">
@@ -88,7 +89,7 @@ ${customHeader||head+nav(front)}</header>
 <main id="inhalt">${content}</main>
 <footer id="kontakt">
  <div class="contact"><h2>Kontakt</h2><a href="${mail()}">kontakt@<wbr>jostmerscher.de ${arrow('out')}</a></div>
- <div class="fine"><span>© Jost Merscher</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="../">Ansicht A</a><a href="#oben">Nach oben ${arrow('up')}</a></div>
+ <div class="fine"><span>© Jost Merscher</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="../">Startseite</a><a href="#oben">Nach oben ${arrow('up')}</a></div>
 </footer>
 </body>
 </html>\n`;

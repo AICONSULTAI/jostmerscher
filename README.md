@@ -3,7 +3,8 @@
 Website von Jost Merscher: Gemälde, Objekte, Collagen und Romane.
 Statische Seite (HTML, CSS, JavaScript), veröffentlicht über GitHub Pages unter www.jostmerscher.de.
 
-- `index.html`: die Seite
+- `index.html`: die Startseite (Variante V), erzeugt mit `node tools/varianten/bau.mjs`
+- `original.html`: Ansichten A bis C
 - `assets/works/`: Werkfotos je in drei Größen (`-800`, `-1200`, groß)
 - `assets/books/`: Buchcover (© Ganymed Edition)
 - `tools/werkbild.py`: bereitet ein Werkfoto in den drei Größen auf
@@ -12,7 +13,7 @@ Schriften: Source Serif 4 und Libre Franklin (SIL Open Font License), lokal eing
 
 ## Varianten M bis Q
 
-Die Startseite bleibt Ansicht A. Über den Schalter oben lassen sich die Entwürfe vergleichen.
+Über „Archiv“ oben links lassen sich die Entwürfe vergleichen.
 
 - **M** · `kunst.html?ansicht=m` zeigt die Werke in warmem Fensterlicht.
 - **N** · `kunst.html?ansicht=n` zeigt die Werke über einem hellen Stoffsofa. In beiden Räumen wechselt das Werk beim Scrollen. Die Blattschatten berücksichtigen die Einstellung für reduzierte Bewegung.
@@ -37,8 +38,10 @@ Schriften in R bis U: Playfair, Familjen Grotesk, Besley, Sofia Sans Condensed, 
 
 ## Variante V
 
-**V** · `wand.html` entwickelt Ansicht E weiter: Start mit Collagen, Gemälden und Objekten, darunter alle Werke nach Datum mit einer Nummer der Form `#2026-08-05`, zweispaltiges Verzeichnis, Ausstellungen und Newsletter. Ein Werk öffnet sich mit Gesamtansicht, Detail und zwei Räumen.
+**V** · `index.html` entwickelt Ansicht E weiter: Start mit Collagen, Gemälden und Objekten, darunter alle Werke nach Datum mit einer Nummer der Form `#2026-08-05`, zweispaltiges Verzeichnis, Journal und Newsletter. Ein Werk öffnet sich mit Gesamtansicht, Detail und zwei Räumen.
 
-Auch diese Seite erzeugt `node tools/varianten/bau.mjs`. Startgruppen, Objekte, zusätzliche Detailfotos und Ausstellungen stehen in `tools/varianten/wand.json`. Die Bilder in `assets/wand/` erzeugt `wandbilder.py`.
+V ist die aktuelle Fassung. Alle anderen Ansichten liegen in der Auswahl oben links unter „Archiv“ (`assets/auswahl.css`).
+
+Auch diese Seite erzeugt `node tools/varianten/bau.mjs`. Startgruppen, Objekte, zusätzliche Detailfotos und Journal stehen in `tools/varianten/wand.json`. Die Bilder in `assets/wand/` erzeugt `wandbilder.py`.
 
 Zum lokalen Vergleich im Projektverzeichnis `python3 -m http.server 8767 --bind 127.0.0.1` ausführen und [die Startseite](http://127.0.0.1:8767/) öffnen.

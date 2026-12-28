@@ -1,5 +1,5 @@
 // Variante V: Weiterentwicklung von E nach dem Feedback vom 27.12.2026.
-// Werke kommen aus galerie/katalog/werke.json; Objekte, Startgruppen und Ausstellungen aus wand.json.
+// Werke kommen aus galerie/katalog/werke.json; Objekte, Startgruppen und Journal aus wand.json.
 import fs from 'node:fs';
 import { werke, buecher, mail, verlag, auswahl, esc, nn } from './daten.mjs';
 const lies = p => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
@@ -48,7 +48,7 @@ const neu = `<span class="unsichtbar"> (öffnet in neuem Tab)</span>`;
 const raus = `<svg class="raus" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg>`;
 const extern = 'target="_blank" rel="noopener"';
 const nr = w => w.nummer ? `<span class="nr">${w.nummer}</span>` : `<span class="nr offen"># folgt</span>`;
-const schild = w => `${nr(w)}${w.titel ? `&ensp;<span class="titel">${esc(w.titel)}</span>` : ''}`;
+const schild = w => `${nr(w)}${w.titel ? `&nbsp;/ <span class="titel">${esc(w.titel)}</span>` : ''}`;
 const angaben = w => [w.art, ...(w.technik || w.mass ? [w.technik, w.mass] : ['Angaben folgen'])].filter(Boolean).join(' · ');
 const bild = (w, sizes, extra = ' loading="lazy" decoding="async"') => `<img src="${w.mittel}"${w.klein === w.mittel ? '' : ` srcset="${w.klein} ${w.kleinW}w, ${w.mittel} ${w.w}w" sizes="${sizes}"`} width="${w.w}" height="${w.h}" alt="${esc(w.alt)}"${extra}>`;
 const oeffner = (w, innen, klasse = '') => `<a class="oeffner${klasse}" href="${w.gross}" data-werk="${w.id}">${innen}</a>`;
@@ -105,9 +105,9 @@ ${buecher.map(b => `<a ${extern} href="${b.url}"><span class="book3d" style="--b
 const person = `<section id="person"><div class="kopfzeile"><h2>Person</h2></div>
 <div class="vita"><img src="assets/wand/jost-merscher.webp" width="438" height="584" alt="Porträt von Jost Merscher" loading="lazy"><p>${esc(wand.person)}</p></div></section>`;
 
-const ausstellungen = `<section id="ausstellungen"><div class="kopfzeile"><h2>Ausstellungen</h2></div>
-${wand.ausstellungen.map(a => `<article class="ausstellung">
-<div class="schieber"><ul tabindex="0" aria-label="Bilder der Ausstellung ${esc(a.titel)}">${a.bilder.map(([src, w, h, alt]) => `<li style="--ar:${(w / h).toFixed(4)}"><img src="${src}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"></li>`).join('')}</ul>${pfeile('Nächste Bilder', 'Vorige Bilder')}</div>
+const journal = `<section id="journal"><div class="kopfzeile"><h2>Journal</h2></div>
+${wand.journal.map(a => `<article class="eintrag">
+<div class="schieber"><ul tabindex="0" aria-label="Bilder zu ${esc(a.titel)}">${a.bilder.map(([src, w, h, alt]) => `<li style="--ar:${(w / h).toFixed(4)}"><img src="${src}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"></li>`).join('')}</ul>${pfeile('Nächste Bilder', 'Vorige Bilder')}</div>
 <div class="zur"><div><h3>${esc(a.titel)}</h3><p>${esc(a.ort)}</p></div><a ${extern} href="${a.quelle}">${esc(a.quelltitel)} ${raus}${neu}</a></div>
 </article>`).join('\n')}
 </section>`;
@@ -131,22 +131,55 @@ const schau = `<dialog class="schau" id="schau" aria-labelledby="schau-titel">
 <div class="tafel"><h2 id="schau-titel" aria-live="polite"></h2><dl></dl><p class="stand"></p></div>
 </dialog>`;
 
-const menue = [['kunst', 'Kunst'], ['verzeichnis', 'Verzeichnis'], ['romane', 'Romane'], ['person', 'Person'], ['ausstellungen', 'Ausstellungen'], ['kontakt', 'Kontakt']];
+const menue = [['kunst', 'Kunst'], ['verzeichnis', 'Verzeichnis'], ['romane', 'Romane'], ['person', 'Person'], ['journal', 'Journal'], ['kontakt', 'Kontakt']];
 export default `<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jost Merscher</title>
+<title>Jost Merscher – Gemälde, Objekte, Collagen, Romane</title>
 <meta name="description" content="Gemälde, Objekte, Collagen und Romane von Jost Merscher, geboren 1952 in Montreal.">
+<link rel="canonical" href="https://www.jostmerscher.de/">
+<!-- Zum offiziellen Start diese Zeile entfernen und die Sitemap in robots.txt eintragen. -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jost Merscher">
+<meta property="og:title" content="Jost Merscher – Gemälde, Objekte, Collagen, Romane">
+<meta property="og:description" content="Gemälde, Objekte und Collagen. Romane bei der Ganymed Edition.">
+<meta property="og:url" content="https://www.jostmerscher.de/">
+<meta property="og:image" content="https://www.jostmerscher.de/galerie/works/werk-07-1200.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+document.documentElement.classList.add('js');
+// Ältere Adressen: ?ansicht=a bis u liegen im Archiv.
+(a => { const z = { a: 'original.html', b: 'original.html?ansicht=b', c: 'original.html?ansicht=c', d: 'd.html', l: 'raum.html', o: 'galerie/', p: 'galerie/farbflug.html', q: 'galerie/cafeglas.html', r: 'blog.html', s: 'zeitung.html', t: 'farbraum.html', u: 'stuecke.html' }[a] || (/^[e-n]$/.test(a) && 'kunst.html?ansicht=' + a); if (z) location.replace(z + location.hash); })(new URLSearchParams(location.search).get('ansicht'));
+</script>
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://www.jostmerscher.de/#person",
+  "name": "Jost Merscher",
+  "url": "https://www.jostmerscher.de/",
+  "birthDate": "1952",
+  "birthPlace": { "@type": "Place", "name": "Montreal, Kanada" },
+  "jobTitle": "Bildender Künstler und Autor",
+  "knowsAbout": ["Malerei", "Objektkunst", "Collage", "Literatur"],
+  "sameAs": ["https://www.ganymed-edition.de/autoren-bei-ganymed/jost-merscher/"],
+  "workExample": [
+    { "@type": "Book", "name": "Tage der Tauben", "author": [{ "@id": "https://www.jostmerscher.de/#person" }, { "@type": "Person", "name": "Martin Murch" }], "datePublished": "2018", "isbn": "978-3-946223-65-8", "numberOfPages": 268, "bookFormat": "https://schema.org/Hardcover", "inLanguage": "de", "publisher": { "@type": "Organization", "name": "Ganymed Edition" }, "url": "https://www.ganymed-edition.de/buch-infos/tage-der-tauben/" },
+    { "@type": "Book", "name": "Letzter Reigen", "alternativeHeadline": "Roman in achtzehn Begegnungen", "author": { "@id": "https://www.jostmerscher.de/#person" }, "datePublished": "2020", "isbn": "978-3-946223-85-6", "numberOfPages": 152, "bookFormat": "https://schema.org/Hardcover", "inLanguage": "de", "publisher": { "@type": "Organization", "name": "Ganymed Edition" }, "url": "https://www.ganymed-edition.de/buch-infos/letzter-reigen/" },
+    { "@type": "Book", "name": "Vulkane, Paradiese und andere Zumutungen", "alternativeHeadline": "Die Abenteuer des Dr. Rochus Moje I", "author": { "@id": "https://www.jostmerscher.de/#person" }, "datePublished": "2024", "isbn": "978-3-949815-00-3", "numberOfPages": 276, "bookFormat": "https://schema.org/Hardcover", "inLanguage": "de", "publisher": { "@type": "Organization", "name": "Ganymed Edition" }, "url": "https://www.ganymed-edition.de/buch-infos/vulkane-paradiese/" }
+  ]
+}
+</script>
 <link rel="stylesheet" href="assets/books.css">
-<link rel="stylesheet" href="assets/wechsel.css?v=20">
+<link rel="stylesheet" href="assets/wechsel.css?v=21">
+<link rel="stylesheet" href="assets/auswahl.css">
 <link rel="stylesheet" href="assets/varianten/wand.css">
 <script type="module" src="assets/varianten/wand.js"></script>
 <script defer src="assets/books.js"></script>
@@ -160,7 +193,7 @@ ${auswahl('V').replace('class="view-picker"', 'class="versions view-picker"')}
 <nav class="menu" aria-label="Hauptnavigation">${menue.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>
 </header>
 <main>
-${[start, kunst, verzeichnis, romane, person, ausstellungen, kontakt].join('\n')}
+${[start, kunst, verzeichnis, romane, person, journal, kontakt].join('\n')}
 </main>
 ${schau}
 <script type="application/json" id="werkdaten">${JSON.stringify(daten).replace(/</g, '\\u003c')}</script>

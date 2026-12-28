@@ -9,7 +9,7 @@ const ease = t => t*t*(3-2*t);
 const image = (id,i) => 'assets/raeume/'+id+'-'+(i+1)+'.webp';
 
 async function setup(){
-  const [page,manifest,formats] = await Promise.all(['index.html','assets/raeume/index.json','assets/raumteile/formate.json'].map(url=>fetch(url)));
+  const [page,manifest,formats] = await Promise.all(['original.html','assets/raeume/index.json','assets/raumteile/formate.json'].map(url=>fetch(url)));
   if(!page.ok || !manifest.ok || !formats.ok) throw Error('Werkdaten fehlen');
   const rooms = await manifest.json();
   const sizes = await formats.json();
@@ -167,5 +167,5 @@ async function setup(){
 }
 setup().catch(error=>{
   console.error(error);
-  $('.desk').innerHTML='<a href="./">Werke konnten nicht geladen werden. Zur Hauptansicht →</a>';
+  $('.desk').innerHTML='<a href="./">Werke konnten nicht geladen werden. Zur Startseite →</a>';
 });

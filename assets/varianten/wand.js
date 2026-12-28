@@ -1,4 +1,4 @@
-// Variante V: Startgruppen, Filter, Werkansicht, Ausstellungsschieber und Newsletter.
+// Variante V: Startgruppen, Filter, Werkansicht, Journal und Newsletter.
 import { leafShadows } from '../laubblick.js';
 const $ = (s, e = document) => e.querySelector(s);
 const alle = (s, e = document) => [...e.querySelectorAll(s)];
@@ -144,7 +144,7 @@ function fuellen(p) {
   }));
   $('#schau-titel').replaceChildren(
     Object.assign(element('span', `nr${w.nummer ? '' : ' offen'}`), { textContent: w.nummer || '# folgt' }),
-    ...(w.titel ? [Object.assign(element('span', 'titel'), { textContent: w.titel })] : []));
+    ...(w.titel ? ['\u00a0/ ', Object.assign(element('span', 'titel'), { textContent: w.titel })] : []));
   $('.tafel dl').replaceChildren(...w.angaben.map(([k, v]) => {
     const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
     dt.textContent = k; dd.textContent = v || 'folgt'; dd.classList.toggle('offen', !v);
@@ -211,7 +211,7 @@ schau.addEventListener('keydown', e => {
 });
 const $$fokus = () => leiste.children[ansicht].focus();
 
-// ---------- Ausstellungen ----------
+// ---------- Journal ----------
 for (const s of alle('.schieber')) {
   const ul = $('ul', s), links = $('.links', s), rechts = $('.rechts', s);
   const stand = () => {
@@ -238,7 +238,7 @@ $('.newsletter').addEventListener('submit', e => {
   $('.antwort').textContent = `Ihr Mailprogramm öffnet sich mit der fertigen Nachricht. Bitte dort noch absenden. Öffnet sich nichts, schreiben Sie bitte an ${an}.`;
 });
 
-// ---------- Aufruf mit Adresse, etwa wand.html#gemaelde ----------
+// ---------- Aufruf mit Adresse, etwa jostmerscher.de/#gemaelde ----------
 function ausAdresse(art) {
   const ziel = location.hash.slice(1);
   if (gruppenfilter.includes(ziel)) zurKunst(ziel, art);

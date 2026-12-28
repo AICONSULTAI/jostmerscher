@@ -33,15 +33,21 @@ export function bild(w, { sizes = '60vw', eager = false, klasse = '' } = {}) {
 export const link = (w, innen, extra = '') => `<a class="werk" href="assets/platten/${nn(w.nr)}.webp" data-nr="${w.nr}" data-titel="${esc(w.titel)}" data-info="${esc([...angaben(w), w.datum?.text].filter(Boolean).join(' · '))}"${extra}>${innen}</a>`;
 
 const VARIANTEN = [
-  ['A', './', 'Original'], ['B', './?ansicht=b', 'Werkübersicht'], ['C', './?ansicht=c', 'Leporello'], ['D', 'd.html', 'Bildpaare'],
+  ['A', 'original.html', 'Original'], ['B', 'original.html?ansicht=b', 'Werkübersicht'], ['C', 'original.html?ansicht=c', 'Leporello'], ['D', 'd.html', 'Bildpaare'],
   ['E', 'kunst.html?ansicht=e', 'Ausstellungswand'], ['F', 'kunst.html?ansicht=f', 'Plakat'], ['G', 'kunst.html?ansicht=g', 'Bilderfeld'], ['H', 'kunst.html?ansicht=h', 'Bildfolge'],
   ['I', 'kunst.html?ansicht=i', 'Bilderfeld auf Weiß'], ['J', 'kunst.html?ansicht=j', 'Fächer'], ['K', 'kunst.html?ansicht=k', 'Umlauf'], ['L', 'raum.html', 'Im Raum'],
   ['M', 'kunst.html?ansicht=m', 'Warmer Raum'], ['N', 'kunst.html?ansicht=n', 'Weißer Raum'], ['O', 'galerie/', 'Galerie'], ['P', 'galerie/farbflug.html', 'Farbflug'], ['Q', 'galerie/cafeglas.html', 'Cafeglas'],
-  ['R', 'blog.html', 'Blog'], ['S', 'zeitung.html', 'Zeitung'], ['T', 'farbraum.html', 'Farbraum'], ['U', 'stuecke.html', 'Stücke'], ['V', 'wand.html', 'Ausstellungswand, überarbeitet'],
+  ['R', 'blog.html', 'Blog'], ['S', 'zeitung.html', 'Zeitung'], ['T', 'farbraum.html', 'Farbraum'], ['U', 'stuecke.html', 'Stücke'], ['V', './', 'Ausstellungswand, überarbeitet'],
 ];
 export const NEU = VARIANTEN.slice(17);
+const knopf = ([b, u, t], aktiv) => `  <a href="${u}" aria-label="${b} – ${t}" title="${t}"${b === aktiv ? ' aria-current="page"' : ''}>${b}</a>`;
+// V ist die aktuelle Fassung, alle anderen liegen im Archiv.
 export const auswahl = aktiv => `<nav class="view-picker" aria-label="Ansicht wechseln">
-${VARIANTEN.map(([b, u, t]) => `  <a href="${u}" aria-label="${b} – ${t}" title="${t}"${b === aktiv ? ' aria-current="page"' : ''}>${b}</a>`).join('\n')}
+${knopf(VARIANTEN.at(-1), aktiv)}
+  <button type="button" popovertarget="archiv">Archiv</button>
+  <div class="archiv" id="archiv" popover>
+${VARIANTEN.slice(0, -1).map(v => '  ' + knopf(v, aktiv)).join('\n')}
+  </div>
 </nav>`;
 
 export const seite = ({ buchstabe, klasse, titel, grund, schrift, kopf, inhalt, skript, frueh = '', voraus = '' }) => `<!doctype html>
@@ -57,6 +63,7 @@ export const seite = ({ buchstabe, klasse, titel, grund, schrift, kopf, inhalt, 
 <script>document.documentElement.classList.add('js')${frueh && `;${frueh}`}</script>
 ${schrift.map(s => `<link rel="preload" href="assets/fonts/${s}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n')}
 ${voraus}<link rel="stylesheet" href="assets/varianten/gemeinsam.css">
+<link rel="stylesheet" href="assets/auswahl.css">
 <link rel="stylesheet" href="assets/varianten/${klasse}.css">
 <script type="module" src="assets/varianten/${skript || klasse}.js"${frueh && ` onerror="document.documentElement.classList.remove('lebt','zoom')"`}></script>
 </head>

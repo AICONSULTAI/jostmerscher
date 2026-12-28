@@ -1,17 +1,7 @@
 header nav:is(.ansicht,.switch,.versions).view-picker{
   position:absolute;top:2px;left:var(--gutter,var(--margin,var(--edge)));z-index:2;
-  display:flex;align-items:center;width:fit-content;gap:0;padding:2px;letter-spacing:normal;
-  border:0;border-radius:30px;background:#eee;color:#171717;
-  text-shadow:none;pointer-events:auto;
+  border:0;text-shadow:none;pointer-events:auto;
 }
-header nav.view-picker a,.katalog header nav.view-picker a{
-  display:grid;place-items:center;width:min(20px,4.1vw);height:min(20px,5.1vw);letter-spacing:normal;
-  border-radius:50%;font:550 min(13px,3.4vw)/1 Arial,sans-serif;
-  color:inherit;text-decoration:none;
-}
-header nav.view-picker a[aria-current=page]{background:#b33420;color:white}
-header nav.view-picker a:hover{text-decoration:underline}
-header nav.view-picker a:focus-visible{outline:2px solid #171717;outline-offset:1px}
 
 /* A–C */
 :root:not(.katalog) .bar{padding-top:10px}

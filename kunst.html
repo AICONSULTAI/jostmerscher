@@ -7,7 +7,8 @@
 <title>Jost Merscher</title>
 <link rel="icon" href="assets/icon.svg">
 <link rel="stylesheet" href="assets/kunst.css?v=12">
-<link rel="stylesheet" href="assets/wechsel.css?v=20">
+<link rel="stylesheet" href="assets/wechsel.css?v=21">
+<link rel="stylesheet" href="assets/auswahl.css">
 <script>
 const variant = new URLSearchParams(location.search).get('ansicht');
 if (variant === 'o') location.replace('galerie/' + location.hash);
@@ -18,10 +19,10 @@ if (variant === 'r') location.replace('blog.html' + location.hash);
 if (variant === 's') location.replace('zeitung.html' + location.hash);
 if (variant === 't') location.replace('farbraum.html' + location.hash);
 if (variant === 'u') location.replace('stuecke.html' + location.hash);
-if (variant === 'v') location.replace('wand.html' + location.hash);
+if (variant === 'v') location.replace('./' + location.hash);
 document.documentElement.className = ['f','g','h','i','j','k','m','n'].includes(variant) ? variant : 'e';
 </script>
-<script defer src="assets/kunst.js?v=19"></script>
+<script defer src="assets/kunst.js?v=20"></script>
 <link rel="stylesheet" href="assets/books.css">
 <script defer src="assets/books.js"></script>
 <link rel="stylesheet" href="assets/umlauf.css">
@@ -30,28 +31,31 @@ document.documentElement.className = ['f','g','h','i','j','k','m','n'].includes(
 <body>
 <header>
 <nav class="versions view-picker" aria-label="Ansicht wechseln">
-  <a href="./" aria-label="A – Original" title="Original">A</a>
-  <a href="./?ansicht=b" aria-label="B – Werkübersicht" title="Werkübersicht">B</a>
-  <a href="./?ansicht=c" aria-label="C – Leporello" title="Leporello">C</a>
-  <a href="d.html" aria-label="D – Bildpaare" title="Bildpaare">D</a>
-  <a href="?ansicht=e" aria-label="E – Ausstellungswand" title="Ausstellungswand">E</a>
-  <a href="?ansicht=f" aria-label="F – Plakat" title="Plakat">F</a>
-  <a href="?ansicht=g" aria-label="G – Bilderfeld" title="Bilderfeld">G</a>
-  <a href="?ansicht=h" aria-label="H – Bildfolge" title="Bildfolge">H</a>
-  <a href="?ansicht=i" aria-label="I – Bilderfeld auf Weiß" title="Bilderfeld auf Weiß">I</a>
-  <a href="?ansicht=j" aria-label="J – Fächer" title="Fächer">J</a>
-  <a href="?ansicht=k" aria-label="K – Umlauf" title="Umlauf">K</a>
-  <a href="raum.html" aria-label="L – Im Raum" title="Im Raum">L</a>
-  <a href="?ansicht=m" aria-label="M – Warmer Raum" title="Warmer Raum">M</a>
-  <a href="?ansicht=n" aria-label="N – Weißer Raum" title="Weißer Raum">N</a>
-  <a href="galerie/" aria-label="O – Galerie" title="Galerie">O</a>
-  <a href="galerie/farbflug.html" aria-label="P – Farbflug" title="Farbflug">P</a>
-  <a href="galerie/cafeglas.html" aria-label="Q – Cafeglas" title="Cafeglas">Q</a>
-  <a href="blog.html" aria-label="R – Blog" title="Blog">R</a>
-  <a href="zeitung.html" aria-label="S – Zeitung" title="Zeitung">S</a>
-  <a href="farbraum.html" aria-label="T – Farbraum" title="Farbraum">T</a>
-  <a href="stuecke.html" aria-label="U – Stücke" title="Stücke">U</a>
-  <a href="wand.html" aria-label="V – Ausstellungswand, überarbeitet" title="Ausstellungswand, überarbeitet">V</a>
+  <a href="./" aria-label="V – Ausstellungswand, überarbeitet" title="Ausstellungswand, überarbeitet">V</a>
+  <button type="button" popovertarget="archiv">Archiv</button>
+  <div class="archiv" id="archiv" popover>
+    <a href="original.html" aria-label="A – Original" title="Original">A</a>
+    <a href="original.html?ansicht=b" aria-label="B – Werkübersicht" title="Werkübersicht">B</a>
+    <a href="original.html?ansicht=c" aria-label="C – Leporello" title="Leporello">C</a>
+    <a href="d.html" aria-label="D – Bildpaare" title="Bildpaare">D</a>
+    <a href="?ansicht=e" aria-label="E – Ausstellungswand" title="Ausstellungswand">E</a>
+    <a href="?ansicht=f" aria-label="F – Plakat" title="Plakat">F</a>
+    <a href="?ansicht=g" aria-label="G – Bilderfeld" title="Bilderfeld">G</a>
+    <a href="?ansicht=h" aria-label="H – Bildfolge" title="Bildfolge">H</a>
+    <a href="?ansicht=i" aria-label="I – Bilderfeld auf Weiß" title="Bilderfeld auf Weiß">I</a>
+    <a href="?ansicht=j" aria-label="J – Fächer" title="Fächer">J</a>
+    <a href="?ansicht=k" aria-label="K – Umlauf" title="Umlauf">K</a>
+    <a href="raum.html" aria-label="L – Im Raum" title="Im Raum">L</a>
+    <a href="?ansicht=m" aria-label="M – Warmer Raum" title="Warmer Raum">M</a>
+    <a href="?ansicht=n" aria-label="N – Weißer Raum" title="Weißer Raum">N</a>
+    <a href="galerie/" aria-label="O – Galerie" title="Galerie">O</a>
+    <a href="galerie/farbflug.html" aria-label="P – Farbflug" title="Farbflug">P</a>
+    <a href="galerie/cafeglas.html" aria-label="Q – Cafeglas" title="Cafeglas">Q</a>
+    <a href="blog.html" aria-label="R – Blog" title="Blog">R</a>
+    <a href="zeitung.html" aria-label="S – Zeitung" title="Zeitung">S</a>
+    <a href="farbraum.html" aria-label="T – Farbraum" title="Farbraum">T</a>
+    <a href="stuecke.html" aria-label="U – Stücke" title="Stücke">U</a>
+  </div>
 </nav>
 <a href="#start" class="name">Jost Merscher</a>
 <nav class="menu" aria-label="Hauptnavigation">

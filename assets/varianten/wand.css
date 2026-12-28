@@ -103,7 +103,7 @@ html:not(.js) .gruppe{margin-bottom:9vh}
 .vita img{width:100%}
 .vita p{font-weight:350;font-size:clamp(26px,2.9vw,56px);line-height:1.22;letter-spacing:-.028em;max-width:19em;text-wrap:pretty}
 
-/* Ausstellungen */
+/* Journal */
 .schieber{--fuge:2.4vw;--h:calc((100vw - 2*var(--margin) - var(--fuge) - 15px)/3);position:relative}
 .schieber ul{display:flex;gap:var(--fuge);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
 .schieber ul::-webkit-scrollbar{display:none}
@@ -113,7 +113,7 @@ html:not(.js) .gruppe{margin-bottom:9vh}
 .zur h3{font-weight:400;font-size:clamp(24px,2.1vw,40px);line-height:1.2;letter-spacing:-.03em}
 .zur p{margin-top:5px}
 .zur p,.zur a{color:var(--leise)}
-.ausstellung+.ausstellung{margin-top:9vh}
+.eintrag+.eintrag{margin-top:9vh}
 
 /* Kontakt */
 main>#kontakt{border-top:1px solid;padding:13vh 0 40px;text-align:center}
@@ -160,7 +160,6 @@ footer a:last-child{margin-left:auto}
 .hinweis{position:absolute;top:100%;left:50%;translate:-50%;width:max-content;max-width:100cqw;padding-top:14px;text-align:center;text-wrap:balance;font-size:13px;color:var(--leise)}
 .tafel{align-self:center}
 .tafel h2{font-weight:380;font-size:clamp(28px,2.3vw,44px);line-height:1.14;letter-spacing:-.035em;font-variant-numeric:lining-nums tabular-nums;text-wrap:balance}
-.tafel h2 span{display:block;margin:0}
 .tafel dl{margin-top:26px;border-bottom:1px solid var(--linie)}
 .tafel dl div{border-top:1px solid var(--linie);padding:12px 0 13px}
 .tafel dt{font-size:13px;color:var(--leise)}
@@ -182,10 +181,9 @@ footer a:last-child{margin-left:auto}
 ::view-transition-group(werk){animation-duration:.5s;animation-timing-function:cubic-bezier(.4,0,.1,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.32s}
 
-@media(min-width:851px) and (max-width:1300px){header{padding-top:28px;gap:8px}}
 @media(max-width:850px){
- :root{--bar:106px;--margin:5vw}
- header{padding-top:28px;gap:4px}
+ :root{--bar:88px;--margin:5vw}
+ header{padding-top:8px;gap:4px}
  .name{font-size:clamp(23px,6.2vw,34px)}
  .menu{width:100%;gap:0;justify-content:space-between;font-size:clamp(11.5px,3.05vw,15px);letter-spacing:-.01em}
  .kopfzeile{padding-block:10px;margin-bottom:24px}
@@ -223,7 +221,8 @@ footer a:last-child{margin-left:auto}
  .newsletter{margin-top:8vh}
  footer{gap:8px 16px}
 }
-@media(min-width:560px) and (max-width:850px){:root{--bar:122px}.vita{grid-template-columns:40% minmax(0,1fr);gap:5vw}.vita img{max-width:none}}
+@media(min-width:560px) and (max-width:850px){.vita{grid-template-columns:40% minmax(0,1fr);gap:5vw}.vita img{max-width:none}}
+@media(max-width:480px){:root{--bar:106px}header{padding-top:28px}}
 @media(max-width:359px){:root{--bar:130px}.menu{display:grid;grid-template-columns:repeat(3,auto);font-size:14px}.menu a{padding-block:6px}}
 /* Werkansicht auf Telefon und Hochkant-Tablet: Bild, darunter Ansichten und Angaben */
 @media(max-width:850px),(max-width:1100px) and (orientation:portrait){
@@ -249,8 +248,8 @@ footer a:last-child{margin-left:auto}
 }
 /* Querformat-Telefon */
 @media(max-height:520px) and (orientation:landscape){
- :root{--bar:84px}
- header{padding-top:26px;gap:0}
+ :root{--bar:66px}
+ header{padding-top:4px;gap:0}
  .name{font-size:22px}
  .menu a{padding-block:6px}
  :is(#kunst,#verzeichnis) .kopfzeile{position:static}

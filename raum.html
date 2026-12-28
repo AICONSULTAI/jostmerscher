@@ -9,8 +9,9 @@
 <link rel="preload" as="image" href="assets/raeume/18-1.webp">
 <link rel="stylesheet" href="assets/books.css">
 <link rel="stylesheet" href="assets/raum.css?v=5">
-<link rel="stylesheet" href="assets/wechsel.css?v=20">
-<script defer src="assets/raum.js?v=3"></script>
+<link rel="stylesheet" href="assets/wechsel.css?v=21">
+<link rel="stylesheet" href="assets/auswahl.css">
+<script defer src="assets/raum.js?v=4"></script>
 <script defer src="assets/books.js"></script>
 </head>
 <body id="start">
@@ -23,28 +24,31 @@
 <a href="#werke">Werke</a><a href="#verzeichnis">Verzeichnis</a><a href="#romane">Romane</a><a href="#person">Person</a><a href="#kontakt">Kontakt</a>
 </nav>
       <nav class="versions view-picker" aria-label="Ansicht wechseln">
-  <a href="./" aria-label="A – Original" title="Original">A</a>
-  <a href="./?ansicht=b" aria-label="B – Werkübersicht" title="Werkübersicht">B</a>
-  <a href="./?ansicht=c" aria-label="C – Leporello" title="Leporello">C</a>
-  <a href="d.html" aria-label="D – Bildpaare" title="Bildpaare">D</a>
-  <a href="kunst.html?ansicht=e" aria-label="E – Ausstellungswand" title="Ausstellungswand">E</a>
-  <a href="kunst.html?ansicht=f" aria-label="F – Plakat" title="Plakat">F</a>
-  <a href="kunst.html?ansicht=g" aria-label="G – Bilderfeld" title="Bilderfeld">G</a>
-  <a href="kunst.html?ansicht=h" aria-label="H – Bildfolge" title="Bildfolge">H</a>
-  <a href="kunst.html?ansicht=i" aria-label="I – Bilderfeld auf Weiß" title="Bilderfeld auf Weiß">I</a>
-  <a href="kunst.html?ansicht=j" aria-label="J – Fächer" title="Fächer">J</a>
-  <a href="kunst.html?ansicht=k" aria-label="K – Umlauf" title="Umlauf">K</a>
-  <a href="raum.html" aria-current="page" aria-label="L – Im Raum" title="Im Raum">L</a>
-  <a href="kunst.html?ansicht=m" aria-label="M – Warmer Raum" title="Warmer Raum">M</a>
-  <a href="kunst.html?ansicht=n" aria-label="N – Weißer Raum" title="Weißer Raum">N</a>
-  <a href="galerie/" aria-label="O – Galerie" title="Galerie">O</a>
-  <a href="galerie/farbflug.html" aria-label="P – Farbflug" title="Farbflug">P</a>
-  <a href="galerie/cafeglas.html" aria-label="Q – Cafeglas" title="Cafeglas">Q</a>
-  <a href="blog.html" aria-label="R – Blog" title="Blog">R</a>
-  <a href="zeitung.html" aria-label="S – Zeitung" title="Zeitung">S</a>
-  <a href="farbraum.html" aria-label="T – Farbraum" title="Farbraum">T</a>
-  <a href="stuecke.html" aria-label="U – Stücke" title="Stücke">U</a>
-  <a href="wand.html" aria-label="V – Ausstellungswand, überarbeitet" title="Ausstellungswand, überarbeitet">V</a>
+  <a href="./" aria-label="V – Ausstellungswand, überarbeitet" title="Ausstellungswand, überarbeitet">V</a>
+  <button type="button" popovertarget="archiv">Archiv</button>
+  <div class="archiv" id="archiv" popover>
+    <a href="original.html" aria-label="A – Original" title="Original">A</a>
+    <a href="original.html?ansicht=b" aria-label="B – Werkübersicht" title="Werkübersicht">B</a>
+    <a href="original.html?ansicht=c" aria-label="C – Leporello" title="Leporello">C</a>
+    <a href="d.html" aria-label="D – Bildpaare" title="Bildpaare">D</a>
+    <a href="kunst.html?ansicht=e" aria-label="E – Ausstellungswand" title="Ausstellungswand">E</a>
+    <a href="kunst.html?ansicht=f" aria-label="F – Plakat" title="Plakat">F</a>
+    <a href="kunst.html?ansicht=g" aria-label="G – Bilderfeld" title="Bilderfeld">G</a>
+    <a href="kunst.html?ansicht=h" aria-label="H – Bildfolge" title="Bildfolge">H</a>
+    <a href="kunst.html?ansicht=i" aria-label="I – Bilderfeld auf Weiß" title="Bilderfeld auf Weiß">I</a>
+    <a href="kunst.html?ansicht=j" aria-label="J – Fächer" title="Fächer">J</a>
+    <a href="kunst.html?ansicht=k" aria-label="K – Umlauf" title="Umlauf">K</a>
+    <a href="raum.html" aria-current="page" aria-label="L – Im Raum" title="Im Raum">L</a>
+    <a href="kunst.html?ansicht=m" aria-label="M – Warmer Raum" title="Warmer Raum">M</a>
+    <a href="kunst.html?ansicht=n" aria-label="N – Weißer Raum" title="Weißer Raum">N</a>
+    <a href="galerie/" aria-label="O – Galerie" title="Galerie">O</a>
+    <a href="galerie/farbflug.html" aria-label="P – Farbflug" title="Farbflug">P</a>
+    <a href="galerie/cafeglas.html" aria-label="Q – Cafeglas" title="Cafeglas">Q</a>
+    <a href="blog.html" aria-label="R – Blog" title="Blog">R</a>
+    <a href="zeitung.html" aria-label="S – Zeitung" title="Zeitung">S</a>
+    <a href="farbraum.html" aria-label="T – Farbraum" title="Farbraum">T</a>
+    <a href="stuecke.html" aria-label="U – Stücke" title="Stücke">U</a>
+  </div>
 </nav>
     </header>
     <div class="wall">

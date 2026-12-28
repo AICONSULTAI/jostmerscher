@@ -1,0 +1,37 @@
+/* Auswahl oben links auf allen Seiten: V und das aufklappbare Archiv (A bis U).
+   Wo die Leiste sitzt, steht in wechsel.css und varianten/gemeinsam.css. */
+header nav.view-picker.view-picker{display:flex;align-items:center;gap:2px;width:fit-content;padding:2px;border-radius:30px;background:#eee;color:#171717;letter-spacing:normal}
+header nav.view-picker.view-picker :is(a,button){
+  position:relative;display:grid;place-items:center;width:auto;min-width:24px;height:24px;margin:0;padding:0;
+  border:0;border-radius:30px;background:none;color:#171717;
+  font:550 13px/1 Arial,sans-serif;letter-spacing:normal;text-decoration:none;text-transform:none;cursor:pointer;
+}
+/* Größere Fläche zum Tippen, ohne die Leiste zu vergrößern */
+header nav.view-picker.view-picker>:is(a,button)::before{content:"";position:absolute;inset:-6px -1px -12px}
+header nav.view-picker.view-picker>button{anchor-name:--archiv;grid-auto-flow:column;gap:7px;padding:0 11px 0 9px}
+header nav.view-picker.view-picker>button::after{content:"";width:5px;height:5px;margin-top:-3px;border:solid;border-width:0 1.5px 1.5px 0;rotate:45deg}
+header nav.view-picker.view-picker:has(:popover-open)>button::after{margin-top:3px;rotate:225deg}
+header nav.view-picker.view-picker>a[aria-current=page],
+header nav.view-picker.view-picker .archiv a[aria-current=page],
+header nav.view-picker.view-picker:has(.archiv [aria-current=page])>button{background:#b33420;color:#fff}
+header nav.view-picker.view-picker :is(a,button):focus-visible{outline:2px solid #171717;outline-offset:1px}
+
+header nav.view-picker .archiv{
+  position:fixed;inset:34px auto auto var(--links,4vw);width:max-content;max-width:calc(100vw - 24px);max-height:calc(100dvh - 48px);margin:0;padding:8px;overflow:auto;
+  border:0;border-radius:14px;background:#fff;color:#171717;box-shadow:0 0 0 1px #0000001a,0 14px 40px -8px #0005;
+}
+header nav.view-picker .archiv:popover-open{display:grid;grid-auto-flow:column;grid-template-rows:repeat(11,auto);gap:0 6px}
+header nav.view-picker.view-picker .archiv a{display:grid;grid-template-columns:12px auto;place-items:center start;gap:10px;height:34px;font-weight:700;padding:0 14px 0 11px;border-radius:8px;white-space:nowrap}
+header nav.view-picker.view-picker .archiv a::after{content:attr(title);font-weight:400;font-size:14px}
+header nav.view-picker.view-picker .archiv a:hover:not([aria-current=page]){background:#efefec}
+@supports(top:anchor(bottom)){header nav.view-picker .archiv{position-anchor:--archiv;top:calc(anchor(bottom) + 8px);left:anchor(left)}}
+@media(max-width:480px){
+  header nav.view-picker .archiv{left:12px;right:12px;width:auto}
+  header nav.view-picker.view-picker .archiv a{gap:7px;padding:0 8px}
+}
+@media(max-height:460px){header nav.view-picker .archiv:popover-open{grid-template-rows:repeat(7,auto)}}
+/* Browser ohne Popover: Liste erscheint, solange die Auswahl den Fokus hat */
+@supports not selector(:popover-open){
+  header nav.view-picker:not(:focus-within) .archiv{display:none}
+  header nav.view-picker .archiv{z-index:9}
+}

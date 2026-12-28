@@ -7,7 +7,7 @@ if(mode==='i') document.documentElement.classList.add('g');
 $('.versions a[href="?ansicht='+mode+'"]').setAttribute('aria-current','page');
 // Dieselben Beschriftungen, Dateien und Verlagslinks wie im Werkbestand von A–C.
 async function start() {
-  const response = await fetch('index.html');
+  const response = await fetch('original.html');
   if (!response.ok) throw Error(response.status);
   const source = new DOMParser().parseFromString(await response.text(),'text/html');
   const inRoom=mode==='m'||mode==='n';
@@ -275,5 +275,5 @@ async function start() {
 }
 start().catch(e=>{
   console.error(e);
-  $('main').innerHTML='<p>Die Werke konnten nicht geladen werden. <a href="./">Zur Originalseite</a></p>';
+  $('main').innerHTML='<p>Die Werke konnten nicht geladen werden. <a href="./">Zur Startseite</a></p>';
 });

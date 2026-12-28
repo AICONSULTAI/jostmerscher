@@ -19,8 +19,8 @@
   /* Ansicht B. Die Katalogseiten verwenden dieselben Werkdaten wie die Wand. */
   if (catalog) {
     $('meta[name="theme-color"]')?.setAttribute('content', folded ? '#ffffff' : '#faf9f5');
-    $('.ansicht a').removeAttribute('aria-current');
-    $$('.ansicht a')[folded ? 2 : 1].setAttribute('aria-current', 'page');
+    $('.archiv a').removeAttribute('aria-current');
+    $$('.archiv a')[folded ? 2 : 1].setAttribute('aria-current', 'page');
     $('.brand').innerHTML = '<span>Jost Merscher</span>';
     $('.brand').insertAdjacentHTML('afterbegin', `
       <svg class="zeichen" viewBox="0 0 70 48" aria-hidden="true">

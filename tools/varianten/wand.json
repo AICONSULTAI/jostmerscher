@@ -21,10 +21,10 @@
   { "titel": "Objekte", "filter": "objekte", "werke": ["o1"], "breit": "o1" }
  ],
  "person": "Jost Merscher, geboren 1952 in Montreal, Studium Mathematik und Philosophie.",
- "ausstellungen": [
+ "journal": [
   {
    "titel": "komplexe relationen",
-   "ort": "Kunstverein Wunstorf, 6. bis 25. September 2009",
+   "ort": "Ausstellung im Kunstverein Wunstorf, 6. bis 25. September 2009",
    "quelle": "https://www.kunstverein-wunstorf.de/event/herbstausstellung-komplexe-relationen",
    "quelltitel": "Bilder: Kunstverein Wunstorf",
    "bilder": [
