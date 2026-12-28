@@ -40,8 +40,16 @@ Schriften in R bis U: Playfair, Familjen Grotesk, Besley, Sofia Sans Condensed, 
 
 **V** · `index.html` entwickelt Ansicht E weiter: Start mit Collagen, Gemälden und Objekten, darunter alle Werke nach Datum mit einer Nummer der Form `#2026-08-05`, zweispaltiges Verzeichnis, Journal und Newsletter. Ein Werk öffnet sich mit Gesamtansicht, Detail und zwei Räumen.
 
-V ist die aktuelle Fassung. Alle anderen Ansichten liegen in der Auswahl oben links unter „Archiv“ (`assets/auswahl.css`).
+V ist die Startseite, W steht daneben. Alle anderen Ansichten liegen in der Auswahl oben links unter „Archiv“ (`assets/auswahl.css`).
 
 Auch diese Seite erzeugt `node tools/varianten/bau.mjs`. Startgruppen, Objekte, zusätzliche Detailfotos und Journal stehen in `tools/varianten/wand.json`. Die Bilder in `assets/wand/` erzeugt `wandbilder.py`.
+
+## Variante W
+
+**W** · `orte.html` ist V mit anderen Raumansichten: Statt in Wohnräumen hängen die Werke in Gefängniszelle, Fußgängerunterführung, Klassenraum, Werkstatt, Werkhalle, Einzelbüro, Großraumbüro, Polizeikommissariat, Operationssaal, Baumarkt und Kapelle. W nutzt die Vorlage `wand.mjs` von V, eigene Raumdaten in `orte.json` und zusätzliche Regeln in `assets/varianten/orte.css`.
+
+- **Maßstab:** In jedem Raum gibt es an der Wand einen Gegenstand mit bekannter Größe (Tür, Fliesen, Mauersteine, Matratze). Er steht in `orte.json` unter `mass`, daraus folgen die Pixel je Zentimeter. Ein Werk wird nie verkleinert: Passt es nicht auf die freie Wand, fehlt der Raum bei diesem Werk.
+- **Nachrechnen:** `node tools/varianten/orte-pruefen.mjs` prüft jede Hängung in der fertigen Seite und nennt je Werk die fehlenden Räume.
+- **Bilder:** Die leeren Räume sind KI-generiert. `py tools/varianten/orte.py <Ordner mit den PNG-Dateien>` erzeugt daraus `assets/orte/` samt Lichtkarten. Ohne Ordner entstehen nur die Werkbilder neu, das ist nach jedem neuen Werk nötig (Pillow, NumPy, SciPy).
 
 Zum lokalen Vergleich im Projektverzeichnis `python3 -m http.server 8767 --bind 127.0.0.1` ausführen und [die Startseite](http://127.0.0.1:8767/) öffnen.

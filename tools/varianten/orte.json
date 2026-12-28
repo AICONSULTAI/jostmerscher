@@ -1,0 +1,27 @@
+{
+ "hinweis": "Räume der Variante W. Alle Koordinaten in Pixeln des Raumbildes (1586 × 992). mass: Gegenstand an der Wand mit bekannter Größe, daraus folgt der Maßstab. plaetze: freie Wandflächen [links, oben, rechts, unten] mit Mindestabstand rand in cm. bezug: daran erkennt man den Ort, dieser Teil bleibt neben dem Werk im Bild. licht: Farbe von weißem Papier an dieser Wand. schatten: Versatz nach rechts und unten sowie Weichheit in cm, dann Stärke.",
+ "orte": [
+  { "id": "zelle", "name": "Gefängniszelle", "mass": { "was": "Matratze der Pritsche an der Wandseite", "px": 566, "cm": 200 }, "probe": { "was": "Wandhöhe", "px": 866, "cm": [260, 320] }, "boden": 888, "bezug": [0, 330, 760, 940],
+    "plaetze": [{ "frei": [115, 25, 1365, 700], "mitte": 450, "rand": 25 }, { "frei": [770, 25, 1365, 862], "mitte": 1068, "rand": 8 }], "licht": [241, 238, 229], "schatten": [1.4, 1.4, 3, 0.5] },
+  { "id": "unterfuehrung", "name": "Fußgängerunterführung", "mass": { "was": "zehn Fliesenreihen zu 15 cm", "px": 334.8, "cm": 150 }, "probe": { "was": "Wandhöhe", "px": 582, "cm": [240, 280] }, "boden": 787, "bezug": [330, 95, 1260, 900],
+    "plaetze": [{ "frei": [35, 205, 1555, 782], "mitte": 793, "rand": 8 }], "licht": [236, 233, 206], "schatten": [0, 2.6, 2.6, 0.62] },
+  { "id": "klassenraum", "name": "Klassenraum", "mass": { "was": "Höhe des Türblatts", "px": 476, "cm": 200 }, "probe": { "was": "Höhe des Türdrückers", "px": 237, "cm": [95, 110] }, "boden": 789, "bezug": [640, 303, 1586, 992],
+    "plaetze": [{ "frei": [325, 98, 1325, 628], "mitte": 860, "rand": 8 }], "licht": [240, 234, 214], "schatten": [1.8, 1.4, 3, 0.5] },
+  { "id": "werkstatt", "name": "Werkstatt", "mass": { "was": "Höhe des Türblatts", "px": 536, "cm": 200 }, "probe": { "was": "Höhe des Türdrückers", "px": 289, "cm": [95, 110] }, "boden": 848, "bezug": [560, 298, 1572, 900],
+    "plaetze": [{ "frei": [310, 75, 1325, 590], "mitte": 830, "rand": 8 }], "licht": [232, 224, 212], "schatten": [1, 2.4, 2.6, 0.6] },
+  { "id": "werkhalle", "name": "Werkhalle", "mass": { "was": "Höhe des Türblatts", "px": 251, "cm": 210 }, "probe": { "was": "Höhe des Türdrückers", "px": 117, "cm": [95, 110] }, "anstrich": 672, "boden": 798, "bezug": [1422, 538, 1546, 798],
+    "plaetze": [{ "frei": [215, 175, 1415, 795], "mitte": 1000, "rand": 8 }], "licht": [222, 224, 221], "schatten": [1.6, 2, 4, 0.55] },
+  { "id": "einzelbuero", "name": "Einzelbüro", "mass": { "was": "Höhe des Türblatts", "px": 565, "cm": 200 }, "probe": { "was": "Höhe des Türdrückers", "px": 281, "cm": [95, 110] }, "boden": 828, "bezug": [0, 60, 1586, 992],
+    "plaetze": [{ "frei": [310, 122, 1300, 812], "mitte": 830, "rand": 8 }], "licht": [235, 226, 206], "schatten": [0.8, 2.2, 2.8, 0.52] },
+  { "id": "grossraumbuero", "name": "Großraumbüro", "mass": { "was": "Höhe des Türblatts", "px": 349, "cm": 210 }, "probe": { "was": "Höhe des Türdrückers", "px": 160, "cm": [95, 110] }, "boden": 697, "bezug": [900, 338, 1586, 992],
+    "plaetze": [{ "frei": [30, 275, 1385, 680], "mitte": 1000, "rand": 8 }], "licht": [232, 230, 228], "schatten": [0, 1.8, 3, 0.45] },
+  { "id": "polizei", "name": "Polizeikommissariat", "mass": { "was": "Höhe des Türblatts", "px": 557, "cm": 200 }, "probe": { "was": "Höhe des Türdrückers", "px": 275, "cm": [95, 110] }, "anstrich": 570, "boden": 848, "bezug": [300, 274, 1560, 890],
+    "plaetze": [{ "frei": [30, 105, 1200, 630], "mitte": 840, "rand": 14 }, { "frei": [590, 105, 1205, 825], "mitte": 897, "rand": 8 }], "licht": [232, 225, 210], "schatten": [0, 2.4, 2.6, 0.58] },
+  { "id": "op", "name": "Operationssaal", "mass": { "was": "zehn Fliesenreihen zu 15 cm", "px": 308, "cm": 150 }, "probe": { "was": "Breite der Schiebetür", "px": 254, "cm": [115, 130] }, "boden": 754, "bezug": [0, 140, 560, 940],
+    "plaetze": [{ "frei": [326, 110, 1268, 745], "mitte": 680, "rand": 8 }], "licht": [235, 242, 233], "schatten": [0, 1.8, 3, 0.45] },
+  { "id": "baumarkt", "name": "Baumarkt", "mass": { "was": "zehn Steinreihen zu 20 cm", "px": 413.4, "cm": 200 }, "probe": { "was": "Länge eines Steins (50 cm)", "px": 103, "cm": [48, 52] }, "boden": 848, "bezug": [40, 300, 926, 900],
+    "plaetze": [{ "frei": [175, 130, 1440, 770], "mitte": 792, "rand": 8 }], "licht": [231, 232, 231], "schatten": [0, 2.4, 3, 0.55] },
+  { "id": "kapelle", "name": "Kapelle", "mass": { "was": "Höhe des Türblatts", "px": 431, "cm": 200 }, "probe": { "was": "Höhe des Türrings", "px": 228, "cm": [95, 115] }, "boden": 838, "bezug": [0, 240, 490, 950],
+    "plaetze": [{ "frei": [130, 85, 1250, 830], "mitte": 560, "rand": 8 }], "licht": [238, 236, 230], "schatten": [2, 1.4, 3.4, 0.5] }
+ ]
+}

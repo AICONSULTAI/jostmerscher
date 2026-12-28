@@ -1,4 +1,4 @@
-// Variante V: Startgruppen, Filter, Werkansicht, Journal und Newsletter.
+// Varianten V und W: Startgruppen, Filter, Werkansicht, Journal und Newsletter.
 import { leafShadows } from '../laubblick.js';
 const $ = (s, e = document) => e.querySelector(s);
 const alle = (s, e = document) => [...e.querySelectorAll(s)];
@@ -93,11 +93,11 @@ let reihe = [], platz = 0, ansicht = 0, ausloeser = null, hoehe = 0;
 const element = (name, klasse, innen = '') => Object.assign(document.createElement(name), { className: klasse, innerHTML: innen });
 
 function raum(w, r, mitLicht) {
-  const el = element('div', `raum ${r.szene}`, `<div class="innen" style="${r.raum}"><div class="rahmen" style="${r.rahmen}"><img alt="" src="${mitLicht ? r.bild : w.klein}" style="${r.druck}"></div></div>`);
+  const el = element('div', `raum ${r.szene}`, `<div class="innen" style="${r.raum}"><div class="rahmen" style="${r.rahmen}"><img alt=""${mitLicht && r.satz ? ` srcset="${r.satz}" sizes="${r.sizes}"` : ''} src="${mitLicht ? r.bild : r.klein || w.klein}" style="${r.druck}"></div></div>`);
   if (mitLicht) {
     el.setAttribute('role', 'img');
     el.setAttribute('aria-label', `${w.alt}. Ansicht im Raum, KI-generiert.`);
-    if (!ruhig.matches) {
+    if (!ruhig.matches && !r.ort) {
       const laub = Object.assign(document.createElement('canvas'), { className: 'laub', width: 420, height: 450 });
       $('.innen', el).append(laub);
       leafShadows(laub, el, ruhig, null);
@@ -124,10 +124,13 @@ function zeigen(i) {
     } else { el.className = 'ausschnitt'; el.src = a.src; }
   }
   if (!a.ganz) flaeche.style.setProperty('--hoch', a.raum ? '56.3vw' : '90vw');
-  const blatt = element('div', 'blatt neu'), text = a.raum ? (a.raum.geschaetzt ? 'Raum KI-generiert. Größe des Werks geschätzt, Maße folgen.' : 'Raum KI-generiert. Größe des Werks annähernd maßstäblich.') : a.ganz ? '' : a.name;
+  const blatt = element('div', 'blatt neu'), text = a.raum ? (a.raum.ort ? `${a.name}. ` : '') + (a.raum.geschaetzt ? 'Raum KI-generiert. Größe des Werks geschätzt, Maße folgen.' : 'Raum KI-generiert. Größe des Werks annähernd maßstäblich.') : a.ganz ? '' : a.name;
   blatt.append(el, ...(text ? [Object.assign(element('p', 'hinweis'), { textContent: text })] : []));
   flaeche.replaceChildren(blatt);
   alle('button', leiste).forEach((b, k) => b.setAttribute('aria-pressed', String(k === ansicht)));
+  // Auf dem Telefon läuft die Leiste aus dem Bild: die gewählte Ansicht in die Mitte holen.
+  const b = leiste.children[ansicht];
+  if (leiste.scrollWidth > leiste.clientWidth) leiste.scrollTo({ left: b.offsetLeft - leiste.offsetLeft - (leiste.clientWidth - b.offsetWidth) / 2, behavior: sanft() });
   return el;
 }
 function fuellen(p) {

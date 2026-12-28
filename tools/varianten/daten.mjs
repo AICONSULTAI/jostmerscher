@@ -37,16 +37,17 @@ const VARIANTEN = [
   ['E', 'kunst.html?ansicht=e', 'Ausstellungswand'], ['F', 'kunst.html?ansicht=f', 'Plakat'], ['G', 'kunst.html?ansicht=g', 'Bilderfeld'], ['H', 'kunst.html?ansicht=h', 'Bildfolge'],
   ['I', 'kunst.html?ansicht=i', 'Bilderfeld auf Weiß'], ['J', 'kunst.html?ansicht=j', 'Fächer'], ['K', 'kunst.html?ansicht=k', 'Umlauf'], ['L', 'raum.html', 'Im Raum'],
   ['M', 'kunst.html?ansicht=m', 'Warmer Raum'], ['N', 'kunst.html?ansicht=n', 'Weißer Raum'], ['O', 'galerie/', 'Galerie'], ['P', 'galerie/farbflug.html', 'Farbflug'], ['Q', 'galerie/cafeglas.html', 'Cafeglas'],
-  ['R', 'blog.html', 'Blog'], ['S', 'zeitung.html', 'Zeitung'], ['T', 'farbraum.html', 'Farbraum'], ['U', 'stuecke.html', 'Stücke'], ['V', './', 'Ausstellungswand, überarbeitet'],
+  ['R', 'blog.html', 'Blog'], ['S', 'zeitung.html', 'Zeitung'], ['T', 'farbraum.html', 'Farbraum'], ['U', 'stuecke.html', 'Stücke'], ['V', './', 'Ausstellungswand, überarbeitet'], ['W', 'orte.html', 'Andere Orte'],
 ];
 export const NEU = VARIANTEN.slice(17);
+const AKTUELL = 2; // V und W stehen in der Leiste
 const knopf = ([b, u, t], aktiv) => `  <a href="${u}" aria-label="${b} – ${t}" title="${t}"${b === aktiv ? ' aria-current="page"' : ''}>${b}</a>`;
-// V ist die aktuelle Fassung, alle anderen liegen im Archiv.
+// V und W sind die aktuellen Fassungen, alle anderen liegen im Archiv.
 export const auswahl = aktiv => `<nav class="view-picker" aria-label="Ansicht wechseln">
-${knopf(VARIANTEN.at(-1), aktiv)}
+${VARIANTEN.slice(-AKTUELL).map(v => knopf(v, aktiv)).join('\n')}
   <button type="button" popovertarget="archiv">Archiv</button>
   <div class="archiv" id="archiv" popover>
-${VARIANTEN.slice(0, -1).map(v => '  ' + knopf(v, aktiv)).join('\n')}
+${VARIANTEN.slice(0, -AKTUELL).map(v => '  ' + knopf(v, aktiv)).join('\n')}
   </div>
 </nav>`;
 

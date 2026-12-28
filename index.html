@@ -20,7 +20,7 @@
 <script>
 document.documentElement.classList.add('js');
 // Ältere Adressen: ?ansicht=a bis u liegen im Archiv.
-(a => { const z = { a: 'original.html', b: 'original.html?ansicht=b', c: 'original.html?ansicht=c', d: 'd.html', l: 'raum.html', o: 'galerie/', p: 'galerie/farbflug.html', q: 'galerie/cafeglas.html', r: 'blog.html', s: 'zeitung.html', t: 'farbraum.html', u: 'stuecke.html' }[a] || (/^[e-n]$/.test(a) && 'kunst.html?ansicht=' + a); if (z) location.replace(z + location.hash); })(new URLSearchParams(location.search).get('ansicht'));
+(a => { const z = { a: 'original.html', b: 'original.html?ansicht=b', c: 'original.html?ansicht=c', d: 'd.html', l: 'raum.html', o: 'galerie/', p: 'galerie/farbflug.html', q: 'galerie/cafeglas.html', r: 'blog.html', s: 'zeitung.html', t: 'farbraum.html', u: 'stuecke.html', w: 'orte.html' }[a] || (/^[e-n]$/.test(a) && 'kunst.html?ansicht=' + a); if (z) location.replace(z + location.hash); })(new URLSearchParams(location.search).get('ansicht'));
 </script>
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -56,6 +56,7 @@ document.documentElement.classList.add('js');
 <header>
 <nav class="versions view-picker" aria-label="Ansicht wechseln">
   <a href="./" aria-label="V – Ausstellungswand, überarbeitet" title="Ausstellungswand, überarbeitet" aria-current="page">V</a>
+  <a href="orte.html" aria-label="W – Andere Orte" title="Andere Orte">W</a>
   <button type="button" popovertarget="archiv">Archiv</button>
   <div class="archiv" id="archiv" popover>
     <a href="original.html" aria-label="A – Original" title="Original">A</a>

@@ -1,4 +1,4 @@
-// Variante V: Weiterentwicklung von E nach dem Feedback vom 27.12.2026.
+// Variante V: Weiterentwicklung von E nach dem Feedback vom 27.12.2026. Variante W (orte.mjs) nutzt dieselbe Vorlage mit anderen Räumen.
 // Werke kommen aus galerie/katalog/werke.json; Objekte, Startgruppen und Journal aus wand.json.
 import fs from 'node:fs';
 import { werke, buecher, mail, verlag, auswahl, esc, nn } from './daten.mjs';
@@ -70,10 +70,10 @@ function raum(w, r) {
     rahmen: `left:${pct(x / 1586)};top:${pct(y / 992)};width:${pct(breite / 1586)};height:${pct(hoehe / 992)};--wand:${pct(1586 / breite)} ${pct(992 / hoehe)};--licht:${pct(x / (1586 - breite))} ${pct(y / (992 - hoehe))}`,
     druck: `width:${pct(1 / dx)};height:${pct(1 / dy)};left:${pct(-l / dx)};top:${pct(-o / dy)}` };
 }
-const daten = Object.fromEntries(liste.map(w => [w.id, {
+const werkdaten = raeumeVon => Object.fromEntries(liste.map(w => [w.id, {
   nummer: w.nummer, titel: w.titel, alt: w.alt, klein: w.klein, mittel: w.mittel, gross: w.gross, w: w.w, h: w.h,
   angaben: [['Datum', w.datum?.text], ['Art', w.art], ['Technik', w.technik], ['Maße (H × B)', w.mass]].map(([k, v]) => [k, v || '']),
-  ansichten: w.ansichten.map(([name, src]) => ({ name, src })), raeume: w.katalog ? raeume.map(r => raum(w, r)) : [] }]));
+  ansichten: w.ansichten.map(([name, src]) => ({ name, src })), raeume: w.katalog ? raeumeVon(w) : [] }]));
 
 // ---------- Abschnitte ----------
 const start = `<section id="start" aria-label="Werkgruppen">
@@ -132,7 +132,7 @@ const schau = `<dialog class="schau" id="schau" aria-labelledby="schau-titel">
 </dialog>`;
 
 const menue = [['kunst', 'Kunst'], ['verzeichnis', 'Verzeichnis'], ['romane', 'Romane'], ['person', 'Person'], ['journal', 'Journal'], ['kontakt', 'Kontakt']];
-export default `<!doctype html>
+export const wandseite = ({ buchstabe = 'V', raeumeVon = w => raeume.map(r => raum(w, r)), kopf = '' } = {}) => `<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -154,7 +154,7 @@ export default `<!doctype html>
 <script>
 document.documentElement.classList.add('js');
 // Ältere Adressen: ?ansicht=a bis u liegen im Archiv.
-(a => { const z = { a: 'original.html', b: 'original.html?ansicht=b', c: 'original.html?ansicht=c', d: 'd.html', l: 'raum.html', o: 'galerie/', p: 'galerie/farbflug.html', q: 'galerie/cafeglas.html', r: 'blog.html', s: 'zeitung.html', t: 'farbraum.html', u: 'stuecke.html' }[a] || (/^[e-n]$/.test(a) && 'kunst.html?ansicht=' + a); if (z) location.replace(z + location.hash); })(new URLSearchParams(location.search).get('ansicht'));
+(a => { const z = { a: 'original.html', b: 'original.html?ansicht=b', c: 'original.html?ansicht=c', d: 'd.html', l: 'raum.html', o: 'galerie/', p: 'galerie/farbflug.html', q: 'galerie/cafeglas.html', r: 'blog.html', s: 'zeitung.html', t: 'farbraum.html', u: 'stuecke.html', w: 'orte.html' }[a] || (/^[e-n]$/.test(a) && 'kunst.html?ansicht=' + a); if (z) location.replace(z + location.hash); })(new URLSearchParams(location.search).get('ansicht'));
 </script>
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -181,14 +181,14 @@ document.documentElement.classList.add('js');
 <link rel="stylesheet" href="assets/wechsel.css?v=21">
 <link rel="stylesheet" href="assets/auswahl.css">
 <link rel="stylesheet" href="assets/varianten/wand.css">
-<script type="module" src="assets/varianten/wand.js"></script>
+${kopf}<script type="module" src="assets/varianten/wand.js"></script>
 <script defer src="assets/books.js"></script>
 </head>
 <body>
 <!-- Erzeugt mit: node tools/varianten/bau.mjs. Änderungen in wand.mjs, wand.json oder galerie/katalog/werke.json vornehmen. -->
 <a class="skip" href="#kunst">Zum Inhalt springen</a>
 <header>
-${auswahl('V').replace('class="view-picker"', 'class="versions view-picker"')}
+${auswahl(buchstabe).replace('class="view-picker"', 'class="versions view-picker"')}
 <h1 class="name"><a href="#start">Jost Merscher</a></h1>
 <nav class="menu" aria-label="Hauptnavigation">${menue.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>
 </header>
@@ -196,7 +196,8 @@ ${auswahl('V').replace('class="view-picker"', 'class="versions view-picker"')}
 ${[start, kunst, verzeichnis, romane, person, journal, kontakt].join('\n')}
 </main>
 ${schau}
-<script type="application/json" id="werkdaten">${JSON.stringify(daten).replace(/</g, '\\u003c')}</script>
+<script type="application/json" id="werkdaten">${JSON.stringify(werkdaten(raeumeVon)).replace(/</g, '\\u003c')}</script>
 </body>
 </html>
 `;
+export default wandseite();
