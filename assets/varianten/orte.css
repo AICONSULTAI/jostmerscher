@@ -15,9 +15,13 @@
 .ort .rahmen{outline:max(1px,calc(var(--cm)*1.5)) solid #2a2826;box-shadow:
  calc(var(--cm)*var(--sx)*.5) calc(var(--cm)*(var(--sy)*.5 + 1)) calc(var(--cm)*1.6) calc(var(--cm)*1.5) rgb(20 17 13/calc(var(--stark)*.9)),
  calc(var(--cm)*var(--sx)*2.2) calc(var(--cm)*var(--sy)*2.2) calc(var(--cm)*var(--weich)*2.4) calc(var(--cm)*1.2) rgb(20 17 13/calc(var(--stark)*.62))}
+.ort .rahmen.raute{box-shadow:
+ calc(var(--cm)*(var(--sx)*.5 + .707)) calc(var(--cm)*(var(--sy)*.5 + .707)) calc(var(--cm)*1.6) calc(var(--cm)*1.5) rgb(20 17 13/calc(var(--stark)*.9)),
+ calc(var(--cm)*var(--sx)*2.2) calc(var(--cm)*var(--sy)*2.2) calc(var(--cm)*var(--weich)*2.4) calc(var(--cm)*1.2) rgb(20 17 13/calc(var(--stark)*.62))}
 .ort .rahmen img{filter:saturate(.93) contrast(.95)}
 /* Lichtkarte der Wand über dem Werk: Helligkeitsverlauf und Lichtfarbe */
 .ort .rahmen::after{background-image:var(--lichtbild);opacity:1;box-shadow:inset 0 calc(var(--cm)*.4) calc(var(--cm)*1.2) #0005}
+.ort .rahmen.raute::after{box-shadow:none}
 
 /* Vorschau: eine Spalte wie in V, 13 Felder teilen sich die Höhe. Auf niedrigen Bildschirmen zwei Spalten. */
 .schau{--feld:min(56px,calc((100vh - 2*clamp(20px,3.4vh,44px) - 102px)/13))}

@@ -1,4 +1,28 @@
 {
+ "neuHinweis": "Werke 24 bis 43 stehen nur in V und W. Maße aus Josts PDF vom 29.12.2026 (foto = Bildnummer im PDF), Daten aus seiner Werkliste. Art und Technik fehlen noch: hier als art und technik ergänzen, dann greifen die Filter. dreh: Grad im Uhrzeigersinn. doppelt: dasselbe Blatt wie das genannte Werk, erscheint nicht. daten: Datum für Werke aus werke.json, aus Josts Liste vom 28.12.2026.",
+ "neu": [
+  {"nr": 24, "foto": 14, "titel": "", "datum": null, "hoch": 101, "breit": 70.5, "focus": [47, 30], "alt": "Silbergraue Scheibe mit Spiralrillen, darunter ein oranges und ein blaues Rechteck auf grauem, nach allen Seiten ausfransendem Grund"},
+  {"nr": 25, "foto": 12, "titel": "", "datum": "21.6.2023", "hoch": 115, "breit": 140, "focus": [82, 68], "alt": "Blaue Tiere, Fenster, ein Turm und ein goldener Zaun schweben über einem Grund aus bunten Punkten"},
+  {"nr": 26, "foto": 13, "titel": "", "datum": "6.12.2022", "hoch": 100, "breit": 140, "focus": [62, 52], "alt": "Querformat aus vielen schmalen, sich kreuzenden Streifen in Rot, Gelb, Grün, Violett und Weiß"},
+  {"nr": 27, "foto": 11, "titel": "", "datum": null, "hoch": 140, "breit": 100, "focus": [42, 44], "alt": "Splittrige Felder in Rot, Gelb, Grün, Violett und Weiß, davor eine gestreifte Muschelform und ein rosa Quader mit Wellenlinien"},
+  {"nr": 28, "foto": 8, "titel": "", "datum": null, "hoch": 101.5, "breit": 68, "focus": [50, 40], "alt": "Dichtes Oval aus Schwarz, Rot und Orange, überzogen von grauen Linien, auf hellem Grund"},
+  {"nr": 29, "foto": 1, "titel": "Schach!", "datum": "16.1.2025", "hoch": 160, "breit": 115, "focus": [50, 62], "alt": "Schwarzer Vogelkäfig mit gelber Jacke und Schachbrett, dahinter Schachfiguren auf grünem Feld, Mond, Glocke und große Blätter"},
+  {"nr": 30, "foto": 9, "titel": "", "datum": "3.6.2025", "hoch": 101.5, "breit": 68, "focus": [48, 46], "alt": "Schwarze, rote und gelbe Farbfelder, umspielt von frei geschwungenen Linien, auf weißem Papier"},
+  {"nr": 31, "foto": 10, "titel": "", "datum": null, "hoch": 101.5, "breit": 68, "focus": [52, 45], "alt": "Oval aus Rot, Gelb und Blau mit heller Mitte, darüber viele weiße und graue Schlangenlinien"},
+  {"nr": 32, "foto": 15, "titel": "", "datum": "1.10.2025", "hoch": 115, "breit": 115, "dreh": 45, "alt": "Auf der Spitze stehendes Quadrat: farbige Umrisse von Rechtecken und Quadraten auf weißem Grund"},
+  {"nr": 33, "foto": 16, "titel": "", "datum": "28.9.2025", "hoch": 115, "breit": 115, "dreh": 45, "alt": "Auf der Spitze stehendes Quadrat: dichtes Muster aus roten, blauen, gelben und türkisen Rechtecken mit kleinen Punkten"},
+  {"nr": 34, "foto": 17, "titel": "", "datum": "28.11.2025", "hoch": 75, "breit": 75, "dreh": 45, "alt": "Auf der Spitze stehendes Quadrat: bunte Vierecke und Stäbe über weißen Linien auf goldbraunem Grund"},
+  {"nr": 35, "foto": 18, "titel": "", "datum": "22.11.2025", "hoch": 75, "breit": 75, "dreh": 45, "alt": "Auf der Spitze stehendes Quadrat: bunte Vierecke und Stäbe über weißen Linien auf grünem Grund"},
+  {"nr": 36, "foto": 3, "doppelt": 9, "titel": "", "datum": null, "hoch": 151, "breit": 90, "focus": [45, 58], "alt": "Hochformat mit rosa Grund, dicht gefüllt mit geschwungenen Formen in Blau, Gelb, Schwarz und Grün"},
+  {"nr": 37, "foto": 19, "titel": "", "datum": "16.11.2025", "hoch": 75, "breit": 75, "dreh": 45, "alt": "Auf der Spitze stehendes Quadrat: bunte Vierecke und Stäbe über weißen Linien auf magentafarbenem Grund"},
+  {"nr": 38, "foto": 6, "titel": "", "datum": null, "hoch": 101.5, "breit": 68, "focus": [50, 45], "alt": "Ockerfarbenes Oval mit rotem Rand, überzogen von gelben, blauen und grauen Schlangenlinien"},
+  {"nr": 39, "foto": 7, "titel": "", "datum": null, "hoch": 101.5, "breit": 68, "alt": "Dunkles Oval mit gelbem und rotem Rand, dicht überzogen von blauen, gelben und grauen Linien"},
+  {"nr": 40, "foto": 20, "titel": "", "datum": null, "hoch": 150, "breit": 150, "dreh": 45, "alt": "Auf der Spitze stehendes Quadrat aus violetten, goldenen, magentafarbenen und gelben Feldern, darüber bunte Rechtecke mit Punkten"},
+  {"nr": 41, "foto": 5, "titel": "", "datum": null, "hoch": 151, "breit": 75, "focus": [50, 44], "alt": "Hochformat mit violetten, gelben, grünen und magentafarbenen Feldern, darauf runde, sichelförmige Formen"},
+  {"nr": 42, "foto": 2, "titel": "", "datum": "23.8.2025", "hoch": 170, "breit": 100, "focus": [66, 60], "alt": "Blaue Felder und ein schmales goldenes Dreieck, gerahmt und durchzogen von kleinen bunten Quadraten"},
+  {"nr": 43, "foto": 4, "titel": "", "datum": "7.9.2025", "hoch": 196, "breit": 115, "focus": [50, 45], "alt": "Hochformat aus roten, gelben, grünen und blauen Feldern, darüber viele kleine Rechtecke und Punkte"}
+ ],
+ "daten": { "17": "22.9.2023", "18": "6.11.2023", "19": "23.10.2023", "20": "4.10.2023", "21": "20.7.2023", "22": "28.9.2023" },
  "objekte": [
   {
    "id": "o1",

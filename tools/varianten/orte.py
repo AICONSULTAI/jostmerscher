@@ -42,7 +42,9 @@ def raum(ort):
 
 
 def werk(foto):
-    bild = Image.open(foto).convert('RGB')
+    # Um 45 Grad gedrehte Werke: die gerade Fassung nehmen, im Raum dreht das CSS (siehe neue-werke.py)
+    gerade = foto.with_name(foto.stem + '-gerade.jpg')
+    bild = Image.open(gerade if gerade.exists() else foto).convert('RGB')
     for name, kante in (('', 1200), ('-m', 800), ('-s', 480)):
         klein = bild.copy()
         klein.thumbnail((kante, kante), Image.LANCZOS)

@@ -93,7 +93,7 @@ let reihe = [], platz = 0, ansicht = 0, ausloeser = null, hoehe = 0;
 const element = (name, klasse, innen = '') => Object.assign(document.createElement(name), { className: klasse, innerHTML: innen });
 
 function raum(w, r, mitLicht) {
-  const el = element('div', `raum ${r.szene}`, `<div class="innen" style="${r.raum}"><div class="rahmen" style="${r.rahmen}"><img alt=""${mitLicht && r.satz ? ` srcset="${r.satz}" sizes="${r.sizes}"` : ''} src="${mitLicht ? r.bild : r.klein || w.klein}" style="${r.druck}"></div></div>`);
+  const el = element('div', `raum ${r.szene}`, `<div class="innen" style="${r.raum}"><div class="rahmen${r.raute ? ' raute' : ''}" style="${r.rahmen}"><img alt=""${mitLicht && r.satz ? ` srcset="${r.satz}" sizes="${r.sizes}"` : ''} src="${mitLicht ? r.bild : r.klein || w.klein}" style="${r.druck}"></div></div>`);
   if (mitLicht) {
     el.setAttribute('role', 'img');
     el.setAttribute('aria-label', `${w.alt}. Ansicht im Raum, KI-generiert.`);
@@ -117,7 +117,7 @@ function zeigen(i) {
     el = new Image();
     el.alt = a.ganz ? w.alt : `${a.name} aus: ${w.alt}`;
     if (a.ganz) {
-      el.className = 'ganz'; el.width = w.w; el.height = w.h; el.src = w.mittel;
+      el.className = w.raute ? 'ganz raute' : 'ganz'; el.width = w.w; el.height = w.h; el.src = w.mittel;
       // Erst die geladene Fassung, dann ohne Sprung die große.
       if (w.gross !== w.mittel) { const g = new Image(); g.src = w.gross; g.decode().then(() => { if (el.isConnected) el.src = w.gross; }, () => {}); }
       flaeche.style.setProperty('--hoch', `${(90 * w.h / w.w).toFixed(1)}vw`);
@@ -141,7 +141,7 @@ function fuellen(p) {
     b.type = 'button';
     b.setAttribute('aria-label', a.raum ? `${a.name}, KI-generiert` : a.name);
     b.title = a.name;
-    b.append(a.raum ? raum(w, a.raum, false) : Object.assign(new Image(), { alt: '', src: a.ganz ? w.klein : a.src }));
+    b.append(a.raum ? raum(w, a.raum, false) : Object.assign(new Image(), { alt: '', src: a.ganz ? w.klein : a.src, className: a.ganz && w.raute ? 'raute' : '' }));
     b.onclick = () => { if (i !== ansicht) zeigen(i); };
     return b;
   }));

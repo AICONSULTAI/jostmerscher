@@ -52,4 +52,12 @@ Auch diese Seite erzeugt `node tools/varianten/bau.mjs`. Startgruppen, Objekte, 
 - **Nachrechnen:** `node tools/varianten/orte-pruefen.mjs` prüft jede Hängung in der fertigen Seite und nennt je Werk die fehlenden Räume.
 - **Bilder:** Die leeren Räume sind KI-generiert. `py tools/varianten/orte.py <Ordner mit den PNG-Dateien>` erzeugt daraus `assets/orte/` samt Lichtkarten. Ohne Ordner entstehen nur die Werkbilder neu, das ist nach jedem neuen Werk nötig (Pillow, NumPy, SciPy).
 
+## Werke 24 bis 43 (nur V und W)
+
+Angaben und Alternativtexte stehen in `tools/varianten/wand.json` unter `neu`, das Archiv (A bis U) zeigt weiter die Werke 1 bis 23. Ohne `art` erscheint ein Werk nur unter „Alle“, sobald `art` und `technik` eingetragen sind, greifen die Filter.
+
+- **Werk 36** ist dasselbe Blatt wie Werk 9 und trägt deshalb `doppelt`. Es erscheint nicht.
+- **Fotos:** `py tools/varianten/neue-werke.py <Ordner>`, danach `py tools/varianten/orte.py` und `node tools/varianten/bau.mjs`.
+- **Drehung:** `dreh` in Grad im Uhrzeigersinn, 45 nach rechts oder -45 nach links. Diese Werke hängen auf der Spitze. In den Räumen dreht das CSS die gerade Fassung (`-gerade.jpg`), Schatten und Wandlicht bleiben am Raum ausgerichtet.
+
 Zum lokalen Vergleich im Projektverzeichnis `python3 -m http.server 8767 --bind 127.0.0.1` ausführen und [die Startseite](http://127.0.0.1:8767/) öffnen.

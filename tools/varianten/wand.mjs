@@ -1,16 +1,19 @@
 // Variante V: Weiterentwicklung von E nach dem Feedback vom 27.12.2026. Variante W (orte.mjs) nutzt dieselbe Vorlage mit anderen Räumen.
-// Werke kommen aus galerie/katalog/werke.json; Objekte, Startgruppen und Journal aus wand.json.
+// Werke 1 bis 23 kommen aus galerie/katalog/werke.json; Werke 24 bis 43 (ohne 36, das ist Werk 9), Objekte, Startgruppen und Journal aus wand.json.
 import fs from 'node:fs';
-import { werke, buecher, mail, verlag, auswahl, esc, nn } from './daten.mjs';
+import { werke, buecher, mail, verlag, auswahl, esc, nn, zahl } from './daten.mjs';
 const lies = p => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
 const wand = lies('./wand.json');
 const katalog = Object.fromEntries(lies('../../galerie/katalog/werke.json').art.map(a => [a.id, a]));
 
 // ---------- Werke: Kategorie, Nummer, Reihenfolge ----------
-const stamm = werke.map(w => {
-  const a = katalog[w.nr], kante = Math.max(...masse(`galerie/works/werk-${nn(w.nr)}.jpg`)), [bw, bh] = masse(`galerie/works/werk-${nn(w.nr)}-1200.jpg`), [kw] = masse(`galerie/works/werk-${nn(w.nr)}-800.jpg`);
-  return { id: `w${nn(w.nr)}`, titel: /^Werk \d+$/.test(w.titel) ? '' : w.titel, art: w.art, filter: w.art.startsWith('Gemälde') ? 'gemaelde' : 'collagen',
-    datum: w.datum, technik: w.technik, mass: w.mass.replace(/ /g, '\u00a0'), alt: w.alt, w: bw, h: bh, kante, katalog: a, reihe: w.nr,
+const neue = wand.neu.filter(w => !w.doppelt).map(w => ({ ...w, art: w.art || '', technik: w.technik || '', mass: `${zahl(w.hoch)} × ${zahl(w.breit)} cm`, datum: w.datum && datumAus(w.datum) }));
+const artFilter = art => art.startsWith('Gemälde') ? 'gemaelde' : art.startsWith('Objekt') ? 'objekte' : art ? 'collagen' : 'offen';
+const stamm = [...werke, ...neue].map(w => {
+  // raute: Das Werk ist um 45 Grad gedreht. Die Fotos zeigen es auf Weiß, in den Räumen dreht das CSS die gerade Fassung.
+  const a = katalog[w.nr] || { height: w.hoch, width: w.breit }, raute = Math.abs(w.dreh) === 45, kante = Math.max(...masse(`galerie/works/werk-${nn(w.nr)}.jpg`)), [bw, bh] = masse(`galerie/works/werk-${nn(w.nr)}-1200.jpg`), [kw] = masse(`galerie/works/werk-${nn(w.nr)}-800.jpg`);
+  return { id: `w${nn(w.nr)}`, titel: /^Werk \d+$/.test(w.titel) ? '' : w.titel, art: w.art, filter: artFilter(w.art), raute,
+    datum: w.datum || (wand.daten[w.nr] ? datumAus(wand.daten[w.nr]) : null), technik: w.technik, mass: w.mass.replace(/ /g, '\u00a0'), alt: w.alt, w: bw, h: bh, kante, katalog: a, reihe: w.nr,
     klein: `galerie/works/werk-${nn(w.nr)}-800.jpg`, kleinW: kw, mittel: `galerie/works/werk-${nn(w.nr)}-1200.jpg`, gross: `galerie/works/werk-${nn(w.nr)}.jpg`,
     ansichten: wand.ansichten[w.nr] || [['Detail', `assets/wand/detail-${nn(w.nr)}.webp`]] };
 });
@@ -31,8 +34,8 @@ function masse(p) {
   throw Error('Keine Maße in ' + p);
 }
 
-// Neu oben, alt unten. Werke ohne Datum stehen dahinter: Gemälde, Collagen, Objekte.
-const rang = { gemaelde: 0, collagen: 1, objekte: 2 };
+// Neu oben, alt unten. Werke ohne Datum stehen dahinter: Gemälde, Collagen, Objekte, dann Werke ohne Art.
+const rang = { gemaelde: 0, collagen: 1, objekte: 2, offen: 3 };
 export const liste = [...stamm, ...objekte].sort((a, b) =>
   (b.datum ? 1 : 0) - (a.datum ? 1 : 0) || (a.datum ? b.datum.iso.localeCompare(a.datum.iso) : rang[a.filter] - rang[b.filter]) || (a.datum ? b.reihe - a.reihe : a.reihe - b.reihe));
 // #JJJJ-MM-TT, mit .1, .2 … nur, wenn mehrere Werke denselben Tag haben.
@@ -57,22 +60,25 @@ const filter = [['alle', 'Alle'], ['collagen', 'Collagen'], ['gemaelde', 'Gemäl
 
 // ---------- Raumansichten: Werk, Sofa und Wand im selben Maßstab ----------
 const raeume = [{ szene: 'atelier', mitte: 793, sofa: 490, oben: 731, abstand: 56, name: 'Weißer Raum' }, { szene: 'zimmer', mitte: 796, sofa: 556, oben: 755, abstand: 56, name: 'Warmer Raum' }];
+const gerade = p => p.replace(/(-\d+)\.jpg$/, '-gerade$1.jpg');
 const pct = n => Number((n * 100).toFixed(3)) + '%';
 function raum(w, r) {
   const a = w.katalog, [l, o, re, u] = a.trim || [0, 0, 0, 0], dx = 1 - l - re, dy = 1 - o - u, ratio = w.w / w.h * dx / dy;
   const soll = r.sofa / 250 * (a.height ? Math.max(a.width, a.height) * Math.min(1, ratio) : a.estimate || 90);
   const luft = r.szene === 'zimmer' && soll > 510 ? 135 : r.abstand;
-  const breite = Math.min(soll, ratio * (r.oben - luft - 47), 1180), hoehe = breite / ratio;
+  // Auf der Spitze braucht ein Quadrat die 1,41-fache Breite und Höhe; breite und hoehe sind hier der Platz an der Wand.
+  const d = w.raute ? Math.SQRT2 : 1;
+  const breite = Math.min(soll * d, ratio * (r.oben - luft - 47), 1180), hoehe = breite / ratio, b = breite / d, h = hoehe / d;
   const zoom = Math.min(1.69, 932 / (992 - r.oben + luft + hoehe), 1300 / breite);
   const x = r.mitte - breite / 2, y = r.oben - luft - hoehe;
-  return { name: r.name, szene: r.szene, geschaetzt: !a.height, bild: w.mittel,
+  return { name: r.name, szene: r.szene, geschaetzt: !a.height, ...(w.raute ? { raute: true, bild: gerade(w.mittel), klein: gerade(w.klein) } : { bild: w.mittel }),
     raum: `--zoom:${zoom.toFixed(4)};width:${pct(zoom)};left:${pct(.5 - zoom * r.mitte / 1586)}`,
-    rahmen: `left:${pct(x / 1586)};top:${pct(y / 992)};width:${pct(breite / 1586)};height:${pct(hoehe / 992)};--wand:${pct(1586 / breite)} ${pct(992 / hoehe)};--licht:${pct(x / (1586 - breite))} ${pct(y / (992 - hoehe))}`,
+    rahmen: `left:${pct((x + (breite - b) / 2) / 1586)};top:${pct((y + (hoehe - h) / 2) / 992)};width:${pct(b / 1586)};height:${pct(h / 992)};--wand:${pct(1586 / breite)} ${pct(992 / hoehe)};--licht:${pct(x / (1586 - breite))} ${pct(y / (992 - hoehe))}`,
     druck: `width:${pct(1 / dx)};height:${pct(1 / dy)};left:${pct(-l / dx)};top:${pct(-o / dy)}` };
 }
 const werkdaten = raeumeVon => Object.fromEntries(liste.map(w => [w.id, {
   nummer: w.nummer, titel: w.titel, alt: w.alt, klein: w.klein, mittel: w.mittel, gross: w.gross, w: w.w, h: w.h,
-  angaben: [['Datum', w.datum?.text], ['Art', w.art], ['Technik', w.technik], ['Maße (H × B)', w.mass]].map(([k, v]) => [k, v || '']),
+  ...(w.raute && { raute: true }), angaben: [['Datum', w.datum?.text], ['Art', w.art], ['Technik', w.technik], ['Maße (H × B)', w.mass]].map(([k, v]) => [k, v || '']),
   ansichten: w.ansichten.map(([name, src]) => ({ name, src })), raeume: w.katalog ? raeumeVon(w) : [] }]));
 
 // ---------- Abschnitte ----------

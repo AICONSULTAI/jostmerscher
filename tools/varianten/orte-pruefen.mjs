@@ -16,8 +16,11 @@ for (const w of werke) for (const r of daten[w.id].raeume) {
   const o = orte.find(x => x.name === r.name), cm = o.mass.px / o.mass.cm, z = k => Number(r.rahmen.match(new RegExp(`(?:^|;)${k}:([\\d.]+)%`))[1]) / 100;
   const ist = [z('height') * 992 / cm, z('width') * 1586 / cm], g = groesse(w), soll = w.katalog.height ? Math.max(w.katalog.height, w.katalog.width) : null;
   if (Math.abs(ist[0] - g.hoehe) > .3 || Math.abs(ist[1] - g.breite) > .3 || (soll && Math.abs(Math.max(...ist) - soll) > .5)) { fehler++; console.log('FALSCH', w.reihe, r.name, ist, soll); }
-  const l = z('left') * 1586, t = z('top') * 992;
-  if (!o.plaetze.some(({ frei: q }) => l >= q[0] && t >= q[1] && l + ist[1] * cm <= q[2] + .5 && t + ist[0] * cm <= q[3] + .5)) { fehler++; console.log('RAGT HERAUS', w.reihe, r.name); }
+  // Gedrehte Werke: Der Rahmen steht gerade in den Daten, an der Wand zählt die Raute um denselben Mittelpunkt.
+  const [pb, ph] = w.raute ? [(ist[0] + ist[1]) / Math.SQRT2, (ist[0] + ist[1]) / Math.SQRT2] : [ist[1], ist[0]];
+  const l = z('left') * 1586 + (ist[1] - pb) / 2 * cm + 1e-3, t = z('top') * 992 + (ist[0] - ph) / 2 * cm + 1e-3;
+  if (!!r.raute !== w.raute) { fehler++; console.log('DREHUNG FEHLT', w.reihe, r.name); }
+  if (!o.plaetze.some(({ frei: q }) => l >= q[0] && t >= q[1] && l + pb * cm <= q[2] + .5 && t + ph * cm <= q[3] + .5)) { fehler++; console.log('RAGT HERAUS', w.reihe, r.name); }
 }
 console.log('\nWerk  H × B laut Liste    im Raum      fehlt in (zu groß)');
 for (const w of werke.sort((a, b) => groesse(a).hoehe * groesse(a).breite - groesse(b).hoehe * groesse(b).breite)) {
