@@ -1,7 +1,7 @@
 """Fotos der Werke 24 bis 43 aufbereiten: py tools/varianten/neue-werke.py <Ordner mit bild-01.jpg bis bild-20.jpg>
 Quelle sind die entzerrten Fotos aus Josts PDF mit den Originalmaßen (29.12.2026). Zuordnung und Drehung stehen in wand.json
 unter "neu" (foto, dreh). Es entstehen galerie/works/werk-NN.jpg, -1200.jpg, -800.jpg und assets/wand/detail-NN.webp.
-Werke mit "dreh": 45 hängen auf der Spitze: Die Dateien zeigen sie gedreht auf Weiß, dazu kommt je eine ungedrehte Fassung
+Werke mit "dreh" (45 oder -45) hängen auf der Spitze: Die Dateien zeigen sie gedreht auf Weiß, dazu kommt je eine ungedrehte Fassung
 (-gerade) für die Raumansichten, wo das CSS dreht. Danach orte.py ohne Argument und bau.mjs starten.
 """
 import json, sys
